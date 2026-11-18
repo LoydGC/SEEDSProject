@@ -113,8 +113,8 @@
         },
         {
           "name": "Point",
-          "saidi_min": 165.3,
-          "saidi_label": "Colorado 2022-24 mean",
+          "saidi_min": 117.0,
+          "saidi_label": "Colorado SAIDI w/o major events (Gavin-supplied)",
           "usd_per_kwh": 7.75,
           "usd_label": "midpoint of low and high (derived)"
         },
@@ -129,7 +129,8 @@
       "sources": [
         "https://www.osti.gov/servlets/purl/1172643 (Sullivan et al. 2015, LBNL, Table ES-1, 2013$)",
         "https://docs.nlr.gov/docs/fy25osti/87735.pdf (NREL, Port Arthur TX, VoLL $3.0/kWh general, $9.67/kWh shelter; subjective)",
-        "https://ferc.gov/how-affordable-and-reliable-your-power (Colorado state SAIDI via EIA; UNVERIFIED, from search snippet)"
+        "https://usenergydata.org/charts/saidi/?tab=chart&time=2013..2025&states=Colorado (Gavin: Colorado SAIDI 117 min, without major events; supplied by Gavin, not fetched by us, host blocked)",
+        "https://ferc.gov/how-affordable-and-reliable-your-power (Colorado all-event SAIDI 99.2 / 255.1 min for low/high; EIA data, UNVERIFIED, search snippet)"
       ]
     }
   },
