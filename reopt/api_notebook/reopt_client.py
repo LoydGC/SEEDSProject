@@ -1,5 +1,6 @@
 """Minimal REopt v3 API client. Key is read from env var REOPT_API_KEY only (never stored in files)."""
-import os, time
+import os, time, csv, json
+from pathlib import Path
 import requests
 
 BASE = os.environ.get("REOPT_BASE_URL", "https://developer.nrel.gov/api/reopt/stable")  # verify host if it moves
@@ -79,3 +80,29 @@ def _dig(d, path):
             return None
         d = d[p]
     return d
+
+
+PRESETS_DIR = Path(__file__).resolve().parent / "presets"
+
+
+def load_preset(name: str, load_csv=None, presets_dir=None) -> dict:
+    """Load presets/<name>.json as a ready-to-submit scenario.
+
+    - Top-level keys starting with "_" (e.g. "_meta") are stripped.
+    - ElectricLoad.loads_kw is read from `load_csv` if given, else from _meta.load_csv.
+      The CSV is 8760 hourly kW values, one per line, no header.
+    Does not call the API. Check _meta.todo / assumptions_to_verify in the JSON before running.
+    """
+    d = Path(presets_dir) if presets_dir else PRESETS_DIR
+    path = d / (name if name.endswith(".json") else name + ".json")
+    raw = json.loads(path.read_text())
+    meta = raw.get("_meta", {})
+    scenario = {k: v for k, v in raw.items() if not k.startswith("_")}
+    csv_path = load_csv or meta.get("load_csv")
+    if csv_path:
+        with open(csv_path, newline="") as f:
+            loads = [float(r[0]) for r in csv.reader(f) if r]
+        if len(loads) != 8760:
+            raise ValueError(f"{csv_path}: expected 8760 hourly values, got {len(loads)}")
+        scenario.setdefault("ElectricLoad", {})["loads_kw"] = loads
+    return scenario
