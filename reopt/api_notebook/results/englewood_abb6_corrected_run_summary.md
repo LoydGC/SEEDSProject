@@ -13,6 +13,8 @@ Same inputs as below, but the outage uses REopt's multiple-outage form (`outage_
 | Peak grid demand (BAU 788 kW) | 179 kW | 159 kW | 607 kW |
 Outage (Wed Jun 27 13:00-19:00): critical 2,662 kWh = PV 591 kWh (22%) + battery 2,070 kWh (78%), 0 unserved. Battery SOC goes 100% -> 0% across the window. Cost of resilience vs no outage: $766k NPV.
 
+**Tariff screen (2026-11-18):** Schedule PG-CPP was screened out as ineligible. It requires a monthly load factor above 30% in each of the prior 12 months, and 69593's monthly load factor is below 30% from May to September (June 0.22). A and B stay on Schedule PG.
+
 ---
 ## Earlier single-outage run (superseded)
 
