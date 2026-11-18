@@ -275,6 +275,32 @@ def export(res: dict, out_path: str, run_name: str = ""):
         wc.column_dimensions[L(c)].width = 15
     wc.freeze_panes = wc.cell(row=h0 + 1, column=2)
 
+    # ---------------- Summary: positive cash-flow buckets pie ----------------
+    from openpyxl.chart import PieChart, Reference
+    from openpyxl.chart.label import DataLabelList
+    rng = lambda col: f"'Cash Flow'!${col}${h0+1}:${col}${last}"
+    _w(ws, 3, 8, "Positive cash-flow buckets (present value, discounted)", B)
+    _hdr(ws, 4, ["Bucket", "PV ($)", "% of positive"], c0=8)
+    buckets = [("Bill savings", "F"), ("Export credit", "G"), ("Production incentive (Solar*Rewards)", "L"), ("Storage ITC (year 1)", "K")]
+    for i, (nm, col) in enumerate(buckets):
+        r_ = 5 + i
+        _w(ws, r_, 8, nm)
+        _w(ws, r_, 9, f"=SUMPRODUCT({rng(col)},{rng('D')})", F, USD)
+        _w(ws, r_, 10, f"=IF($I$9=0,0,I{r_}/$I$9)", F, "0.0%")
+    _w(ws, 9, 8, "Total positive", B); _w(ws, 9, 9, "=SUM(I5:I8)", B, USD); _w(ws, 9, 10, "=SUM(J5:J8)", B, "0.0%")
+    _w(ws, 10, 8, "Excludes negative items (capex, O&M, replacements). Zero buckets show as 0%.", F)
+    pie = PieChart()
+    pie.title = "Share of positive cash flow (PV)"
+    pie.add_data(Reference(ws, min_col=9, min_row=4, max_row=8), titles_from_data=True)
+    pie.set_categories(Reference(ws, min_col=8, min_row=5, max_row=8))
+    pie.dataLabels = DataLabelList(); pie.dataLabels.showPercent = True
+    pie.dataLabels.showVal = False; pie.dataLabels.showCatName = False; pie.dataLabels.showSerName = False; pie.dataLabels.showLeaderLines = False
+    pie.height, pie.width = 8.5, 14
+    ws.add_chart(pie, "H12")
+    ws.column_dimensions["H"].width = 38
+    for c_ in ("I", "J"):
+        ws.column_dimensions[c_].width = 16
+
     # ---------------- Dispatch 8760 ----------------
     wd = wb.create_sheet("Dispatch 8760")
     wd.append(["Grid-connected year-1 dispatch, kW (hour-average). Outage flag marks modeled outage hours; "
