@@ -71,3 +71,19 @@ Ordered roughly by NPV influence in the NREL report (Table ES-1), then by how ba
 ## E. Next step (awaiting Gavin)
 
 Entering the article numbers needs: a school-bus annual-mileage source, a decision on the diesel $/gal vs mpg split (section A), charger cost/power, whether to override the 12-year battery assumption, and an explicit grant = $0 and one bus. The old sandbox's -$410k NPV is a different model and is not comparable until those are set.
+
+## F. Annual miles and school days (Gavin's method, 2026-11-18; not yet entered)
+
+| Item | Cell / name | Value | Basis |
+|---|---|---|---|
+| Miles per bus per school day | (derived) | about 50 mi/day = 20,000 mi/day / about 400 buses | CPR News, "The soaring cost of diesel means a bumpy road for school buses in Colorado," Rae Solomon, 2026-09-23 (supplied by Gavin as `school_bus_numbers.pdf`): Jefferson County fleet of "close to 400 school buses" covering "more than 20,000 miles a day." |
+| School days per year | E32 `days_per_year` | 180 (ASSUMPTION, not from the article) | The article gives no school-day count. 180 is a common school-year length; no Colorado source fetched. |
+| Annual miles | E11 `Annual_mi` | about 9,000 mi/yr = 50 x 180 | Replaces the 32,814 transit default (APTA 2018) if Gavin approves. |
+
+Assumption gaps (flagged by Gavin: "not perfect"):
+- "Close to 400" and "more than 20,000" are both approximate; 20,000 is a floor, so 50 mi/day is slightly low.
+- It is one district, a fleet average that mixes routes and the "twice a day" run; an electric bus may be assigned shorter or longer routes than the average bus. Field trips and sports trips are not counted.
+- Denver Public Schools is quoted at about 12,000 mi/day but the article gives no bus count, so it cannot be turned into a per-bus figure.
+- School-day count is my assumption (180), not sourced.
+- E32 changes only daily distance and charges/day; in the default "years" battery mode it does not change cash flow.
+- Side note: the article reports Colorado diesel at $6.22/gal (AAA, Sep 2026) versus the workbook default $3.18/gal (E18). Not used; workbook default stays unless Gavin says otherwise.
