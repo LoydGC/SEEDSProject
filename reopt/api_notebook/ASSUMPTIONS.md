@@ -191,11 +191,12 @@ Last updated: 2026-11-18 (Peak Partner Rewards screen added; financing row)
 
 Baseline model (Gavin 2026-11-18): `englewood_abb6_b_itc_sr_mgc_5pct` (scenario B, Solar*Rewards Tier 3, controller, 5% discount rate, storage ITC 25.5%). New runs copy this preset.
 
-## Demand response (baseline, added 2026-11-18)
+## Demand response (baseline, revised 2026-11-18)
 
-- **Value:** $77.50/kW-yr = 50% x $155/kW-yr. The $155 is Xcel AVPP generation $134 + transmission $21, from Xcel's AVPP Program Plan (Hearing Exhibit 117, Attachment ZDP-1 Rev.1; PDF saved in `revenue/sources/`; see PR 5 and `revenue/vpp_generic_assumption.md`).
-- **50% share:** Gavin's aggregator-share assumption. Not sourced.
-- **Enrolled kW:** 406 kW = 80% of the 508 kW battery (20% SOC reserve); cap 500 kW per DER. It is an input cell on the Cash Flow sheet. Annual value about $31.5k.
-- **Method:** post-processed outside REopt (no DR input in REopt; run and sizing unchanged). Flat, no escalation, 20 years at 5%. The AVPP payment term is 5 years, so years 6-20 assume an extension.
-- **Result:** REopt NPV +$517k; NPV including demand response +$909k (PV of DR $392k). The pie of positive buckets includes it.
-- **Not stacked-checked:** DR enrollment of the battery vs. the outage reserve and the Solar*Rewards/net-metering operation is not modeled in the dispatch.
+- **Value:** $31.00/kW-yr = 20% x $155/kW-yr. The $155 is Xcel AVPP generation $134 + transmission $21, from Xcel's AVPP Program Plan (Hearing Exhibit 117, Attachment ZDP-1 Rev.1; PDF saved in `revenue/sources/`; see PR 5 and `revenue/vpp_generic_assumption.md`).
+- **20% share:** Gavin's assumption. Unsourced; chosen to be very conservative (replaced an earlier 50%).
+- **Enrolled kW:** 406 kW = 80% of the 508 kW battery (20% SOC reserve); cap 500 kW per DER. Input cell on the Cash Flow sheet. Annual value about $12.6k.
+- **Term:** 5 years only, matching the AVPP payment term. Zero after year 5; no extension assumed (earlier 20-year version dropped).
+- **Method:** post-processed outside REopt (no DR input in REopt; run and sizing unchanged). Flat, no escalation, discounted at 5%.
+- **Not modeled (Gavin):** competition between DR enrollment and the outage reserve or Solar*Rewards/net-metering dispatch.
+- **Result:** REopt NPV +$517k; NPV including demand response +$572k (PV of DR $54k). The pie of positive buckets includes it (1.4%).

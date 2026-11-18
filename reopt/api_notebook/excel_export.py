@@ -227,9 +227,9 @@ def export(res: dict, out_path: str, run_name: str = "", notes: dict = None):
         ("pv_deg", "Effective PV degradation for incentive (fraction/yr; solved to match REopt's lifecycle incentive)", _eff_deg(I, P, Fn), "0.0000%"),
         ("ctrl", "Microgrid controller cost ($, year 0, not ITC-eligible)", Fn.get("lifecycle_MG_upgrade_and_fuel_cost") or 0, USD),
     ] + ([
-        ("dr_rate", "Demand response value ($/kW-yr; 50% of $155 AVPP, Gavin's aggregator-share assumption)", DR["rate_per_kw_yr"], USD),
+        ("dr_rate", "Demand response value ($/kW-yr; 20% of $155 AVPP, Gavin's conservative share assumption)", DR["rate_per_kw_yr"], USD),
         ("dr_kw", "Demand response enrolled kW (input; cap 500 kW per DER)", DR["enrolled_kw"], NUM1),
-        ("dr_years", "Demand response term assumed (yr, flat, no escalation)", DR["years"], "0"),
+        ("dr_years", "Demand response term (yr, flat, no escalation)", DR["years"], "0"),
     ] if DR else []) + [
         ("reopt_npv", "REopt NPV ($, for reconciliation)", Fn["npv"], USD),
     ]
@@ -284,7 +284,7 @@ def export(res: dict, out_path: str, run_name: str = "", notes: dict = None):
         _w(wc, t_, 15, f"=SUM(O{h0+1}:O{last})", B, USD); _w(wc, t_, 16, f"=SUM(P{h0+1}:P{last})", B, USD)
         _w(wc, t_ + 8, 1, "PV of demand response (outside REopt)", B); _w(wc, t_ + 8, 2, f"=P{t_}", B, USD)
         _w(wc, t_ + 9, 1, "NPV including demand response", B); _w(wc, t_ + 9, 2, f"=B{t_+2}+B{t_+8}", B, USD)
-        _w(wc, t_ + 10, 1, "Demand response: Xcel AVPP $155/kW-yr (gen $134 + transmission $21), 50% aggregator-share assumption (Gavin, unsourced); enrolled kW is an input; term beyond the 5-yr AVPP payment term is an assumed extension.", F)
+        _w(wc, t_ + 10, 1, "Demand response: Xcel AVPP $155/kW-yr (gen $134 + transmission $21), 20% share assumption (Gavin, unsourced, conservative); enrolled kW is an input; 5-yr AVPP payment term only; no extension assumed; competition with outage/Solar*Rewards dispatch not modeled.", F)
         ref["dr_pv"] = f"'Cash Flow'!$B${t_+8}"; ref["npv_all"] = f"'Cash Flow'!$B${t_+9}"
     ref["npv_cf"] = f"'Cash Flow'!$B${t_+2}"
     wc.column_dimensions["A"].width = 48
