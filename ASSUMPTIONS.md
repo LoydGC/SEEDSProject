@@ -101,7 +101,8 @@ Last updated: 2026-11-18 (Peak Partner Rewards screen added; financing row)
 
 | Assumption | Value | Set by | Source | Verified | Added |
 |---|---|---|---|---|---|
-| Discount rate (offtaker and owner) | **6.24%**, a commercial cost of capital. Questionable for a tax-exempt school; NPV is highly sensitive (at fixed sizes, A goes from -$574k at 6.24% to +$31k at 3%). | **REopt default** | Blind validation REPORT.md H2 | Yes | 2026-11-18 |
+| Discount rate (offtaker and owner) | **5%** going forward, to reflect school-district bond financing. Replaces the REopt default 6.24%. **Existing runs (including `b_itc_sr` and `b_itc_sr_mgc`) still use 6.24% until rerun.** Earlier sensitivity at fixed sizes: A goes from -$574k at 6.24% to +$31k at 3%. | Gavin | https://www.municipalbonds.com/news/2025/09/23/school-district-bonds-rally-as-federal-funding-cliff-approaches/ | No (link supplied by Gavin; not fetched by this thread) | 2026-11-18 |
+| Discount rate, superseded | 6.24% (commercial cost of capital) | REopt default | Blind validation REPORT.md H2 | Yes | 2026-11-18 |
 | Electricity escalation | 1.66%/yr | **REopt default** | same | Yes | 2026-11-18 |
 | O&M escalation | 2.5%/yr | **REopt default** | same | Yes | 2026-11-18 |
 | Analysis period | 25 years | **REopt default** | same | Yes | 2026-11-18 |
@@ -109,7 +110,7 @@ Last updated: 2026-11-18 (Peak Partner Rewards screen added; financing row)
 | MACRS / bonus | None | Gavin | same | n/a | 2026-11-18 |
 | Ownership | School-owned (third-party ownership off) | Gavin | same | n/a | 2026-11-18 |
 | Solver | HiGHS, tolerance 0.1%, REopt v1.0.1 (API v3) | REopt default | Blind validation REPORT.md I1 | Yes | 2026-11-18 |
-| **Financing** | Capex funded by a **school-district bond**. Bond rate, term and issuance costs not yet specified. Runs not changed. | Gavin | Thread message 2026-11-18 ("Capex will be funded through a school district raised bond") | n/a (decision; message as received was cut off mid-sentence) | 2026-11-18 |
+| **Financing** | Capex funded by a **school-district bond**. Bond discount rate set to 5% (see Discount rate row); term and issuance costs not yet specified. Runs not changed. | Gavin | Thread message 2026-11-18 ("Capex will be funded through a school district raised bond") | n/a (decision; message as received was cut off mid-sentence) | 2026-11-18 |
 | Cost basis not set by Gavin | PV, battery, O&M, replacement, discount rate and escalation have never been chosen by Gavin. Sensitivity on them is open. | n/a | Blind validation REPORT.md H2, M1 | Yes | 2026-11-18 |
 
 ## 9. Incentives
@@ -167,9 +168,20 @@ Last updated: 2026-11-18 (Peak Partner Rewards screen added; financing row)
 ## Open items
 
 - **Bond financing:** tax-exempt-bond elective-pay haircut on the storage ITC (up to 15%) not yet modeled; runs still assume the full 30%.
-- **Discount rate:** still the REopt default 6.24%; should reflect the bond rate once Gavin sets it.
-1. Discount rate for a public tax-exempt owner (Gavin to choose), then re-optimize.
+- **Discount rate:** set to 5% by Gavin (section 8); rerun the base case with it. Closed as an assumption, open as a rerun.
+1. Rerun the base case at the 5% discount rate (existing results use 6.24%).
 2. Multi-start outage test (H1) and the 1,000 kW interconnection limit.
 3. Controller: applied in `b_itc_sr_mgc`; soft costs (NREL: higher for <1 MW) still excluded.
 4. PG tariff review; 15-min run for demand savings.
 5. Fetch and verify Solar*Rewards, FEOC, and net metering sources when xcelenergy.com or IRS access allows.
+
+
+## Bond financing (added 2026-11-18, thread: DPS bond rate)
+
+| Assumption | Value | Set by | Source | Verified | Added |
+|---|---|---|---|---|---|
+| Nominal discount rate (proposed, not adopted) | 3.75% (low 3.0%, high 4.75%) | Derived (my estimate; no DPS yield found) | `revenue/school_bond_financing.md` | No | 2026-11-18 |
+| Bond term (proposed) | 20 years | Derived (typical school GO) | `revenue/school_bond_financing.md` | No | 2026-11-18 |
+| DPS 2024 bond size | ~$975M authorized; Series 2025A&B $498.3M (Jan 2025) | Source | [Piper Sandler](https://www.pipersandler.com/public-finance-transactions/schooldistrictno1inthecityandcountyofdenverco-2025-01-22) | Yes ($498.3M listed; Bond Buyer says >$800M total, unreconciled) | 2026-11-18 |
+| Tax-exempt bonds reduce 48E credit | Up to 15% (lesser of 15% or the tax-exempt-financed fraction), via 48(a)(4) -> 45(b)(3) | Source | [26 USC 48](https://www.law.cornell.edu/uscode/text/26/48), [26 USC 45](https://www.law.cornell.edu/uscode/text/26/45), [IRS FAQ](https://www.irs.gov/credits-deductions/elective-pay-and-transferability-frequently-asked-questions-elective-pay) | Yes (15% cap); fraction terms not read | 2026-11-18 |
+| DPS UTGO rating | Moody's Aaa (Aa1 before), Jan 2025 | Source | [Bond Buyer](https://www.bondbuyer.com/news/moodys-upgrades-denver-public-schools-bond-ratings) | Yes | 2026-11-18 |
