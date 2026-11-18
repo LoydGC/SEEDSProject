@@ -212,17 +212,19 @@ Baseline model (Gavin 2026-11-18): `englewood_abb6_b_itc_sr_mgc_5pct` (scenario 
 
 ## EV bus sandbox, not in baseline (added 2026-11-18, thread: Sandbox single EV bus model)
 
-Files: `reopt/ev_bus_sandbox/` (`build_ev_bus_sandbox.py`, `ev_bus_sandbox.xlsx`). Standalone; no REopt; baseline untouched. The eesi.org page could not be fetched (host blocked in the cloud session, also from the device shell), so article figures are from a search-result excerpt and are UNVERIFIED.
+Files: `reopt/ev_bus_sandbox/` (`build_ev_bus_sandbox.py`, `ev_bus_sandbox.xlsx`). Standalone; no REopt; baseline untouched. Article figures verified against a PDF copy of the EESI page supplied by Gavin (eesi.org is blocked from the cloud session): `revenue/sources/EESI_electric_school_buses_Colorado_2022-01-26.pdf`.
 
 | Assumption | Value | Set by | Source | Verified | Added |
 |---|---|---|---|---|---|
-| EV bus sandbox, not in baseline: diesel fuel cost | $0.43/mi | Gavin (article) | [EESI article](https://www.eesi.org/articles/view/new-electric-school-buses-in-colorado-provide-safer-cleaner-cheaper-rides) | No (search excerpt only) | 2026-11-18 |
-| EV bus sandbox, not in baseline: EV fuel cost | $0.16/mi (West Grand bus, Kremmling) | Gavin (article) | same | No (search excerpt only) | 2026-11-18 |
-| EV bus sandbox, not in baseline: maintenance savings | $0/mi placeholder (article figure not confirmed) | Placeholder | same | No | 2026-11-18 |
-| EV bus sandbox, not in baseline: EV bus price | $400,000 | Gavin (article) | same | No (not read on page) | 2026-11-18 |
-| EV bus sandbox, not in baseline: operating life | 20 yr | Gavin (article) | same | No (not read on page) | 2026-11-18 |
+| EV bus sandbox, not in baseline: diesel fuel cost | $0.43/mi ("cost of fueling ... about $0.43 per mile for a comparable diesel bus"); fuel only | Gavin (article) | [EESI article](https://www.eesi.org/articles/view/new-electric-school-buses-in-colorado-provide-safer-cleaner-cheaper-rides) | Yes (PDF copy) | 2026-11-18 |
+| EV bus sandbox, not in baseline: EV fuel cost | $0.16/mi (West Grand bus, Kremmling); fuel only | Gavin (article) | same | Yes (PDF copy) | 2026-11-18 |
+| EV bus sandbox, not in baseline: maintenance savings | $0/mi placeholder. Article gives no $/mi, only that operation and maintenance costs are "much lower" | Placeholder | same | Yes (none stated) | 2026-11-18 |
+| EV bus sandbox, not in baseline: EV bus price | $400,000 ("or nearly twice the cost of a diesel bus") | Gavin (article) | same | Yes (PDF copy) | 2026-11-18 |
+| EV bus sandbox, not in baseline: operating life | 20 yr ("20-year expected lifetime") | Gavin (article) | same | Yes (PDF copy) | 2026-11-18 |
+| EV bus sandbox, not in baseline: EV minus diesel bus price delta | $140,000 (La Plata quote); implies diesel bus about $260k (derived) | Source; implied value derived | same | Yes (quote); derived value not in article | 2026-11-18 |
+| EV bus sandbox, not in baseline: avoided diesel bus purchase | $0 default (full $400k as capex per Gavin spec); $260k alternative shown on Sensitivity sheet | Default; Gavin to decide | same (derived) | n/a | 2026-11-18 |
 | EV bus sandbox, not in baseline: discount rate | 5% | Gavin (standing rule) | [municipalbonds.com](https://www.municipalbonds.com/news/2025/09/23/school-district-bonds-rally-as-federal-funding-cliff-approaches/) | Per project log | 2026-11-18 |
-| EV bus sandbox, not in baseline: annual miles | 12,000 mi/yr (range 12k-15k) | Sandbox assumption (derived from search results) | [School Bus Fleet](https://www.schoolbusfleet.com/10010279/why-miles-matter) (12,000); EDF/AFDC use 15,000 | No (not fetched) | 2026-11-18 |
-| EV bus sandbox, not in baseline: bidirectional charger cost | $50,000 UNSOURCED PLACEHOLDER | Claude placeholder; Gavin to set | none (resources.org notes V2G premium can exceed $100k incl. grid upgrades; not fetched) | No | 2026-11-18 |
-| EV bus sandbox, not in baseline: incentives | $0 | Default; Gavin to decide | n/a | n/a | 2026-11-18 |
-| EV bus sandbox, not in baseline: V2G/DR annual value | $0 | Default; not modeled | n/a | n/a | 2026-11-18 |
+| EV bus sandbox, not in baseline: annual miles | 12,000 mi/yr (range 12k-15k). NOT in the article | Sandbox assumption (derived from search results) | [School Bus Fleet](https://www.schoolbusfleet.com/10010279/why-miles-matter) (12,000); EDF/AFDC use 15,000 | No (seen in search results, not fetched) | 2026-11-18 |
+| EV bus sandbox, not in baseline: bidirectional charger cost | $50,000 UNSOURCED PLACEHOLDER. Article gives no charger price (Durango used $210,000 grants + utility funds for bus + charger) | Claude placeholder; Gavin to set | none (resources.org notes V2G premium can exceed $100k incl. grid upgrades; not fetched) | No | 2026-11-18 |
+| EV bus sandbox, not in baseline: incentives | $0 (article: grants funded the Colorado buses; RAQC Alt Fuels Colorado, USDA RESP loan for the charger) | Default; Gavin to decide | same | n/a | 2026-11-18 |
+| EV bus sandbox, not in baseline: V2G/DR annual value | $0, not modeled. Article gives no battery kWh or charger kW; La Plata says peak shaving can repay the $140k delta plus charger in 5 years (utility-side claim, no $ figures) | Default | same | n/a | 2026-11-18 |
