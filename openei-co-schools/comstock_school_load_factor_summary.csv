@@ -1,0 +1,25 @@
+group,subset,n,lf_min,min_bldg_id,min_sqft,min_hvac,lf_max,max_bldg_id,max_sqft,max_hvac,lf_mean,lf_median,lf_p25,lf_p75
+Xcel all schools,all,308,0.091,88074,21000.0,PTHP,0.38,96946,5500.0,PSZ-AC with gas coil,0.21,0.211,0.17,0.249
+Xcel all schools,excl_elec_resistance,257,0.091,88074,21000.0,PTHP,0.38,96946,5500.0,PSZ-AC with gas coil,0.21,0.21,0.177,0.244
+Xcel all schools,gas_heated_only,221,0.103,50904,300000.0,PVAV with gas boiler reheat,0.38,96946,5500.0,PSZ-AC with gas coil,0.218,0.215,0.187,0.245
+Xcel primary,all,174,0.095,66776,35000.0,DOAS with water source heat pumps with ground source heat pump,0.38,96946,5500.0,PSZ-AC with gas coil,0.218,0.217,0.178,0.254
+Xcel primary,excl_elec_resistance,135,0.095,66776,35000.0,DOAS with water source heat pumps with ground source heat pump,0.38,96946,5500.0,PSZ-AC with gas coil,0.225,0.222,0.192,0.259
+Xcel primary,gas_heated_only,111,0.141,56518,35000.0,VAV air-cooled chiller with gas boiler reheat,0.38,96946,5500.0,PSZ-AC with gas coil,0.235,0.227,0.202,0.264
+Xcel secondary,all,134,0.091,88074,21000.0,PTHP,0.38,59954,35000.0,PVAV with gas heat with electric reheat,0.2,0.195,0.169,0.231
+Xcel secondary,excl_elec_resistance,122,0.091,88074,21000.0,PTHP,0.329,63545,175000.0,VAV chiller with gas boiler reheat,0.193,0.19,0.167,0.224
+Xcel secondary,gas_heated_only,110,0.103,50904,300000.0,PVAV with gas boiler reheat,0.329,63545,175000.0,VAV chiller with gas boiler reheat,0.202,0.195,0.178,0.228
+Jeffco all schools,all,208,0.1,60692,35000.0,PVAV with PFP boxes,0.38,59954,35000.0,PVAV with gas heat with electric reheat,0.208,0.205,0.168,0.249
+Jeffco all schools,excl_elec_resistance,171,0.1,101739,125000.0,PTHP,0.343,49206,35000.0,VAV chiller with gas boiler reheat,0.209,0.207,0.172,0.244
+Jeffco all schools,gas_heated_only,148,0.103,50904,300000.0,PVAV with gas boiler reheat,0.343,49206,35000.0,VAV chiller with gas boiler reheat,0.214,0.211,0.18,0.246
+Jeffco primary,all,126,0.1,60692,35000.0,PVAV with PFP boxes,0.375,67423,67000.0,PVAV with gas heat with electric reheat,0.21,0.212,0.162,0.253
+Jeffco primary,excl_elec_resistance,98,0.105,66769,58000.0,DOAS with water source heat pumps with ground source heat pump,0.343,49206,35000.0,VAV chiller with gas boiler reheat,0.218,0.217,0.182,0.254
+Jeffco primary,gas_heated_only,78,0.141,56518,35000.0,VAV air-cooled chiller with gas boiler reheat,0.343,49206,35000.0,VAV chiller with gas boiler reheat,0.227,0.222,0.194,0.261
+Jeffco secondary,all,82,0.1,101739,125000.0,PTHP,0.38,59954,35000.0,PVAV with gas heat with electric reheat,0.205,0.195,0.175,0.235
+Jeffco secondary,excl_elec_resistance,73,0.1,101739,125000.0,PTHP,0.329,63545,175000.0,VAV chiller with gas boiler reheat,0.196,0.19,0.17,0.221
+Jeffco secondary,gas_heated_only,70,0.103,50904,300000.0,PVAV with gas boiler reheat,0.329,63545,175000.0,VAV chiller with gas boiler reheat,0.2,0.192,0.178,0.223
+Xcel secondary 58k sf (7),all,7,0.17,101249,58000.0,PSZ-AC with gas coil,0.296,59964,58000.0,PVAV with gas heat with electric reheat,0.22,0.225,0.189,0.237
+Xcel secondary 58k sf (7),excl_elec_resistance,6,0.17,101249,58000.0,PSZ-AC with gas coil,0.245,70561,58000.0,VAV air-cooled chiller with gas boiler reheat,0.208,0.207,0.188,0.228
+Xcel secondary 58k sf (7),gas_heated_only,6,0.17,101249,58000.0,PSZ-AC with gas coil,0.245,70561,58000.0,VAV air-cooled chiller with gas boiler reheat,0.208,0.207,0.188,0.228
+Jeffco secondary 35-58k sf (15),all,15,0.107,88079,35000.0,PTHP,0.38,59954,35000.0,PVAV with gas heat with electric reheat,0.21,0.188,0.179,0.226
+Jeffco secondary 35-58k sf (15),excl_elec_resistance,12,0.107,88079,35000.0,PTHP,0.24,34999,35000.0,PSZ-AC with gas boiler,0.181,0.184,0.176,0.189
+Jeffco secondary 35-58k sf (15),gas_heated_only,11,0.156,35002,35000.0,PSZ-AC with gas boiler,0.24,34999,35000.0,PSZ-AC with gas boiler,0.188,0.184,0.179,0.19

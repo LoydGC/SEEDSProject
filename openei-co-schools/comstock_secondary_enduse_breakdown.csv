@@ -1,0 +1,19 @@
+group,n_models,metric,pct_critical_heat_intlight_cool_fans_water,pct_heating,pct_interior_lighting,pct_cooling,pct_fans,pct_water_systems,pct_pumps,pct_interior_equipment,pct_exterior_lighting,pct_refrigeration,pct_heat_recovery,pct_heat_rejection,note
+"Xcel secondary 58k sf (6, excl 59964 elec reheat)",6,annual,72.6,0.0,23.6,20.8,24.2,4.0,1.7,13.6,7.8,4.0,0.2,0.0,
+"Xcel secondary 58k sf (6, excl 59964 elec reheat)",6,peak_15min,94.9,0.0,5.9,69.7,18.1,1.2,0.3,3.0,0.0,1.5,0.2,0.0,aggregate peak interval ending 2018-06-28 14:00:00
+"Xcel secondary 58k sf (6, excl 59964 elec reheat)",6,school_year_SepMay,68.9,0.0,27.0,10.6,26.6,4.7,2.0,15.8,9.1,4.1,0.2,0.0,
+"Xcel secondary 58k sf (6, excl 59964 elec reheat)",6,summer_JunAug,81.5,0.0,15.9,44.5,18.7,2.4,1.2,8.7,5.0,3.6,0.2,0.0,
+"Xcel secondary 58k sf (6, excl 59964 elec reheat)",6,summer_wkday_12to6pm,90.9,0.0,10.1,57.8,20.6,2.4,0.5,6.2,0.0,1.9,0.4,0.0,
+"Xcel secondary 58k sf (6, excl 59964 elec reheat)",6,natural_gas_vs_electric_annual_kWh,,,,,,,,,,,,,gas heating = 57.8% of site energy; gas SWH = 3.1%; gas kitchen equip = 0.5%; electric heating = 0.0%; heating fuel share gas 100% / elec 0%
+Xcel secondary gas-heated (110),110,annual,75.1,0.0,17.7,24.1,30.3,3.0,2.4,10.6,5.7,5.1,1.0,0.1,
+Xcel secondary gas-heated (110),110,peak_15min,92.5,0.0,4.2,64.6,22.9,0.8,1.2,2.6,0.0,2.7,0.6,0.4,aggregate peak interval ending 2018-06-28 15:00:00
+Xcel secondary gas-heated (110),110,school_year_SepMay,71.7,0.0,20.8,13.4,33.9,3.6,2.5,12.5,6.8,5.4,1.1,0.1,
+Xcel secondary gas-heated (110),110,summer_JunAug,82.3,0.0,11.2,46.7,22.7,1.7,2.4,6.6,3.4,4.3,0.7,0.3,
+Xcel secondary gas-heated (110),110,summer_wkday_12to6pm,90.4,0.0,7.6,56.0,25.2,1.6,1.7,4.6,0.0,2.1,1.0,0.3,
+Xcel secondary gas-heated (110),110,natural_gas_vs_electric_annual_kWh,,,,,,,,,,,,,gas heating = 58.8% of site energy; gas SWH = 2.3%; gas kitchen equip = 1.3%; electric heating = 0.0%; heating fuel share gas 100% / elec 0%
+Xcel secondary all (134),134,annual,76.6,4.7,16.8,23.3,29.0,2.8,2.2,10.0,5.4,4.8,0.9,0.1,
+Xcel secondary all (134),134,peak_15min,92.5,0.0,4.1,64.9,22.8,0.7,1.1,2.6,0.0,2.7,0.6,0.4,aggregate peak interval ending 2018-06-28 15:00:00
+Xcel secondary all (134),134,school_year_SepMay,73.9,6.7,19.3,12.8,31.8,3.3,2.2,11.5,6.3,5.0,1.0,0.1,
+Xcel secondary all (134),134,summer_JunAug,82.6,0.3,11.1,46.9,22.7,1.6,2.3,6.5,3.4,4.2,0.7,0.3,
+Xcel secondary all (134),134,summer_wkday_12to6pm,90.5,0.0,7.6,56.3,25.1,1.5,1.7,4.5,0.0,2.1,0.9,0.3,
+Xcel secondary all (134),134,natural_gas_vs_electric_annual_kWh,,,,,,,,,,,,,gas heating = 56.6% of site energy; gas SWH = 2.3%; gas kitchen equip = 1.3%; electric heating = 1.9%; heating fuel share gas 97% / elec 3%

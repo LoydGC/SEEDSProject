@@ -1,0 +1,309 @@
+bldg_id,type,sqft,yr,hvac,heating_class,in_jeffco,in_xcel58k_subset,in_jeffco35_58k_subset,annual_kwh,avg_kw,peak_kw,load_factor,peak_timestamp_end,peak_month,elec_heat_share
+37424,PrimarySchool,5500.0,1994,PSZ-AC with gas coil,gas,True,False,False,71199.0,8.13,30.72,0.2646,2018-06-13 19:15:00,6,0.0
+37427,PrimarySchool,5500.0,1969,PSZ-AC with gas coil,gas,True,False,False,57061.0,6.51,21.5,0.3029,2018-06-28 15:00:00,6,0.0
+55323,PrimarySchool,5500.0,1977,PVAV with gas boiler reheat,gas,True,False,False,58143.0,6.64,33.08,0.2006,2018-06-28 16:00:00,6,0.0
+55328,PrimarySchool,5500.0,1960,PVAV with gas boiler reheat,gas,True,False,False,77201.0,8.81,40.46,0.2178,2018-06-28 17:30:00,6,0.0
+55330,PrimarySchool,5500.0,2000,PVAV with gas boiler reheat,gas,True,False,False,64814.0,7.4,28.17,0.2626,2018-06-28 17:00:00,6,0.0
+77146,PrimarySchool,5500.0,1940,PVAV with gas heat with electric reheat,electric resistance,True,False,False,122960.0,14.04,78.66,0.1784,2018-02-20 10:45:00,2,0.492
+77147,PrimarySchool,5500.0,1964,PVAV with gas heat with electric reheat,electric resistance,False,False,False,352422.0,40.23,168.97,0.2381,2018-02-20 08:45:00,2,0.576
+91399,PrimarySchool,5500.0,1956,PSZ-AC with gas coil,gas,False,False,False,91180.0,10.41,39.24,0.2652,2018-06-27 15:00:00,6,0.0
+96939,PrimarySchool,5500.0,1964,PSZ-AC with gas coil,gas,False,False,False,79427.0,9.07,41.95,0.2162,2018-06-27 17:45:00,6,0.0
+96941,PrimarySchool,5500.0,1986,PSZ-AC with gas coil,gas,False,False,False,187960.0,21.46,85.72,0.2503,2018-06-27 17:00:00,6,0.0
+96946,PrimarySchool,5500.0,2000,PSZ-AC with gas coil,gas,False,False,False,47650.0,5.44,14.3,0.3804,2018-09-18 15:00:00,9,0.0
+55322,PrimarySchool,10000.0,1945,PVAV with gas boiler reheat,gas,True,False,False,74465.0,8.5,58.75,0.1447,2018-06-27 15:00:00,6,0.0
+77139,PrimarySchool,10000.0,1935,PVAV with gas heat with electric reheat,electric resistance,True,False,False,255604.0,29.18,87.18,0.3347,2018-12-31 21:15:00,12,0.526
+77142,PrimarySchool,10000.0,1921,PVAV with gas heat with electric reheat,electric resistance,True,False,False,361907.0,41.31,184.91,0.2234,2018-02-10 13:00:00,2,0.397
+77148,PrimarySchool,10000.0,1956,PVAV with gas heat with electric reheat,electric resistance,True,False,False,264466.0,30.19,110.47,0.2733,2018-02-20 11:00:00,2,0.513
+80581,PrimarySchool,10000.0,1945,PSZ-AC with gas coil,gas,True,False,False,85423.0,9.75,46.03,0.2118,2018-06-28 15:00:00,6,0.0
+91398,PrimarySchool,10000.0,1986,PSZ-AC with gas coil,gas,False,False,False,103410.0,11.8,33.95,0.3477,2018-06-28 15:00:00,6,0.0
+96938,PrimarySchool,10000.0,1966,PSZ-AC with gas coil,gas,False,False,False,83044.0,9.48,37.45,0.2531,2018-06-13 15:00:00,6,0.0
+96948,PrimarySchool,10000.0,1990,PSZ-AC with gas coil,gas,False,False,False,95797.0,10.94,32.64,0.3351,2018-06-14 15:00:00,6,0.0
+102088,PrimarySchool,10000.0,1956,PSZ-AC with electric coil,electric resistance,True,False,False,211066.0,24.09,200.74,0.12,2018-02-20 10:00:00,2,0.528
+102089,PrimarySchool,10000.0,1956,PSZ-AC with electric coil,electric resistance,False,False,False,348255.0,39.76,191.62,0.2075,2018-02-20 08:45:00,2,0.452
+37418,PrimarySchool,21000.0,1959,PSZ-AC with gas coil,gas,True,False,False,490858.0,56.03,207.87,0.2696,2018-06-28 17:00:00,6,0.0
+37419,PrimarySchool,21000.0,1961,PSZ-AC with gas coil,gas,True,False,False,180470.0,20.6,106.58,0.1933,2018-06-28 16:15:00,6,0.0
+37420,PrimarySchool,21000.0,2013,PSZ-AC with gas coil,gas,True,False,False,119321.0,13.62,58.9,0.2312,2018-09-17 13:00:00,9,0.0
+37421,PrimarySchool,21000.0,2000,PSZ-AC with gas coil,gas,True,False,False,160649.0,18.34,88.1,0.2082,2018-06-28 13:00:00,6,0.0
+37423,PrimarySchool,21000.0,1979,PSZ-AC with gas coil,gas,True,False,False,137060.0,15.65,61.54,0.2542,2018-06-14 15:00:00,6,0.0
+37428,PrimarySchool,21000.0,1998,PSZ-AC with gas coil,gas,True,False,False,222815.0,25.44,104.58,0.2432,2018-06-28 17:00:00,6,0.0
+39793,PrimarySchool,21000.0,1976,PSZ-AC with gas coil,gas,True,False,False,355549.0,40.59,182.39,0.2225,2018-09-13 16:00:00,9,0.0
+48843,PrimarySchool,21000.0,1983,PVAV with gas boiler reheat,gas,True,False,False,159305.0,18.19,93.81,0.1938,2018-06-14 15:00:00,6,0.0
+48847,PrimarySchool,21000.0,1906,PVAV with gas boiler reheat,gas,True,False,False,283807.0,32.4,172.77,0.1875,2018-06-28 18:00:00,6,0.0
+49210,PrimarySchool,21000.0,1960,VAV chiller with gas boiler reheat,gas,True,False,False,133380.0,15.23,67.74,0.2248,2018-06-28 13:15:00,6,0.0
+55325,PrimarySchool,21000.0,1962,PVAV with gas boiler reheat,gas,True,False,False,149731.0,17.09,101.83,0.1679,2018-06-28 18:15:00,6,0.0
+55327,PrimarySchool,21000.0,1970,PVAV with gas boiler reheat,gas,True,False,False,177662.0,20.28,121.72,0.1666,2018-06-28 15:00:00,6,0.0
+55329,PrimarySchool,21000.0,1924,PVAV with gas boiler reheat,gas,True,False,False,115726.0,13.21,67.32,0.1962,2018-06-28 16:15:00,6,0.0
+55331,PrimarySchool,21000.0,2001,PVAV with gas boiler reheat,gas,True,False,False,351406.0,40.11,147.97,0.2711,2018-06-28 16:00:00,6,0.0
+56513,PrimarySchool,21000.0,1976,VAV air-cooled chiller with gas boiler reheat,gas,True,False,False,139498.0,15.92,105.24,0.1513,2018-06-28 15:00:00,6,0.0
+56514,PrimarySchool,21000.0,1976,VAV air-cooled chiller with gas boiler reheat,gas,True,False,False,161750.0,18.46,110.11,0.1677,2018-06-28 16:00:00,6,0.0
+56517,PrimarySchool,21000.0,2007,VAV air-cooled chiller with gas boiler reheat,gas,True,False,False,184239.0,21.03,99.01,0.2124,2018-06-28 15:15:00,6,0.0
+60685,PrimarySchool,21000.0,1986,PVAV with PFP boxes,electric resistance,True,False,False,396418.0,45.25,342.2,0.1322,2018-02-20 08:30:00,2,0.475
+60687,PrimarySchool,21000.0,1992,PVAV with PFP boxes,electric resistance,True,False,False,488203.0,55.73,282.08,0.1976,2018-02-21 06:00:00,2,0.551
+60695,PrimarySchool,21000.0,1997,PVAV with PFP boxes,electric resistance,True,False,False,422885.0,48.27,404.76,0.1193,2018-01-01 09:30:00,1,0.386
+64999,PrimarySchool,21000.0,1980,PSZ-AC with gas boiler,gas,False,False,False,153677.0,17.54,91.24,0.1923,2018-06-14 17:00:00,6,0.0
+70093,PrimarySchool,21000.0,1967,DOAS with fan coil air-cooled chiller with boiler,gas,True,False,False,170278.0,19.44,79.22,0.2454,2018-09-18 15:00:00,9,0.0
+70100,PrimarySchool,21000.0,1958,DOAS with fan coil air-cooled chiller with boiler,gas,False,False,False,158367.0,18.08,101.44,0.1782,2018-06-28 15:00:00,6,0.0
+72355,PrimarySchool,21000.0,1984,DOAS with water source heat pumps cooling tower with boiler,heat pump,True,False,False,358457.0,40.92,193.62,0.2113,2018-06-28 18:00:00,6,0.106
+77140,PrimarySchool,21000.0,1964,PVAV with gas heat with electric reheat,electric resistance,False,False,False,473287.0,54.03,204.71,0.2639,2018-01-10 21:45:00,1,0.549
+77141,PrimarySchool,21000.0,2002,PVAV with gas heat with electric reheat,electric resistance,False,False,False,401324.0,45.81,156.31,0.2931,2018-02-12 11:30:00,2,0.404
+77145,PrimarySchool,21000.0,2000,PVAV with gas heat with electric reheat,electric resistance,True,False,False,457205.0,52.19,324.31,0.1609,2018-02-20 11:15:00,2,0.534
+80591,PrimarySchool,21000.0,1994,PSZ-AC with gas coil,gas,True,False,False,207474.0,23.68,117.05,0.2023,2018-06-28 16:30:00,6,0.0
+91394,PrimarySchool,21000.0,1986,PSZ-AC with gas coil,gas,False,False,False,216527.0,24.72,94.04,0.2628,2018-06-13 17:00:00,6,0.0
+91400,PrimarySchool,21000.0,1969,PSZ-AC with gas coil,gas,False,False,False,167884.0,19.16,86.82,0.2208,2018-06-28 16:15:00,6,0.0
+91401,PrimarySchool,21000.0,1910,PSZ-AC with gas coil,gas,False,False,False,173198.0,19.77,73.2,0.2701,2018-06-27 15:00:00,6,0.0
+95065,PrimarySchool,21000.0,1975,PSZ-AC with gas coil,gas,False,False,False,483564.0,55.2,176.96,0.3119,2018-06-27 16:00:00,6,0.0
+95070,PrimarySchool,21000.0,1985,PSZ-AC with gas coil,gas,False,False,False,121156.0,13.83,43.37,0.3189,2018-06-13 14:00:00,6,0.0
+96937,PrimarySchool,21000.0,1956,PSZ-AC with gas coil,gas,False,False,False,429656.0,49.05,184.18,0.2663,2018-07-09 18:00:00,7,0.0
+96940,PrimarySchool,21000.0,1956,PSZ-AC with gas coil,gas,False,False,False,229090.0,26.15,115.0,0.2274,2018-06-28 15:30:00,6,0.0
+96942,PrimarySchool,21000.0,1984,PSZ-AC with gas coil,gas,False,False,False,165547.0,18.9,80.94,0.2335,2018-06-28 16:00:00,6,0.0
+96943,PrimarySchool,21000.0,1920,PSZ-AC with gas coil,gas,False,False,False,105581.0,12.05,45.37,0.2656,2018-06-14 12:00:00,6,0.0
+96947,PrimarySchool,21000.0,1981,PSZ-AC with gas coil,gas,False,False,False,180689.0,20.63,95.32,0.2164,2018-06-28 16:00:00,6,0.0
+102086,PrimarySchool,21000.0,1959,PSZ-AC with electric coil,electric resistance,True,False,False,409647.0,46.76,326.11,0.1434,2018-01-16 07:45:00,1,0.343
+102091,PrimarySchool,21000.0,2001,PSZ-AC with electric coil,electric resistance,False,False,False,310110.0,35.4,355.16,0.0997,2018-02-20 09:45:00,2,0.573
+102092,PrimarySchool,21000.0,1959,PSZ-AC with electric coil,electric resistance,False,False,False,392133.0,44.76,341.78,0.131,2018-02-21 08:15:00,2,0.371
+102094,PrimarySchool,21000.0,2001,PSZ-AC with electric coil,electric resistance,True,False,False,419121.0,47.84,440.56,0.1086,2018-12-31 18:15:00,12,0.668
+102095,PrimarySchool,21000.0,1964,PSZ-AC with electric coil,electric resistance,False,False,False,436790.0,49.86,326.11,0.1529,2018-01-22 07:30:00,1,0.373
+39797,PrimarySchool,35000.0,1980,PSZ-AC with gas coil,gas,True,False,False,199615.0,22.79,113.47,0.2008,2018-06-14 15:00:00,6,0.0
+39799,PrimarySchool,35000.0,1997,PSZ-AC with gas coil,gas,True,False,False,310160.0,35.41,118.57,0.2986,2018-09-13 16:00:00,9,0.0
+48842,PrimarySchool,35000.0,2012,PVAV with gas boiler reheat,gas,True,False,False,206498.0,23.57,82.66,0.2852,2018-06-27 15:00:00,6,0.0
+48846,PrimarySchool,35000.0,1964,PVAV with gas boiler reheat,gas,True,False,False,189915.0,21.68,133.99,0.1618,2018-06-28 16:00:00,6,0.0
+48849,PrimarySchool,35000.0,1980,PVAV with gas boiler reheat,gas,True,False,False,195927.0,22.37,158.31,0.1413,2018-06-05 16:00:00,6,0.0
+49201,PrimarySchool,35000.0,1930,VAV chiller with gas boiler reheat,gas,True,False,False,338376.0,38.63,115.78,0.3336,2018-06-28 16:00:00,6,0.0
+49205,PrimarySchool,35000.0,1924,VAV chiller with gas boiler reheat,gas,True,False,False,322340.0,36.8,117.26,0.3138,2018-06-28 15:00:00,6,0.0
+49206,PrimarySchool,35000.0,1951,VAV chiller with gas boiler reheat,gas,True,False,False,513419.0,58.61,170.83,0.3431,2018-06-27 17:00:00,6,0.0
+49208,PrimarySchool,35000.0,1977,VAV chiller with gas boiler reheat,gas,True,False,False,248880.0,28.41,102.24,0.2779,2018-09-18 15:45:00,9,0.0
+56510,PrimarySchool,35000.0,2000,VAV air-cooled chiller with gas boiler reheat,gas,True,False,False,244173.0,27.87,184.21,0.1513,2018-06-05 15:00:00,6,0.0
+56518,PrimarySchool,35000.0,1984,VAV air-cooled chiller with gas boiler reheat,gas,True,False,False,208765.0,23.83,169.3,0.1408,2018-06-05 15:00:00,6,0.0
+60686,PrimarySchool,35000.0,1955,PVAV with PFP boxes,electric resistance,True,False,False,570546.0,65.13,495.57,0.1314,2018-02-20 10:30:00,2,0.612
+60689,PrimarySchool,35000.0,1987,PVAV with PFP boxes,electric resistance,True,False,False,663188.0,75.71,300.0,0.2524,2018-02-21 05:00:00,2,0.631
+60691,PrimarySchool,35000.0,2002,PVAV with PFP boxes,electric resistance,True,False,False,696231.0,79.48,680.39,0.1168,2018-02-20 09:00:00,2,0.559
+60692,PrimarySchool,35000.0,1962,PVAV with PFP boxes,electric resistance,True,False,False,564322.0,64.42,645.11,0.0999,2018-02-20 10:00:00,2,0.627
+64993,PrimarySchool,35000.0,1976,PSZ-AC with gas boiler,gas,True,False,False,298367.0,34.06,156.44,0.2177,2018-06-13 16:30:00,6,0.0
+64998,PrimarySchool,35000.0,2001,PSZ-AC with gas boiler,gas,True,False,False,248823.0,28.4,120.27,0.2362,2018-06-28 16:00:00,6,0.001
+65001,PrimarySchool,35000.0,1964,PSZ-AC with gas boiler,gas,True,False,False,409433.0,46.74,203.99,0.2291,2018-06-28 15:00:00,6,0.0
+65003,PrimarySchool,35000.0,1960,PSZ-AC with gas boiler,gas,False,False,False,324559.0,37.05,170.29,0.2176,2018-06-28 15:00:00,6,0.0
+66770,PrimarySchool,35000.0,1960,DOAS with water source heat pumps with ground source heat pump,heat pump,True,False,False,402833.0,45.99,387.19,0.1188,2018-01-16 08:00:00,1,0.366
+66773,PrimarySchool,35000.0,1973,DOAS with water source heat pumps with ground source heat pump,heat pump,True,False,False,346723.0,39.58,268.73,0.1473,2018-02-20 09:00:00,2,0.182
+66774,PrimarySchool,35000.0,1960,DOAS with water source heat pumps with ground source heat pump,heat pump,True,False,False,495240.0,56.53,406.54,0.1391,2018-02-20 08:00:00,2,0.302
+66776,PrimarySchool,35000.0,1985,DOAS with water source heat pumps with ground source heat pump,heat pump,False,False,False,430306.0,49.12,516.51,0.0951,2018-12-31 10:00:00,12,0.387
+66780,PrimarySchool,35000.0,1954,DOAS with water source heat pumps with ground source heat pump,heat pump,True,False,False,382332.0,43.65,363.19,0.1202,2018-02-21 12:30:00,2,0.312
+67418,PrimarySchool,35000.0,1995,PVAV with gas heat with electric reheat,electric resistance,False,False,False,567010.0,64.73,255.1,0.2537,2018-12-31 16:00:00,12,0.502
+67422,PrimarySchool,35000.0,2009,PVAV with gas heat with electric reheat,electric resistance,False,False,False,490328.0,55.97,225.39,0.2483,2018-02-19 13:00:00,2,0.58
+67424,PrimarySchool,35000.0,1986,PVAV with gas heat with electric reheat,electric resistance,True,False,False,431386.0,49.24,230.77,0.2134,2018-02-20 09:45:00,2,0.449
+70097,PrimarySchool,35000.0,1986,DOAS with fan coil air-cooled chiller with boiler,gas,False,False,False,297005.0,33.9,168.26,0.2015,2018-06-28 16:00:00,6,0.0
+70098,PrimarySchool,35000.0,2001,DOAS with fan coil air-cooled chiller with boiler,gas,True,False,False,314548.0,35.91,144.34,0.2488,2018-06-28 17:00:00,6,0.0
+70103,PrimarySchool,35000.0,2003,DOAS with fan coil air-cooled chiller with boiler,gas,False,False,False,275079.0,31.4,157.67,0.1992,2018-06-28 18:00:00,6,0.0
+72349,PrimarySchool,35000.0,2003,DOAS with water source heat pumps cooling tower with boiler,heat pump,True,False,False,449827.0,51.35,200.39,0.2562,2018-09-17 13:30:00,9,0.091
+72352,PrimarySchool,35000.0,2003,DOAS with water source heat pumps cooling tower with boiler,heat pump,False,False,False,355258.0,40.55,200.89,0.2019,2018-02-20 08:45:00,2,0.09
+72353,PrimarySchool,35000.0,1970,DOAS with water source heat pumps cooling tower with boiler,heat pump,True,False,False,320505.0,36.59,149.66,0.2445,2018-06-28 13:30:00,6,0.052
+72354,PrimarySchool,35000.0,1998,DOAS with water source heat pumps cooling tower with boiler,heat pump,True,False,False,365469.0,41.72,167.16,0.2496,2018-02-20 11:00:00,2,0.059
+72356,PrimarySchool,35000.0,1987,DOAS with water source heat pumps cooling tower with boiler,heat pump,False,False,False,364661.0,41.63,134.82,0.3088,2018-09-13 15:00:00,9,0.059
+81920,PrimarySchool,35000.0,2001,VAV chiller with gas boiler reheat,gas,False,False,False,284184.0,32.44,89.53,0.3623,2018-06-14 15:00:00,6,0.0
+88502,PrimarySchool,35000.0,1999,PSZ-AC with gas coil,gas,False,False,False,171893.0,19.62,106.22,0.1847,2018-06-14 14:00:00,6,0.0
+88507,PrimarySchool,35000.0,1955,PSZ-AC with gas coil,gas,False,False,False,330780.0,37.76,180.29,0.2094,2018-06-28 16:00:00,6,0.0
+39794,PrimarySchool,46000.0,2004,PSZ-AC with gas coil,gas,True,False,False,329542.0,37.62,173.77,0.2165,2018-06-28 15:45:00,6,0.0
+39796,PrimarySchool,46000.0,1999,PSZ-AC with gas coil,gas,True,False,False,288174.0,32.9,176.27,0.1866,2018-06-28 13:00:00,6,0.0
+39801,PrimarySchool,46000.0,1998,PSZ-AC with gas coil,gas,True,False,False,607878.0,69.39,263.26,0.2636,2018-06-28 16:00:00,6,0.0
+39804,PrimarySchool,46000.0,1970,PSZ-AC with gas coil,gas,True,False,False,688794.0,78.63,280.84,0.28,2018-09-13 16:30:00,9,0.0
+48844,PrimarySchool,46000.0,2005,PVAV with gas boiler reheat,gas,True,False,False,404665.0,46.19,199.01,0.2321,2018-06-14 17:00:00,6,0.0
+48848,PrimarySchool,46000.0,1983,PVAV with gas boiler reheat,gas,True,False,False,445975.0,50.91,234.47,0.2171,2018-06-28 13:00:00,6,0.0
+48850,PrimarySchool,46000.0,2001,PVAV with gas boiler reheat,gas,False,False,False,386084.0,44.07,191.78,0.2298,2018-06-28 15:00:00,6,0.0
+48851,PrimarySchool,46000.0,1950,PVAV with gas boiler reheat,gas,True,False,False,386861.0,44.16,300.31,0.1471,2018-06-14 15:00:00,6,0.0
+48852,PrimarySchool,46000.0,1968,PVAV with gas boiler reheat,gas,True,False,False,546161.0,62.35,281.05,0.2218,2018-06-28 16:00:00,6,0.0
+49207,PrimarySchool,46000.0,1980,VAV chiller with gas boiler reheat,gas,True,False,False,436027.0,49.77,150.23,0.3313,2018-09-13 18:15:00,9,0.0
+49209,PrimarySchool,46000.0,1975,VAV chiller with gas boiler reheat,gas,True,False,False,325843.0,37.2,116.96,0.318,2018-06-13 16:30:00,6,0.0
+49211,PrimarySchool,46000.0,1962,VAV chiller with gas boiler reheat,gas,True,False,False,345664.0,39.46,155.04,0.2545,2018-06-14 14:15:00,6,0.0
+56509,PrimarySchool,46000.0,1918,VAV air-cooled chiller with gas boiler reheat,gas,False,False,False,510628.0,58.29,241.44,0.2414,2018-06-28 15:00:00,6,0.0
+56511,PrimarySchool,46000.0,2002,VAV air-cooled chiller with gas boiler reheat,gas,True,False,False,244344.0,27.89,172.56,0.1616,2018-06-28 16:00:00,6,0.0
+56515,PrimarySchool,46000.0,1984,VAV air-cooled chiller with gas boiler reheat,gas,True,False,False,328863.0,37.54,177.07,0.212,2018-09-13 14:00:00,9,0.0
+60688,PrimarySchool,46000.0,2003,PVAV with PFP boxes,electric resistance,True,False,False,810092.0,92.48,747.01,0.1238,2018-02-20 10:00:00,2,0.496
+60690,PrimarySchool,46000.0,1976,PVAV with PFP boxes,electric resistance,True,False,False,860661.0,98.25,721.79,0.1361,2018-12-31 13:15:00,12,0.589
+60694,PrimarySchool,46000.0,1996,PVAV with PFP boxes,electric resistance,True,False,False,689429.0,78.7,670.22,0.1174,2018-02-20 10:30:00,2,0.488
+60696,PrimarySchool,46000.0,1983,PVAV with PFP boxes,electric resistance,True,False,False,713261.0,81.42,392.78,0.2073,2018-01-16 08:15:00,1,0.614
+64997,PrimarySchool,46000.0,1967,PSZ-AC with gas boiler,gas,True,False,False,428156.0,48.88,194.01,0.2519,2018-06-28 16:00:00,6,0.0
+65000,PrimarySchool,46000.0,1955,PSZ-AC with gas boiler,gas,True,False,False,358014.0,40.87,189.85,0.2153,2018-06-14 17:00:00,6,0.0
+65002,PrimarySchool,46000.0,1958,PSZ-AC with gas boiler,gas,True,False,False,517226.0,59.04,274.53,0.2151,2018-06-27 16:00:00,6,0.0
+66771,PrimarySchool,46000.0,1970,DOAS with water source heat pumps with ground source heat pump,heat pump,False,False,False,575161.0,65.66,567.67,0.1157,2018-02-21 07:15:00,2,0.29
+66772,PrimarySchool,46000.0,1959,DOAS with water source heat pumps with ground source heat pump,heat pump,True,False,False,647060.0,73.87,403.67,0.183,2018-01-16 10:00:00,1,0.119
+66775,PrimarySchool,46000.0,1981,DOAS with water source heat pumps with ground source heat pump,heat pump,True,False,False,620949.0,70.88,569.77,0.1244,2018-02-21 08:30:00,2,0.334
+66777,PrimarySchool,46000.0,1982,DOAS with water source heat pumps with ground source heat pump,heat pump,True,False,False,421619.0,48.13,426.16,0.1129,2018-02-20 09:00:00,2,0.188
+66779,PrimarySchool,46000.0,1964,DOAS with water source heat pumps with ground source heat pump,heat pump,True,False,False,713743.0,81.48,439.6,0.1853,2018-02-20 08:00:00,2,0.336
+67417,PrimarySchool,46000.0,1965,PVAV with gas heat with electric reheat,electric resistance,True,False,False,621671.0,70.97,260.78,0.2721,2018-12-31 11:45:00,12,0.538
+67421,PrimarySchool,46000.0,2004,PVAV with gas heat with electric reheat,electric resistance,True,False,False,626089.0,71.47,275.45,0.2595,2018-02-20 09:45:00,2,0.38
+67426,PrimarySchool,46000.0,1955,PVAV with gas heat with electric reheat,electric resistance,True,False,False,929593.0,106.12,472.19,0.2247,2018-02-10 11:15:00,2,0.389
+67428,PrimarySchool,46000.0,1979,PVAV with gas heat with electric reheat,electric resistance,False,False,False,949989.0,108.45,349.38,0.3104,2018-02-19 23:15:00,2,0.68
+70094,PrimarySchool,46000.0,1986,DOAS with fan coil air-cooled chiller with boiler,gas,True,False,False,814619.0,92.99,325.01,0.2861,2018-06-28 16:00:00,6,0.0
+70095,PrimarySchool,46000.0,1964,DOAS with fan coil air-cooled chiller with boiler,gas,True,False,False,479925.0,54.79,216.39,0.2532,2018-06-13 17:30:00,6,0.0
+70101,PrimarySchool,46000.0,1936,DOAS with fan coil air-cooled chiller with boiler,gas,True,False,False,504364.0,57.58,227.63,0.2529,2018-06-13 17:30:00,6,0.0
+72350,PrimarySchool,46000.0,1979,DOAS with water source heat pumps cooling tower with boiler,heat pump,True,False,False,413068.0,47.15,232.67,0.2027,2018-06-13 13:15:00,6,0.064
+72358,PrimarySchool,46000.0,1980,DOAS with water source heat pumps cooling tower with boiler,heat pump,True,False,False,502781.0,57.4,235.14,0.2441,2018-02-20 10:00:00,2,0.077
+72359,PrimarySchool,46000.0,1980,DOAS with water source heat pumps cooling tower with boiler,heat pump,True,False,False,446196.0,50.94,347.04,0.1468,2018-12-31 17:15:00,12,0.148
+88511,PrimarySchool,46000.0,1980,PSZ-AC with gas coil,gas,False,False,False,401250.0,45.8,223.72,0.2047,2018-06-28 16:00:00,6,0.0
+95076,PrimarySchool,46000.0,1985,PSZ-AC with gas coil,gas,False,False,False,304493.0,34.76,147.3,0.236,2018-06-13 15:00:00,6,0.0
+39795,PrimarySchool,58000.0,1980,PSZ-AC with gas coil,gas,True,False,False,296474.0,33.84,166.54,0.2032,2018-06-14 14:00:00,6,0.0
+39800,PrimarySchool,58000.0,1960,PSZ-AC with gas coil,gas,True,False,False,362912.0,41.43,217.14,0.1908,2018-06-14 15:00:00,6,0.0
+39803,PrimarySchool,58000.0,1919,PSZ-AC with gas coil,gas,True,False,False,395794.0,45.18,200.54,0.2253,2018-06-28 16:15:00,6,0.0
+48841,PrimarySchool,58000.0,1972,PVAV with gas boiler reheat,gas,True,False,False,467013.0,53.31,328.08,0.1625,2018-06-14 17:00:00,6,0.0
+48845,PrimarySchool,58000.0,1976,PVAV with gas boiler reheat,gas,True,False,False,440994.0,50.34,297.04,0.1695,2018-06-13 15:00:00,6,0.0
+49202,PrimarySchool,58000.0,1965,VAV chiller with gas boiler reheat,gas,True,False,False,711772.0,81.25,359.16,0.2262,2018-06-06 16:00:00,6,0.0
+49203,PrimarySchool,58000.0,1997,VAV chiller with gas boiler reheat,gas,True,False,False,444219.0,50.71,203.7,0.2489,2018-06-14 15:00:00,6,0.0
+49204,PrimarySchool,58000.0,1963,VAV chiller with gas boiler reheat,gas,True,False,False,669018.0,76.37,277.03,0.2757,2018-06-13 17:15:00,6,0.0
+56512,PrimarySchool,58000.0,1985,VAV air-cooled chiller with gas boiler reheat,gas,True,False,False,291748.0,33.3,207.29,0.1607,2018-09-13 18:15:00,9,0.0
+56519,PrimarySchool,58000.0,1963,VAV air-cooled chiller with gas boiler reheat,gas,True,False,False,346959.0,39.61,258.78,0.1531,2018-06-14 15:00:00,6,0.0
+56520,PrimarySchool,58000.0,1985,VAV air-cooled chiller with gas boiler reheat,gas,True,False,False,385986.0,44.06,213.21,0.2067,2018-06-14 15:00:00,6,0.0
+60693,PrimarySchool,58000.0,1986,PVAV with PFP boxes,electric resistance,True,False,False,818753.0,93.46,811.02,0.1152,2018-02-20 09:00:00,2,0.514
+64996,PrimarySchool,58000.0,1930,PSZ-AC with gas boiler,gas,False,False,False,641279.0,73.21,234.43,0.3123,2018-06-14 15:00:00,6,0.0
+66769,PrimarySchool,58000.0,1961,DOAS with water source heat pumps with ground source heat pump,heat pump,True,False,False,630873.0,72.02,683.82,0.1053,2018-02-20 08:30:00,2,0.337
+67419,PrimarySchool,58000.0,1965,PVAV with gas heat with electric reheat,electric resistance,False,False,False,741637.0,84.66,389.54,0.2173,2018-01-04 11:15:00,1,0.559
+67420,PrimarySchool,58000.0,1970,PVAV with gas heat with electric reheat,electric resistance,True,False,False,619402.0,70.71,354.2,0.1996,2018-02-21 09:00:00,2,0.512
+67425,PrimarySchool,58000.0,1955,PVAV with gas heat with electric reheat,electric resistance,True,False,False,697868.0,79.67,441.64,0.1804,2018-02-20 11:00:00,2,0.49
+67427,PrimarySchool,58000.0,1979,PVAV with gas heat with electric reheat,electric resistance,True,False,False,924705.0,105.56,774.59,0.1363,2018-02-21 08:45:00,2,0.505
+70096,PrimarySchool,58000.0,1973,DOAS with fan coil air-cooled chiller with boiler,gas,True,False,False,565392.0,64.54,253.81,0.2543,2018-06-28 17:00:00,6,0.0
+70099,PrimarySchool,58000.0,1974,DOAS with fan coil air-cooled chiller with boiler,gas,True,False,False,612772.0,69.95,286.22,0.2444,2018-06-27 16:00:00,6,0.0
+70102,PrimarySchool,58000.0,2000,DOAS with fan coil air-cooled chiller with boiler,gas,True,False,False,488472.0,55.76,190.53,0.2927,2018-06-14 15:15:00,6,0.0
+72351,PrimarySchool,58000.0,1975,DOAS with water source heat pumps cooling tower with boiler,heat pump,True,False,False,550722.0,62.87,346.56,0.1814,2018-02-20 08:15:00,2,0.115
+72360,PrimarySchool,58000.0,1961,DOAS with water source heat pumps cooling tower with boiler,heat pump,True,False,False,679478.0,77.57,277.77,0.2792,2018-09-17 15:00:00,9,0.03
+88503,PrimarySchool,58000.0,1968,PSZ-AC with gas coil,gas,False,False,False,893868.0,102.04,423.97,0.2407,2018-06-27 18:00:00,6,0.0
+39802,PrimarySchool,67000.0,1983,PSZ-AC with gas coil,gas,True,False,False,480252.0,54.82,183.01,0.2996,2018-06-13 15:00:00,6,0.0
+56516,PrimarySchool,67000.0,1943,VAV air-cooled chiller with gas boiler reheat,gas,True,False,False,779692.0,89.01,420.65,0.2116,2018-06-28 15:30:00,6,0.0
+65004,PrimarySchool,67000.0,1971,PSZ-AC with gas boiler,gas,False,False,False,718420.0,82.01,334.86,0.2449,2018-06-28 15:00:00,6,0.0
+66778,PrimarySchool,67000.0,1975,DOAS with water source heat pumps with ground source heat pump,heat pump,True,False,False,648916.0,74.08,539.27,0.1374,2018-02-20 09:30:00,2,0.167
+67423,PrimarySchool,67000.0,1973,PVAV with gas heat with electric reheat,electric resistance,True,False,False,3.026217e+06,345.46,921.03,0.3751,2018-06-27 18:30:00,6,0.469
+70104,PrimarySchool,67000.0,1990,DOAS with fan coil air-cooled chiller with boiler,gas,False,False,False,585225.0,66.81,305.02,0.219,2018-06-28 15:00:00,6,0.0
+72357,PrimarySchool,67000.0,1986,DOAS with water source heat pumps cooling tower with boiler,heat pump,True,False,False,583770.0,66.64,264.5,0.252,2018-09-18 15:15:00,9,0.046
+39798,PrimarySchool,75000.0,1997,PSZ-AC with gas coil,gas,True,False,False,602937.0,68.83,261.11,0.2636,2018-06-08 14:00:00,6,0.0
+64994,PrimarySchool,75000.0,1964,PSZ-AC with gas boiler,gas,True,False,False,708425.0,80.87,373.74,0.2164,2018-06-28 16:00:00,6,0.0
+26473,SecondarySchool,5500.0,1981,PSZ-AC with gas coil,gas,True,False,False,66950.0,7.64,31.26,0.2445,2018-06-28 15:00:00,6,0.0
+26476,SecondarySchool,5500.0,2004,PSZ-AC with gas coil,gas,True,False,False,104486.0,11.93,61.31,0.1946,2018-08-06 15:00:00,8,0.0
+26479,SecondarySchool,5500.0,1962,PSZ-AC with gas coil,gas,True,False,False,130775.0,14.93,72.3,0.2065,2018-06-28 16:00:00,6,0.0
+26481,SecondarySchool,5500.0,1968,PSZ-AC with gas coil,gas,True,False,False,67468.0,7.7,41.0,0.1878,2018-06-28 14:00:00,6,0.0
+34995,SecondarySchool,5500.0,1972,PSZ-AC with gas boiler,gas,True,False,False,115344.0,13.17,48.55,0.2712,2018-06-28 15:00:00,6,0.0
+54605,SecondarySchool,5500.0,1936,PTAC with gas boiler,gas,True,False,False,41096.0,4.69,26.39,0.1778,2018-06-28 13:00:00,6,0.0
+54609,SecondarySchool,5500.0,1950,PTAC with gas boiler,gas,False,False,False,49980.0,5.71,25.21,0.2264,2018-09-11 15:00:00,9,0.0
+59956,SecondarySchool,5500.0,1960,PVAV with gas heat with electric reheat,electric resistance,True,False,False,236324.0,26.98,80.49,0.3352,2018-02-20 07:30:00,2,0.649
+67575,SecondarySchool,5500.0,1971,PSZ-AC with gas coil,gas,False,False,False,77639.0,8.86,37.29,0.2377,2018-06-28 16:30:00,6,0.0
+69329,SecondarySchool,5500.0,1931,DOAS with fan coil air-cooled chiller with boiler,gas,False,False,False,82218.0,9.39,59.0,0.1591,2018-06-28 16:00:00,6,0.0
+69336,SecondarySchool,5500.0,1960,DOAS with fan coil air-cooled chiller with boiler,gas,False,False,False,78327.0,8.94,54.94,0.1628,2018-06-28 15:30:00,6,0.0
+70564,SecondarySchool,5500.0,1990,VAV air-cooled chiller with gas boiler reheat,gas,False,False,False,183958.0,21.0,105.18,0.1996,2018-06-28 17:15:00,6,0.0
+70565,SecondarySchool,5500.0,1997,VAV air-cooled chiller with gas boiler reheat,gas,True,False,False,73847.0,8.43,43.34,0.1945,2018-06-28 15:00:00,6,0.0
+70567,SecondarySchool,5500.0,1962,VAV air-cooled chiller with gas boiler reheat,gas,False,False,False,158911.0,18.14,71.72,0.2529,2018-06-28 15:00:00,6,0.0
+70570,SecondarySchool,5500.0,1964,VAV air-cooled chiller with gas boiler reheat,gas,False,False,False,119686.0,13.66,52.5,0.2602,2018-06-28 15:00:00,6,0.0
+26483,SecondarySchool,10000.0,2000,PSZ-AC with gas coil,gas,True,False,False,132519.0,15.13,63.65,0.2377,2018-06-14 15:00:00,6,0.0
+54603,SecondarySchool,10000.0,1900,PTAC with gas boiler,gas,True,False,False,75726.0,8.64,30.22,0.2861,2018-06-13 14:00:00,6,0.0
+54608,SecondarySchool,10000.0,1998,PTAC with gas boiler,gas,True,False,False,52154.0,5.95,30.36,0.1961,2018-06-28 13:00:00,6,0.0
+54612,SecondarySchool,10000.0,2001,PTAC with gas boiler,gas,True,False,False,69698.0,7.96,34.43,0.2311,2018-07-21 13:45:00,7,0.0
+67573,SecondarySchool,10000.0,1956,PSZ-AC with gas coil,gas,False,False,False,106139.0,12.12,58.17,0.2083,2018-06-28 14:00:00,6,0.0
+67576,SecondarySchool,10000.0,2003,PSZ-AC with gas coil,gas,False,False,False,99896.0,11.4,52.54,0.2171,2018-06-14 15:00:00,6,0.0
+69326,SecondarySchool,10000.0,1929,DOAS with fan coil air-cooled chiller with boiler,gas,True,False,False,95934.0,10.95,49.47,0.2214,2018-07-22 16:00:00,7,0.0
+69330,SecondarySchool,10000.0,2003,DOAS with fan coil air-cooled chiller with boiler,gas,False,False,False,90507.0,10.33,47.22,0.2188,2018-07-23 15:00:00,7,0.0
+88070,SecondarySchool,10000.0,1984,PTHP,heat pump,True,False,False,156486.0,17.86,138.3,0.1292,2018-12-31 21:00:00,12,0.244
+101248,SecondarySchool,10000.0,1966,PSZ-AC with gas coil,gas,False,False,False,87401.0,9.98,53.44,0.1867,2018-06-28 14:00:00,6,0.0
+101250,SecondarySchool,10000.0,1889,PSZ-AC with gas coil,gas,False,False,False,84056.0,9.6,38.19,0.2513,2018-06-28 15:15:00,6,0.0
+26474,SecondarySchool,21000.0,1999,PSZ-AC with gas coil,gas,True,False,False,144676.0,16.52,88.92,0.1857,2018-06-14 14:00:00,6,0.0
+26477,SecondarySchool,21000.0,1971,PSZ-AC with gas coil,gas,True,False,False,149460.0,17.06,86.28,0.1977,2018-06-14 15:00:00,6,0.0
+26482,SecondarySchool,21000.0,2004,PSZ-AC with gas coil,gas,True,False,False,190896.0,21.79,114.66,0.1901,2018-06-28 15:00:00,6,0.0
+34996,SecondarySchool,21000.0,1926,PSZ-AC with gas boiler,gas,True,False,False,162385.0,18.54,102.79,0.1803,2018-06-13 15:00:00,6,0.0
+34997,SecondarySchool,21000.0,1983,PSZ-AC with gas boiler,gas,True,False,False,199839.0,22.81,112.01,0.2037,2018-07-23 15:00:00,7,0.001
+35000,SecondarySchool,21000.0,1955,PSZ-AC with gas boiler,gas,True,False,False,361673.0,41.29,165.47,0.2495,2018-06-28 16:00:00,6,0.0
+35001,SecondarySchool,21000.0,1971,PSZ-AC with gas boiler,gas,True,False,False,157313.0,17.96,94.36,0.1903,2018-06-28 15:00:00,6,0.0
+35004,SecondarySchool,21000.0,1982,PSZ-AC with gas boiler,gas,True,False,False,207932.0,23.74,126.19,0.1881,2018-06-28 14:00:00,6,0.0
+59953,SecondarySchool,21000.0,2000,PVAV with gas heat with electric reheat,electric resistance,True,False,False,369006.0,42.12,174.57,0.2413,2018-02-20 08:45:00,2,0.583
+59957,SecondarySchool,21000.0,2000,PVAV with gas heat with electric reheat,electric resistance,True,False,False,433511.0,49.49,165.39,0.2992,2018-02-20 09:30:00,2,0.765
+59958,SecondarySchool,21000.0,1972,PVAV with gas heat with electric reheat,electric resistance,True,False,False,327348.0,37.37,130.57,0.2862,2018-02-05 09:45:00,2,0.493
+59961,SecondarySchool,21000.0,1890,PVAV with gas heat with electric reheat,electric resistance,False,False,False,538874.0,61.52,241.05,0.2552,2018-02-20 08:30:00,2,0.471
+59962,SecondarySchool,21000.0,1965,PVAV with gas heat with electric reheat,electric resistance,False,False,False,471311.0,53.8,167.06,0.3221,2018-01-02 10:45:00,1,0.548
+67578,SecondarySchool,21000.0,1970,PSZ-AC with gas coil,gas,False,False,False,209522.0,23.92,86.73,0.2758,2018-06-13 12:00:00,6,0.0
+67579,SecondarySchool,21000.0,1980,PSZ-AC with gas coil,gas,False,False,False,164807.0,18.81,84.15,0.2236,2018-06-26 16:00:00,6,0.0
+67581,SecondarySchool,21000.0,1909,PSZ-AC with gas coil,gas,False,False,False,173231.0,19.78,88.23,0.2241,2018-06-27 17:00:00,6,0.0
+67583,SecondarySchool,21000.0,1959,PSZ-AC with gas coil,gas,False,False,False,272330.0,31.09,145.94,0.213,2018-06-22 14:00:00,6,0.0
+67584,SecondarySchool,21000.0,1959,PSZ-AC with gas coil,gas,False,False,False,222696.0,25.42,134.78,0.1886,2018-06-28 16:00:00,6,0.0
+69327,SecondarySchool,21000.0,1965,DOAS with fan coil air-cooled chiller with boiler,gas,True,False,False,282574.0,32.26,127.35,0.2533,2018-06-14 17:00:00,6,0.0
+69333,SecondarySchool,21000.0,1992,DOAS with fan coil air-cooled chiller with boiler,gas,True,False,False,201536.0,23.01,126.22,0.1823,2018-06-28 16:15:00,6,0.0
+70566,SecondarySchool,21000.0,1960,VAV air-cooled chiller with gas boiler reheat,gas,False,False,False,364716.0,41.63,179.21,0.2323,2018-06-28 14:00:00,6,0.0
+70568,SecondarySchool,21000.0,1929,VAV air-cooled chiller with gas boiler reheat,gas,True,False,False,363569.0,41.5,175.97,0.2359,2018-06-28 16:00:00,6,0.0
+88074,SecondarySchool,21000.0,1952,PTHP,heat pump,False,False,False,300027.0,34.25,377.65,0.0907,2018-12-31 11:30:00,12,0.384
+88075,SecondarySchool,21000.0,1926,PTHP,heat pump,False,False,False,168704.0,19.26,179.89,0.1071,2018-02-20 09:45:00,2,0.254
+101255,SecondarySchool,21000.0,1889,PSZ-AC with gas coil,gas,False,False,False,201356.0,22.99,99.32,0.2314,2018-06-14 15:00:00,6,0.0
+34999,SecondarySchool,35000.0,1993,PSZ-AC with gas boiler,gas,True,False,True,254909.0,29.1,121.05,0.2404,2018-06-28 12:00:00,6,0.0
+35002,SecondarySchool,35000.0,1959,PSZ-AC with gas boiler,gas,True,False,True,336138.0,38.37,245.89,0.1561,2018-06-28 13:00:00,6,0.001
+54610,SecondarySchool,35000.0,1989,PTAC with gas boiler,gas,True,False,True,184903.0,21.11,117.06,0.1803,2018-06-28 13:00:00,6,0.0
+59954,SecondarySchool,35000.0,1957,PVAV with gas heat with electric reheat,electric resistance,True,False,True,1.147608e+06,131.01,345.04,0.3797,2018-12-31 11:15:00,12,0.627
+69331,SecondarySchool,35000.0,1980,DOAS with fan coil air-cooled chiller with boiler,gas,True,False,True,322591.0,36.83,207.51,0.1775,2018-06-28 18:15:00,6,0.0
+88072,SecondarySchool,35000.0,1971,PTHP,heat pump,False,False,False,404657.0,46.19,296.02,0.156,2018-01-01 10:45:00,1,0.134
+88079,SecondarySchool,35000.0,2001,PTHP,heat pump,True,False,True,352061.0,40.19,375.81,0.1069,2018-12-31 13:00:00,12,0.394
+101251,SecondarySchool,35000.0,2003,PSZ-AC with gas coil,gas,False,False,False,227950.0,26.02,112.47,0.2314,2018-06-28 13:00:00,6,0.0
+26475,SecondarySchool,46000.0,1950,PSZ-AC with gas coil,gas,True,False,True,439319.0,50.15,266.79,0.188,2018-06-14 17:00:00,6,0.0
+26484,SecondarySchool,46000.0,1940,PSZ-AC with gas coil,gas,True,False,True,529124.0,60.4,286.78,0.2106,2018-06-28 16:00:00,6,0.0
+34993,SecondarySchool,46000.0,1965,PSZ-AC with gas boiler,gas,True,False,True,506843.0,57.86,305.96,0.1891,2018-06-28 13:00:00,6,0.001
+54604,SecondarySchool,46000.0,1929,PTAC with gas boiler,gas,True,False,True,324929.0,37.09,201.34,0.1842,2018-06-14 15:00:00,6,0.0
+54606,SecondarySchool,46000.0,1979,PTAC with gas boiler,gas,True,False,True,353832.0,40.39,237.13,0.1703,2018-06-28 12:45:00,6,0.0
+59955,SecondarySchool,46000.0,1970,PVAV with gas heat with electric reheat,electric resistance,False,False,False,917971.0,104.79,441.04,0.2376,2018-02-11 11:00:00,2,0.495
+59959,SecondarySchool,46000.0,1980,PVAV with gas heat with electric reheat,electric resistance,True,False,True,761325.0,86.91,296.95,0.2927,2018-01-22 08:30:00,1,0.584
+67580,SecondarySchool,46000.0,2010,PSZ-AC with gas coil,gas,False,False,False,244278.0,27.89,130.59,0.2135,2018-06-13 14:00:00,6,0.0
+69325,SecondarySchool,46000.0,1978,DOAS with fan coil air-cooled chiller with boiler,gas,False,False,False,428770.0,48.95,256.67,0.1907,2018-06-28 15:00:00,6,0.0
+69328,SecondarySchool,46000.0,2006,DOAS with fan coil air-cooled chiller with boiler,gas,False,False,False,446238.0,50.94,231.48,0.2201,2018-06-28 15:00:00,6,0.0
+70562,SecondarySchool,46000.0,1993,VAV air-cooled chiller with gas boiler reheat,gas,False,False,False,257692.0,29.42,187.54,0.1569,2018-06-14 15:00:00,6,0.0
+70563,SecondarySchool,46000.0,1937,VAV air-cooled chiller with gas boiler reheat,gas,False,False,False,488619.0,55.78,335.33,0.1663,2018-06-14 13:00:00,6,0.0
+70569,SecondarySchool,46000.0,1962,VAV air-cooled chiller with gas boiler reheat,gas,False,False,False,335732.0,38.33,226.69,0.1691,2018-06-28 16:00:00,6,0.0
+70572,SecondarySchool,46000.0,1965,VAV air-cooled chiller with gas boiler reheat,gas,True,False,True,622484.0,71.06,385.5,0.1843,2018-06-27 15:00:00,6,0.0
+88078,SecondarySchool,46000.0,1971,PTHP,heat pump,False,False,False,312538.0,35.68,391.79,0.0911,2018-02-21 08:30:00,2,0.399
+54611,SecondarySchool,58000.0,1928,PTAC with gas boiler,gas,True,True,True,342083.0,39.05,205.46,0.1901,2018-07-21 13:45:00,7,0.0
+59964,SecondarySchool,58000.0,1984,PVAV with gas heat with electric reheat,electric resistance,True,True,True,2.729932e+06,311.64,1054.58,0.2955,2018-11-25 00:00:00,11,0.469
+67574,SecondarySchool,58000.0,2010,PSZ-AC with gas coil,gas,False,True,False,274652.0,31.35,139.6,0.2246,2018-06-14 13:00:00,6,0.0
+67577,SecondarySchool,58000.0,1999,PSZ-AC with gas coil,gas,False,True,False,318239.0,36.33,194.11,0.1872,2018-06-14 16:00:00,6,0.0
+67582,SecondarySchool,58000.0,1938,PSZ-AC with gas coil,gas,False,True,False,385447.0,44.0,192.33,0.2288,2018-06-28 13:00:00,6,0.0
+70561,SecondarySchool,58000.0,1952,VAV air-cooled chiller with gas boiler reheat,gas,False,True,False,573854.0,65.51,267.86,0.2446,2018-06-28 13:00:00,6,0.0
+101249,SecondarySchool,58000.0,1959,PSZ-AC with gas coil,gas,False,True,False,549395.0,62.72,368.12,0.1704,2018-06-14 15:00:00,6,0.0
+54601,SecondarySchool,67000.0,1975,PTAC with gas boiler,gas,True,False,False,376323.0,42.96,180.88,0.2375,2018-06-13 14:00:00,6,0.0
+59963,SecondarySchool,67000.0,1970,PVAV with gas heat with electric reheat,electric resistance,True,False,False,1.063356e+06,121.39,692.24,0.1754,2018-02-20 09:30:00,2,0.538
+69335,SecondarySchool,67000.0,1958,DOAS with fan coil air-cooled chiller with boiler,gas,False,False,False,662754.0,75.66,420.5,0.1799,2018-06-28 13:00:00,6,0.0
+70571,SecondarySchool,67000.0,1993,VAV air-cooled chiller with gas boiler reheat,gas,True,False,False,455499.0,52.0,290.31,0.1791,2018-06-28 13:15:00,6,0.0
+34998,SecondarySchool,75000.0,2010,PSZ-AC with gas boiler,gas,True,False,False,568869.0,64.94,306.6,0.2118,2018-06-15 14:00:00,6,0.0
+54607,SecondarySchool,75000.0,1951,PTAC with gas boiler,gas,True,False,False,546244.0,62.36,285.1,0.2187,2018-06-14 14:00:00,6,0.0
+26478,SecondarySchool,90000.0,2004,PSZ-AC with gas coil,gas,True,False,False,689132.0,78.67,462.86,0.17,2018-06-28 13:00:00,6,0.0
+26480,SecondarySchool,90000.0,1966,PSZ-AC with gas coil,gas,True,False,False,638432.0,72.88,438.2,0.1663,2018-06-28 13:00:00,6,0.0
+54602,SecondarySchool,90000.0,2001,PTAC with gas boiler,gas,True,False,False,288561.0,32.94,217.11,0.1517,2018-06-28 13:00:00,6,0.0
+59960,SecondarySchool,90000.0,1971,PVAV with gas heat with electric reheat,electric resistance,True,False,False,934690.0,106.7,626.41,0.1703,2018-02-20 10:30:00,2,0.436
+88073,SecondarySchool,90000.0,1970,PTHP,heat pump,False,False,False,628316.0,71.73,598.27,0.1199,2018-02-10 13:00:00,2,0.238
+50893,SecondarySchool,125000.0,1986,PVAV with gas boiler reheat,gas,True,False,False,534432.0,61.01,512.1,0.1191,2018-06-08 14:00:00,6,0.0
+50894,SecondarySchool,125000.0,1961,PVAV with gas boiler reheat,gas,True,False,False,818127.0,93.39,578.9,0.1613,2018-06-14 13:00:00,6,0.0
+50896,SecondarySchool,125000.0,2004,PVAV with gas boiler reheat,gas,False,False,False,900280.0,102.77,549.11,0.1872,2018-06-14 15:00:00,6,0.0
+50897,SecondarySchool,125000.0,1929,PVAV with gas boiler reheat,gas,True,False,False,1.018484e+06,116.27,597.15,0.1947,2018-06-28 15:00:00,6,0.0
+50898,SecondarySchool,125000.0,1998,PVAV with gas boiler reheat,gas,True,False,False,906104.0,103.44,515.83,0.2005,2018-06-28 13:00:00,6,0.0
+50901,SecondarySchool,125000.0,1975,PVAV with gas boiler reheat,gas,True,False,False,742496.0,84.76,602.25,0.1407,2018-06-28 16:00:00,6,0.0
+50902,SecondarySchool,125000.0,1973,PVAV with gas boiler reheat,gas,True,False,False,959548.0,109.54,650.31,0.1684,2018-06-28 15:45:00,6,0.0
+63541,SecondarySchool,125000.0,1909,VAV chiller with gas boiler reheat,gas,True,False,False,1.006727e+06,114.92,546.27,0.2104,2018-06-13 13:45:00,6,0.0
+63543,SecondarySchool,125000.0,1970,VAV chiller with gas boiler reheat,gas,True,False,False,600014.0,68.49,294.5,0.2326,2018-09-17 15:00:00,9,0.0
+63544,SecondarySchool,125000.0,1998,VAV chiller with gas boiler reheat,gas,True,False,False,614510.0,70.15,322.35,0.2176,2018-06-15 13:45:00,6,0.0
+63548,SecondarySchool,125000.0,1975,VAV chiller with gas boiler reheat,gas,True,False,False,507903.0,57.98,353.76,0.1639,2018-07-10 13:30:00,7,0.0
+63549,SecondarySchool,125000.0,2008,VAV chiller with gas boiler reheat,gas,True,False,False,1.120924e+06,127.96,494.29,0.2589,2018-06-28 13:00:00,6,0.0
+63550,SecondarySchool,125000.0,1976,VAV chiller with gas boiler reheat,gas,True,False,False,550343.0,62.82,249.82,0.2515,2018-06-08 13:30:00,6,0.0
+69591,SecondarySchool,125000.0,1983,VAV air-cooled chiller with gas boiler reheat,gas,False,False,False,817707.0,93.35,574.6,0.1625,2018-06-28 15:00:00,6,0.0
+69597,SecondarySchool,125000.0,1976,VAV air-cooled chiller with gas boiler reheat,gas,True,False,False,857802.0,97.92,437.98,0.2236,2018-09-18 15:00:00,9,0.0
+69599,SecondarySchool,125000.0,1957,VAV air-cooled chiller with gas boiler reheat,gas,False,False,False,831117.0,94.88,519.11,0.1828,2018-06-28 16:00:00,6,0.0
+69600,SecondarySchool,125000.0,1988,VAV air-cooled chiller with gas boiler reheat,gas,True,False,False,605869.0,69.16,502.92,0.1375,2018-06-14 14:00:00,6,0.0
+80010,SecondarySchool,125000.0,1996,PVAV with gas boiler reheat,gas,False,False,False,504198.0,57.56,430.28,0.1338,2018-09-11 15:00:00,9,0.0
+101739,SecondarySchool,125000.0,2000,PTHP,heat pump,True,False,False,807830.0,92.22,921.02,0.1001,2018-12-31 10:00:00,12,0.243
+101742,SecondarySchool,125000.0,1964,PTHP,heat pump,False,False,False,696476.0,79.51,658.64,0.1207,2018-02-21 08:45:00,2,0.202
+101744,SecondarySchool,125000.0,1973,PTHP,heat pump,False,False,False,1.025341e+06,117.05,759.72,0.1541,2018-02-10 12:30:00,2,0.166
+101746,SecondarySchool,125000.0,1961,PTHP,heat pump,False,False,False,1.06943e+06,122.08,1180.39,0.1034,2018-02-21 08:00:00,2,0.441
+50899,SecondarySchool,175000.0,1929,PVAV with gas boiler reheat,gas,True,False,False,1.231356e+06,140.57,879.38,0.1598,2018-06-28 15:30:00,6,0.0
+63542,SecondarySchool,175000.0,1973,VAV chiller with gas boiler reheat,gas,True,False,False,972711.0,111.04,483.21,0.2298,2018-06-08 13:00:00,6,0.0
+63545,SecondarySchool,175000.0,1994,VAV chiller with gas boiler reheat,gas,True,False,False,1.805247e+06,206.08,626.59,0.3289,2018-09-14 16:00:00,9,0.0
+63546,SecondarySchool,175000.0,1980,VAV chiller with gas boiler reheat,gas,True,False,False,1.055786e+06,120.52,447.6,0.2693,2018-06-28 16:45:00,6,0.0
+63552,SecondarySchool,175000.0,2000,VAV chiller with gas boiler reheat,gas,True,False,False,777397.0,88.74,455.43,0.1949,2018-06-28 13:00:00,6,0.0
+69590,SecondarySchool,175000.0,2005,VAV air-cooled chiller with gas boiler reheat,gas,True,False,False,1.057648e+06,120.74,779.89,0.1548,2018-06-05 14:00:00,6,0.0
+69592,SecondarySchool,175000.0,1980,VAV air-cooled chiller with gas boiler reheat,gas,False,False,False,1.884671e+06,215.15,912.7,0.2357,2018-06-28 15:00:00,6,0.0
+69593,SecondarySchool,175000.0,2004,VAV air-cooled chiller with gas boiler reheat,gas,False,False,False,1.178976e+06,134.59,800.17,0.1682,2018-06-28 15:00:00,6,0.0
+69595,SecondarySchool,175000.0,1986,VAV air-cooled chiller with gas boiler reheat,gas,False,False,False,1.180247e+06,134.73,666.59,0.2021,2018-06-28 15:00:00,6,0.0
+69596,SecondarySchool,175000.0,2005,VAV air-cooled chiller with gas boiler reheat,gas,False,False,False,1.437572e+06,164.11,877.33,0.1871,2018-06-28 13:00:00,6,0.0
+69598,SecondarySchool,175000.0,1980,VAV air-cooled chiller with gas boiler reheat,gas,True,False,False,1.703957e+06,194.52,939.11,0.2071,2018-06-28 12:45:00,6,0.0
+50895,SecondarySchool,300000.0,1976,PVAV with gas boiler reheat,gas,True,False,False,1.462414e+06,166.94,1048.09,0.1593,2018-06-28 13:45:00,6,0.0
+50900,SecondarySchool,300000.0,2000,PVAV with gas boiler reheat,gas,True,False,False,2.328992e+06,265.87,1404.72,0.1893,2018-06-28 16:30:00,6,0.0
+50903,SecondarySchool,300000.0,1983,PVAV with gas boiler reheat,gas,True,False,False,2.546549e+06,290.7,1613.02,0.1802,2018-06-01 16:00:00,6,0.0
+50904,SecondarySchool,300000.0,1998,PVAV with gas boiler reheat,gas,True,False,False,1.110549e+06,126.77,1225.2,0.1035,2018-06-28 14:00:00,6,0.0
+63547,SecondarySchool,300000.0,1970,VAV chiller with gas boiler reheat,gas,True,False,False,1.583377e+06,180.75,865.2,0.2089,2018-09-13 14:00:00,9,0.0
+63551,SecondarySchool,300000.0,1969,VAV chiller with gas boiler reheat,gas,True,False,False,2.027935e+06,231.5,831.45,0.2784,2018-06-06 14:30:00,6,0.0
+69589,SecondarySchool,300000.0,1927,VAV air-cooled chiller with gas boiler reheat,gas,True,False,False,2.419747e+06,276.23,1585.44,0.1742,2018-06-28 17:15:00,6,0.0
+69594,SecondarySchool,300000.0,1998,VAV air-cooled chiller with gas boiler reheat,gas,True,False,False,1.323528e+06,151.09,1075.73,0.1405,2018-06-28 12:45:00,6,0.0
+101741,SecondarySchool,300000.0,1966,PTHP,heat pump,False,False,False,1.824721e+06,208.3,1834.32,0.1136,2018-02-21 07:45:00,2,0.234
