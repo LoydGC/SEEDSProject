@@ -72,5 +72,10 @@ Microgrid upgrade cost (30%) and avoided outage cost ($5/kWh/yr) on p.7-8 are po
 | Capex before / after incentives | $1,969,352 / $1,003,353 | $1,667,905 / $849,751 |
 Outage: PV 2,732 kWh + battery 1,183 kWh serve 3,914 kWh of critical load (p.6-8).
 
-## Corrected preset changes
-No ITC, no MACRS/bonus (PV and battery), `third_party_ownership=false`, battery `can_net_meter=false`. Left as run, with TODOs: battery costs, PV costs, outage window, host tax rate, `soc_min_applies_during_outages`.
+## Corrected preset changes (Gavin's decisions, 2026-11-18)
+- No ITC, no MACRS/bonus (PV and battery), `third_party_ownership=false`, battery `can_net_meter=false`.
+- Tax rates 0 (`offtaker_tax_rate_fraction`, `owner_tax_rate_fraction`): tax-exempt school.
+- PV/battery costs stay at the REopt Large Commercial class defaults ($1,772/kW; $527/kW + $278/kWh). No separate cost numbers exist.
+- Outage = worst case: Wed 2018-06-27 13:00-19:00, steps 4262-4267 (see `englewood_worst_case_outage.md`).
+- `soc_min_applies_during_outages` stays false (battery may drain to 0% in an outage): Gavin's decision.
+- PG tariff kept for now; to be reviewed later.
