@@ -49,7 +49,8 @@
       "Site": {
         "min_resil_time_steps": 6
       }
-    }
+    },
+    "superseded_by": "englewood_abb6_corrected_multi (Gavin chose 2026-11-18): same inputs, outage in multiple-outage form so the battery may drain to 0%. This single-outage version enforces the 20% SOC floor during the outage."
   },
   "Site": {
     "latitude": 39.64679,

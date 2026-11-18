@@ -1,5 +1,21 @@
 # REopt API run: `englewood_abb6_corrected` (2026-11-18)
 
+## Current case: `englewood_abb6_corrected_multi` (Gavin chose 2026-11-18)
+Same inputs as below, but the outage uses REopt's multiple-outage form (`outage_start_time_steps=[4262]`, `outage_durations=[6]`, `Site.min_resil_time_steps=6`), so `soc_min_applies_during_outages=false` takes effect.
+| | Multi-outage (current) | Single-outage (below) | No outage |
+|---|---|---|---|
+| PV (kW-DC) | **602** | 675 | 198 |
+| Battery (kW / kWh) | **534 / 2,405** | 524 / 2,636 | 129 / 481 |
+| NPV | **-$573,655** | -$703,703 | +$192,314 |
+| Capex | **$2,016,983** | $2,205,630 | $552,140 |
+| Year-1 bill (BAU $200.2k) | **$55.7k** | $49.7k | $137.3k |
+| Year-1 demand / energy cost | **$26.5k / $18.1k** | $23.0k / $15.6k | $89.3k / $36.9k |
+| Peak grid demand (BAU 788 kW) | 179 kW | 159 kW | 607 kW |
+Outage (Wed Jun 27 13:00-19:00): critical 2,662 kWh = PV 591 kWh (22%) + battery 2,070 kWh (78%), 0 unserved. Battery SOC goes 100% -> 0% across the window. Cost of resilience vs no outage: $766k NPV.
+
+---
+## Earlier single-outage run (superseded)
+
 Two runs submitted via `reopt_client` (host developer.nlr.gov), both `optimal`:
 - **With outage:** worst-case window, Wed 2018-06-27 13:00-19:00 (steps 4262-4267), 92.5% critical load.
 - **No outage (financial-only):** same scenario with the outage keys removed.
