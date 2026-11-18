@@ -20,3 +20,12 @@ Notes
 - Not modeled: 18-month build window (+6 months with deposit forfeiture). Budget: $491,858 of the 2026 annual incentive budget was available on 11/02/2026; each system's nominal 20-yr incentive is about $1.15M (about $58k/yr), so confirm how the program reserves budget for multi-year payments.
 - Program text: rate applies to whole-system output per the program page; confirm in the REC contract.
 - Outage test is still the single Jun 27 13:00 window; 1,000 kW injection limit not applied.
+
+## Microgrid controller (b_itc_sr_mgc)
+Controller $155,000/MW x 0.74 MW (critical-load basis) = $114,700. Source: NREL Microgrid Cost Study Phase I, Sec. 3.3.1, pp. 26-27 (mean controller cost), https://docs.nlr.gov/docs/fy19osti/67821.pdf.
+Method: REopt has no lump-sum cost field outside storage. Used Financial.microgrid_upgrade_cost_fraction = 0.05635 x net-present capex of the PV+storage serving the outage; realized cost $114,710. REopt adds it to the objective once, with no ITC/MACRS applied (confirmed: the workbook reconciles to REopt NPV within $6 with ITC on storage only). The fraction scales with capex, so it could shift sizing; here sizing did not change.
+
+| | PV kWdc | Battery kW / kWh | NPV | Capex (gross) |
+|---|---|---|---|---|
+| B_itc_sr | 801 | 508 / 2,128 | +$361.6k | $2.278M |
+| B_itc_sr_mgc | 801 | 508 / 2,128 | +$246.9k | $2.393M |

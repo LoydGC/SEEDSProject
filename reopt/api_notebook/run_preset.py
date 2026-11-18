@@ -27,5 +27,5 @@ for suffix, f in variants.items():
 for suffix, u in uuids.items():
     res = c.poll(u)
     (out / f"{name}{suffix}_results.json").write_text(json.dumps(res, indent=1))
-    excel_export.export(res, str(out / f"{name}{suffix}.xlsx"), f"{name}{suffix}")  # recalc in Excel/LibreOffice to see formula values
+    excel_export.export(res, str(out / f"{name}{suffix}.xlsx"), f"{name}{suffix}", notes=json.load(open(Path(__file__).parent / "presets" / f"{name}.json")).get("_meta"))  # recalc in Excel/LibreOffice to see formula values
     print(suffix or "base", json.dumps(c.summarize(res), indent=1), flush=True)

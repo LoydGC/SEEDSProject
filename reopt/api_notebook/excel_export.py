@@ -72,7 +72,7 @@ def _eff_deg(I, P, Fn):
     return round((lo + hi) / 2, 6)
 
 
-def export(res: dict, out_path: str, run_name: str = ""):
+def export(res: dict, out_path: str, run_name: str = "", notes: dict = None):
     o, I = res["outputs"], res["inputs"]
     T, Fn, P, S, U, Ld = (o[k] for k in ("ElectricTariff", "Financial", "PV", "ElectricStorage", "ElectricUtility", "ElectricLoad"))
     O = o.get("Outages") or {}
@@ -224,6 +224,7 @@ def export(res: dict, out_path: str, run_name: str = ""):
         ("pbi_years", "Production incentive term (yr)", I["PV"].get("production_incentive_years") or 0, "0"),
         ("pv_prod", "PV year-1 production (kWh)", P.get("year_one_energy_produced_kwh") or 0, "#,##0"),
         ("pv_deg", "Effective PV degradation for incentive (fraction/yr; solved to match REopt's lifecycle incentive)", _eff_deg(I, P, Fn), "0.0000%"),
+        ("ctrl", "Microgrid controller cost ($, year 0, not ITC-eligible)", Fn.get("lifecycle_MG_upgrade_and_fuel_cost") or 0, USD),
         ("reopt_npv", "REopt NPV ($, for reconciliation)", Fn["npv"], USD),
     ]
     ref = {}
@@ -250,7 +251,7 @@ def export(res: dict, out_path: str, run_name: str = ""):
         _w(wc, r_, 2, f"=(1+{ref['elec_esc']})^{a}", F, "0.0000")
         _w(wc, r_, 3, f"=(1+{ref['om_esc']})^{a}", F, "0.0000")
         _w(wc, r_, 4, f"=1/(1+{ref['discount']})^{a}", F, "0.0000")
-        _w(wc, r_, 5, f"=IF({a}=0,-({ref['pv_cap']}+{ref['b_cap']}),0)", F, USD)
+        _w(wc, r_, 5, f"=IF({a}=0,-({ref['pv_cap']}+{ref['b_cap']}+{ref['ctrl']}),0)", F, USD)
         _w(wc, r_, 6, f"=IF({a}=0,0,({ref['bill_bau']}-{ref['bill_sys']})*B{r_})", F, USD)
         _w(wc, r_, 7, f"=IF({a}=0,0,{ref['exp']}*B{r_})", F, USD)
         _w(wc, r_, 8, f"=IF({a}=0,0,-{ref['pv_kw']}*{ref['pv_om']}*C{r_})", F, USD)
@@ -298,6 +299,13 @@ def export(res: dict, out_path: str, run_name: str = ""):
     pie.height, pie.width = 8.5, 14
     ws.add_chart(pie, "H12")
     ws.column_dimensions["H"].width = 38
+    mc = (notes or {}).get("microgrid_controller")
+    if mc:
+        _w(ws, 30, 8, "Microgrid controller cost (included in capex, no ITC)", B)
+        _w(ws, 31, 8, f"${mc['cost_per_mw']:,.0f}/MW x {mc['mw_basis']} MW critical-load basis = ${mc['target_cost_usd']:,.0f}", F)
+        _w(ws, 32, 8, "Source: NREL Microgrid Cost Study, Phase I, Sec. 3.3.1, pp. 26-27 (mean controller cost)", F)
+        _w(ws, 33, 8, "https://docs.nlr.gov/docs/fy19osti/67821.pdf", F)
+        _w(ws, 34, 8, "Modeled via REopt Financial.microgrid_upgrade_cost_fraction; realized cost in the Cash Flow sheet.", F)
     for c_ in ("I", "J"):
         ws.column_dimensions[c_].width = 16
 
