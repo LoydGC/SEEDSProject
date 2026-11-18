@@ -299,6 +299,11 @@ def export(res: dict, out_path: str, run_name: str = "", notes: dict = None):
     pie.height, pie.width = 8.5, 14
     ws.add_chart(pie, "H12")
     ws.column_dimensions["H"].width = 38
+    dr = (notes or {}).get("discount_rate")
+    if dr:
+        _w(ws, 36, 8, f"Discount rate {dr['value']:.0%} (replaces REopt default 6.24%)", B)
+        _w(ws, 37, 8, "Source: " + dr["source"], F)
+        _w(wc, 2, 1, f"Discount rate source: {dr['source']}", F)
     mc = (notes or {}).get("microgrid_controller")
     if mc:
         _w(ws, 30, 8, "Microgrid controller cost (included in capex, no ITC)", B)
