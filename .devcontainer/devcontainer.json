@@ -1,0 +1,12 @@
+{
+  "name": "SEEDS notebooks",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+  "postCreateCommand": "pip install --no-cache-dir -r comstock-lineage/requirements.txt -r reopt/api_notebook/requirements.txt",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-toolsai.jupyter", "ms-python.python"],
+      "settings": { "python.defaultInterpreterPath": "/usr/local/bin/python" }
+    }
+  },
+  "hostRequirements": { "memory": "8gb" }
+}
