@@ -120,6 +120,9 @@ def load_preset(name: str, load_csv=None, presets_dir=None) -> dict:
     raw = json.loads(path.read_text())
     meta = raw.get("_meta", {})
     scenario = {k: v for k, v in raw.items() if not k.startswith("_")}
+    if meta.get("tariff_json"):  # custom ElectricTariff kept in its own file (e.g. 8760 TOU arrays)
+        tar = json.loads((d / meta["tariff_json"]).read_text())
+        scenario.setdefault("ElectricTariff", {}).update({k: v for k, v in tar.items() if not k.startswith("_")})
     csv_path = load_csv or meta.get("load_csv")
     if csv_path:
         with open(csv_path, newline="") as f:
