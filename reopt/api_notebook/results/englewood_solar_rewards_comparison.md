@@ -29,3 +29,14 @@ Method: REopt has no lump-sum cost field outside storage. Used Financial.microgr
 |---|---|---|---|---|
 | B_itc_sr | 801 | 508 / 2,128 | +$361.6k | $2.278M |
 | B_itc_sr_mgc | 801 | 508 / 2,128 | +$246.9k | $2.393M |
+
+## 5% discount rate and tax-exempt-bond ITC haircut
+Sources and caveats: see ../ASSUMPTIONS.md. Storage ITC 30% -> 25.5% (15% reduction, 26 USC 48E(d)(2) / 45(b)(3)).
+
+| Run | Rate | Storage ITC | PV kWdc | Batt kW/kWh | NPV | Gross capex | Net capex | ITC $ (yr 1) | Controller $ |
+|---|---|---|---|---|---|---|---|---|---|
+| b_itc_sr_mgc | 6.24% | 30% | 801 | 508/2,128 | +$246.9k | $2.393M | $2.150M | $257.7k | $114.7k |
+| b_itc_sr_mgc_d5 | 5% | 30% | 803 | 508/2,128 | +$555.9k | $2.397M | $2.152M | $257.7k | $114.8k |
+| b_itc_sr_mgc_5pct | 5% | 25.5% | 803 | 508/2,128 | +$517.0k | $2.399M | $2.191M | $219.1k | $116.9k |
+
+Discount-rate effect +$309k; haircut effect -$39k. The controller cost rises by about $2k as the ITC shrinks because the fraction applies to net-present capex.

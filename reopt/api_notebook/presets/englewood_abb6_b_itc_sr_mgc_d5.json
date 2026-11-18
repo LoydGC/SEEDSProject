@@ -1,7 +1,7 @@
 {
   "_meta": {
     "name": "englewood_abb6_b_itc_sr_mgc_d5",
-    "description": "englewood_abb6_b_itc_sr_mgc with 5% discount rate (Gavin 2026-11-18 standing rule). NOT YET RUN.",
+    "description": "b_itc_sr_mgc at 5% discount rate, storage ITC 30% (NO tax-exempt-bond haircut). Intermediate run isolating the discount-rate effect.",
     "load_csv": "/mnt/project-files/comstock-69593/reopt_upload_69593_hourly_kw.csv",
     "load_csv_note": "8760 hourly kW, no header, 1,178,976 kWh/yr. Injected into ElectricLoad.loads_kw by reopt_client.load_preset(); keys starting with '_' are stripped before submit.",
     "assumptions_to_verify": [
