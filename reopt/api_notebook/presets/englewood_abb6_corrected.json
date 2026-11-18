@@ -5,8 +5,8 @@
     "load_csv": "/mnt/project-files/comstock-69593/reopt_upload_69593_hourly_kw.csv",
     "load_csv_note": "8760 hourly kW, no header, 1,178,976 kWh/yr. Injected into ElectricLoad.loads_kw by reopt_client.load_preset(); keys starting with '_' are stripped before submit.",
     "assumptions_to_verify": [
-      "ElectricLoad.year=2017 is an assumption (web-app upload default); it only affects tariff weekday/weekend alignment. Confirm the year of the 69593 load.",
-      "outage steps 4283..4288 derived from Jun 28 10 am, 6 h, non-leap year, 1-indexed steps (Jan 1 10 am = step 11). Report p.6 plots 10:00-15:00.",
+      "ElectricLoad.year=2018: the 69593 load is ComStock AMY2018 (actual 2018 weather, Buckley AFB; per coordinator). It only affects tariff weekday/weekend alignment. The web run likely used REopt's default year for uploads (assumed 2017, not shown in the report), so tariff day-of-week alignment may differ slightly from the web result.",
+      "outage steps 4283..4288 derived from Jun 28 10 am, 6 h, 1-indexed steps (Jan 1 10 am = step 11). 2018 is a non-leap year, so the step mapping is the same as for 2017; Jun 28, 2018 is a Thursday (school-day weekday). Report p.6 plots 10:00-15:00.",
       "urdb_label is the USURDB record id for PSCo Schedule PG from project notes; confirm it is the record the web app used (report p.14 names only 'Schedule PG').",
       "Web 'Battery can net meter = Yes' mapped to ElectricStorage.can_net_meter (default false in the API).",
       "Web 'Third Party Ownership = Yes' mapped to Financial.third_party_ownership.",
@@ -33,7 +33,7 @@
     "roof_squarefeet": 175000
   },
   "ElectricLoad": {
-    "year": 2017,
+    "year": 2018,
     "critical_load_fraction": 0.925
   },
   "ElectricTariff": {

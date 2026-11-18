@@ -15,7 +15,7 @@ Presets: `englewood_abb6_as_run.json` (reproduces this table) and `englewood_abb
 | Compensation | Net metering, full retail | (NEM active when limit > 0) | 14 | Gavin |
 | Net metering limit | 900 kW | `ElectricUtility.net_metering_limit_kw` | 14 | Gavin |
 | Battery can net meter | Yes | `ElectricStorage.can_net_meter` | 14 | Gavin (**red flag**) |
-| Load profile | Uploaded `reopt_upload_69593_hourly_kw.csv` (8760, 1,178,976 kWh/yr) | `ElectricLoad.loads_kw` (+ `year`) | 14, 9 | Gavin |
+| Load profile | Uploaded `reopt_upload_69593_hourly_kw.csv` (8760, 1,178,976 kWh/yr) | `ElectricLoad.loads_kw` (+ `year=2018`, ComStock AMY2018; web run likely used REopt default year) | 14, 9 | Gavin |
 | Third party ownership | Yes | `Financial.third_party_ownership` | 14 | Gavin (**red flag**; defaults page shows No) |
 | Cambium location | West Connect North | n/a (emissions only, not in objective) | 14 | Gavin |
 | PV size class | Large Commercial (101-2,000 kW) | cost default only | 15 | Gavin |
