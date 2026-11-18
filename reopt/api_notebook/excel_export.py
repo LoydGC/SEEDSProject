@@ -195,6 +195,7 @@ def export(res: dict, out_path: str, run_name: str = "", notes: dict = None):
     # ---------------- Cash Flow ----------------
     wc = wb.create_sheet("Cash Flow")
     Fi, Si = I["Financial"], I["ElectricStorage"]
+    DR = (notes or {}).get("demand_response")
     yrs = int(Fi["analysis_years"])
     _w(wc, 1, 1, "Annual cash flow vs BAU (costs negative, savings positive). Edit blue inputs; everything else is formulas.", B)
     inp = [
@@ -225,6 +226,11 @@ def export(res: dict, out_path: str, run_name: str = "", notes: dict = None):
         ("pv_prod", "PV year-1 production (kWh)", P.get("year_one_energy_produced_kwh") or 0, "#,##0"),
         ("pv_deg", "Effective PV degradation for incentive (fraction/yr; solved to match REopt's lifecycle incentive)", _eff_deg(I, P, Fn), "0.0000%"),
         ("ctrl", "Microgrid controller cost ($, year 0, not ITC-eligible)", Fn.get("lifecycle_MG_upgrade_and_fuel_cost") or 0, USD),
+    ] + ([
+        ("dr_rate", "Demand response value ($/kW-yr; 50% of $155 AVPP, Gavin's aggregator-share assumption)", DR["rate_per_kw_yr"], USD),
+        ("dr_kw", "Demand response enrolled kW (input; cap 500 kW per DER)", DR["enrolled_kw"], NUM1),
+        ("dr_years", "Demand response term assumed (yr, flat, no escalation)", DR["years"], "0"),
+    ] if DR else []) + [
         ("reopt_npv", "REopt NPV ($, for reconciliation)", Fn["npv"], USD),
     ]
     ref = {}
@@ -242,7 +248,7 @@ def export(res: dict, out_path: str, run_name: str = "", notes: dict = None):
     _w(wc, rr + 2, 1, taxnote, F)
     h0 = rr + 4
     cols = ["Year", "Elec escalation factor", "O&M escalation factor", "Discount factor", "Capex", "Bill savings (before export credit)",
-            "Export credit", "PV O&M", "Battery O&M", "Battery replacements", "ITC (year 1)", "Production incentive", "Net cash flow", "Discounted cash flow"]
+            "Export credit", "PV O&M", "Battery O&M", "Battery replacements", "ITC (year 1)", "Production incentive", "Net cash flow", "Discounted cash flow"] + (["Demand response (post-process, not in REopt NPV)", "Discounted demand response"] if DR else [])
     _hdr(wc, h0, cols)
     for y in range(0, yrs + 1):
         r_ = h0 + 1 + y
@@ -261,6 +267,9 @@ def export(res: dict, out_path: str, run_name: str = "", notes: dict = None):
         _w(wc, r_, 12, f"=IF(AND({a}>=1,{a}<={ref['pbi_years']}),{ref['pbi_rate']}*{ref['pv_prod']}*(1-{ref['pv_deg']})^({a}-1),0)", F, USD)
         _w(wc, r_, 13, f"=SUM(E{r_}:L{r_})", F, USD)
         _w(wc, r_, 14, f"=M{r_}*D{r_}", F, USD)
+        if DR:
+            _w(wc, r_, 15, f"=IF(AND({a}>=1,{a}<={ref['dr_years']}),{ref['dr_rate']}*{ref['dr_kw']},0)", F, USD)
+            _w(wc, r_, 16, f"=O{r_}*D{r_}", F, USD)
     last = h0 + 1 + yrs
     t_ = last + 1
     _w(wc, t_, 1, "Total", B)
@@ -271,8 +280,15 @@ def export(res: dict, out_path: str, run_name: str = "", notes: dict = None):
     _w(wc, t_ + 4, 1, "Difference (this sheet - REopt)", B); _w(wc, t_ + 4, 2, f"=B{t_+2}-B{t_+3}", B, USD)
     _w(wc, t_ + 5, 1, "Reconciles within $100?", B); _w(wc, t_ + 5, 2, f'=IF(ABS(B{t_+4})<100,"YES","NO")', B)
     _w(wc, t_ + 6, 1, "Small differences come from REopt rounding the year-1 export credit to whole dollars.", F)
+    if DR:
+        _w(wc, t_, 15, f"=SUM(O{h0+1}:O{last})", B, USD); _w(wc, t_, 16, f"=SUM(P{h0+1}:P{last})", B, USD)
+        _w(wc, t_ + 8, 1, "PV of demand response (outside REopt)", B); _w(wc, t_ + 8, 2, f"=P{t_}", B, USD)
+        _w(wc, t_ + 9, 1, "NPV including demand response", B); _w(wc, t_ + 9, 2, f"=B{t_+2}+B{t_+8}", B, USD)
+        _w(wc, t_ + 10, 1, "Demand response: Xcel AVPP $155/kW-yr (gen $134 + transmission $21), 50% aggregator-share assumption (Gavin, unsourced); enrolled kW is an input; term beyond the 5-yr AVPP payment term is an assumed extension.", F)
+        ref["dr_pv"] = f"'Cash Flow'!$B${t_+8}"; ref["npv_all"] = f"'Cash Flow'!$B${t_+9}"
+    ref["npv_cf"] = f"'Cash Flow'!$B${t_+2}"
     wc.column_dimensions["A"].width = 48
-    for c in range(2, 15):
+    for c in range(2, 17):
         wc.column_dimensions[L(c)].width = 15
     wc.freeze_panes = wc.cell(row=h0 + 1, column=2)
 
@@ -283,34 +299,42 @@ def export(res: dict, out_path: str, run_name: str = "", notes: dict = None):
     _w(ws, 3, 8, "Positive cash-flow buckets (present value, discounted)", B)
     _hdr(ws, 4, ["Bucket", "PV ($)", "% of positive"], c0=8)
     buckets = [("Bill savings", "F"), ("Export credit", "G"), ("Production incentive (Solar*Rewards)", "L"), ("Storage ITC (year 1)", "K")]
+    nb = len(buckets) + (1 if DR else 0); tr = 5 + nb
     for i, (nm, col) in enumerate(buckets):
         r_ = 5 + i
         _w(ws, r_, 8, nm)
         _w(ws, r_, 9, f"=SUMPRODUCT({rng(col)},{rng('D')})", F, USD)
-        _w(ws, r_, 10, f"=IF($I$9=0,0,I{r_}/$I$9)", F, "0.0%")
-    _w(ws, 9, 8, "Total positive", B); _w(ws, 9, 9, "=SUM(I5:I8)", B, USD); _w(ws, 9, 10, "=SUM(J5:J8)", B, "0.0%")
-    _w(ws, 10, 8, "Excludes negative items (capex, O&M, replacements). Zero buckets show as 0%.", F)
+        _w(ws, r_, 10, f"=IF($I${tr}=0,0,I{r_}/$I${tr})", F, "0.0%")
+    if DR:
+        r_ = 5 + len(buckets)
+        _w(ws, r_, 8, "Demand response (AVPP, post-process)"); _w(ws, r_, 9, f"={ref['dr_pv']}", F, USD)
+        _w(ws, r_, 10, f"=IF($I${tr}=0,0,I{r_}/$I${tr})", F, "0.0%")
+    _w(ws, tr, 8, "Total positive", B); _w(ws, tr, 9, f"=SUM(I5:I{tr-1})", B, USD); _w(ws, tr, 10, f"=SUM(J5:J{tr-1})", B, "0.0%")
+    _w(ws, tr + 1, 8, "REopt NPV", B); _w(ws, tr + 1, 9, f"={ref['npv_cf']}", B, USD)
+    if DR:
+        _w(ws, tr + 2, 8, "NPV including demand response", B); _w(ws, tr + 2, 9, f"={ref['npv_all']}", B, USD)
+    _w(ws, tr + 3, 8, "Excludes negative items (capex, O&M, replacements). Zero buckets show as 0%.", F)
     pie = PieChart()
     pie.title = "Share of positive cash flow (PV)"
-    pie.add_data(Reference(ws, min_col=9, min_row=4, max_row=8), titles_from_data=True)
-    pie.set_categories(Reference(ws, min_col=8, min_row=5, max_row=8))
+    pie.add_data(Reference(ws, min_col=9, min_row=4, max_row=tr-1), titles_from_data=True)
+    pie.set_categories(Reference(ws, min_col=8, min_row=5, max_row=tr-1))
     pie.dataLabels = DataLabelList(); pie.dataLabels.showPercent = True
     pie.dataLabels.showVal = False; pie.dataLabels.showCatName = False; pie.dataLabels.showSerName = False; pie.dataLabels.showLeaderLines = False
     pie.height, pie.width = 8.5, 14
-    ws.add_chart(pie, "H12")
+    ws.add_chart(pie, f"H{tr+5}")
     ws.column_dimensions["H"].width = 38
     dr = (notes or {}).get("discount_rate")
     if dr:
-        _w(ws, 36, 8, f"Discount rate {dr['value']:.0%} (replaces REopt default 6.24%)", B)
-        _w(ws, 37, 8, "Source: " + dr["source"], F)
+        _w(ws, 44, 8, f"Discount rate {dr['value']:.0%} (replaces REopt default 6.24%)", B)
+        _w(ws, 45, 8, "Source: " + dr["source"], F)
         _w(wc, 2, 1, f"Discount rate source: {dr['source']}", F)
     mc = (notes or {}).get("microgrid_controller")
     if mc:
-        _w(ws, 30, 8, "Microgrid controller cost (included in capex, no ITC)", B)
-        _w(ws, 31, 8, f"${mc['cost_per_mw']:,.0f}/MW x {mc['mw_basis']} MW critical-load basis = ${mc['target_cost_usd']:,.0f}", F)
-        _w(ws, 32, 8, "Source: NREL Microgrid Cost Study, Phase I, Sec. 3.3.1, pp. 26-27 (mean controller cost)", F)
-        _w(ws, 33, 8, "https://docs.nlr.gov/docs/fy19osti/67821.pdf", F)
-        _w(ws, 34, 8, "Modeled via REopt Financial.microgrid_upgrade_cost_fraction; realized cost in the Cash Flow sheet.", F)
+        _w(ws, 36, 8, "Microgrid controller cost (included in capex, no ITC)", B)
+        _w(ws, 37, 8, f"${mc['cost_per_mw']:,.0f}/MW x {mc['mw_basis']} MW critical-load basis = ${mc['target_cost_usd']:,.0f}", F)
+        _w(ws, 38, 8, "Source: NREL Microgrid Cost Study, Phase I, Sec. 3.3.1, pp. 26-27 (mean controller cost)", F)
+        _w(ws, 39, 8, "https://docs.nlr.gov/docs/fy19osti/67821.pdf", F)
+        _w(ws, 40, 8, "Modeled via REopt Financial.microgrid_upgrade_cost_fraction; realized cost in the Cash Flow sheet.", F)
     for c_ in ("I", "J"):
         ws.column_dimensions[c_].width = 16
 

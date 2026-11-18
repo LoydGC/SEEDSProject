@@ -89,7 +89,15 @@
       ],
       "assumption": "Gavin: project assumed funded with tax-exempt bond proceeds >= 15% of storage capital account. Not verified for this district."
     },
-    "baseline": "BASELINE model (Gavin 2026-11-18). Copy this preset for new runs."
+    "baseline": "BASELINE model (Gavin 2026-11-18). Copy this preset for new runs.",
+    "demand_response": {
+      "rate_per_kw_yr": 77.5,
+      "enrolled_kw": 406,
+      "years": 20,
+      "basis": "Xcel AVPP $155/kW-yr (generation $134 + transmission $21) x 50% = $77.50/kW-yr. The $155 is from Xcel AVPP Program Plan (Hearing Exhibit 117, Attachment ZDP-1 Rev.1; saved in revenue/sources/, see revenue/vpp_generic_assumption.md). The 50% aggregator share is GAVIN'S ASSUMPTION, not sourced.",
+      "enrolled_kw_reading": "406 kW = 80% of the 508 kW battery (20% SOC reserve); cap 500 kW per DER. Input cell in the workbook Cash Flow sheet.",
+      "method": "Post-processed outside REopt (REopt has no DR input; run and sizing unchanged). Flat, no escalation, 20 years assumed (AVPP payment term is 5 yr; extension assumed). Discounted at the run discount rate. Shown beside REopt NPV, not inside it."
+    }
   },
   "Site": {
     "latitude": 39.64679,
