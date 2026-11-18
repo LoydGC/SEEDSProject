@@ -77,13 +77,13 @@ Entering the article numbers needs: a school-bus annual-mileage source, a decisi
 | Item | Cell / name | Value | Basis |
 |---|---|---|---|
 | Miles per bus per school day | (derived) | about 50 mi/day = 20,000 mi/day / about 400 buses | CPR News, "The soaring cost of diesel means a bumpy road for school buses in Colorado," Rae Solomon, 2026-09-23 (supplied by Gavin as `school_bus_numbers.pdf`): Jefferson County fleet of "close to 400 school buses" covering "more than 20,000 miles a day." |
-| School days per year | E32 `days_per_year` | 180 (Gavin's call) | Article gives no count. Gavin found a Denver Public Schools calendar with 174.5 student contact days (link not supplied, not fetched by us); 180 allows for trips and other extra days. |
+| School days per year | E32 `days_per_year` | 180 (Gavin's call) | Article gives no count. Gavin found a Denver Public Schools calendar with 174.5 student contact days ([DPS 2026-27 calendar](https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4086/Dps/7213239b-4f99-4fa5-be53-886b3b5158f2/DPS-Calendar-2026-27_ENGLISH.pdf?disposition=inline), URL supplied by Gavin, not fetched by us: host blocked by the environment proxy); 180 allows for trips and other extra days. |
 | Annual miles | E11 `Annual_mi` | about 9,000 mi/yr = 50 x 180 | Replaces the 32,814 transit default (APTA 2018) if Gavin approves. |
 
 Assumption gaps (flagged by Gavin: "not perfect"):
 - "Close to 400" and "more than 20,000" are both approximate; 20,000 is a floor, so 50 mi/day is slightly low.
 - It is one district, a fleet average that mixes routes and the "twice a day" run; an electric bus may be assigned shorter or longer routes than the average bus. Field trips and sports trips are not counted.
 - Denver Public Schools is quoted at about 12,000 mi/day but the article gives no bus count, so it cannot be turned into a per-bus figure.
-- School-day count 180 is Gavin's judgment, anchored to a DPS calendar (174.5 student contact days; calendar not supplied to us).
+- School-day count 180 is Gavin's judgment, anchored to a DPS calendar (174.5 student contact days; [DPS 2026-27 calendar](https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4086/Dps/7213239b-4f99-4fa5-be53-886b3b5158f2/DPS-Calendar-2026-27_ENGLISH.pdf?disposition=inline), URL supplied by Gavin, not fetched by us).
 - E32 changes only daily distance and charges/day; in the default "years" battery mode it does not change cash flow.
 - Side note: the article reports Colorado diesel at $6.22/gal (AAA, Sep 2026) versus the workbook default $3.18/gal (E18). Not used; workbook default stays unless Gavin says otherwise.
