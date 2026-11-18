@@ -1,9 +1,11 @@
 """Run a preset (and optionally its financial-only variant without the outage) on the REopt API.
 Usage: REOPT_API_KEY=... python run_preset.py <preset_name> [--no-outage]
-Saves results/<preset>[_no_outage]_{request,results}.json (load series elided from the request copy)."""
+Saves results/<preset>[_no_outage]_{request,results}.json (load series elided from the request copy)
+and results/<preset>[_no_outage].xlsx (Summary, Monthly Y1, Cash Flow, Dispatch 8760)."""
 import sys, json, copy
 from pathlib import Path
 import reopt_client as c
+import excel_export
 
 name = sys.argv[1]
 variants = {"": lambda s: s}
@@ -25,4 +27,5 @@ for suffix, f in variants.items():
 for suffix, u in uuids.items():
     res = c.poll(u)
     (out / f"{name}{suffix}_results.json").write_text(json.dumps(res, indent=1))
+    excel_export.export(res, str(out / f"{name}{suffix}.xlsx"), f"{name}{suffix}")  # recalc in Excel/LibreOffice to see formula values
     print(suffix or "base", json.dumps(c.summarize(res), indent=1), flush=True)
