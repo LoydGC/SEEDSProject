@@ -9,7 +9,7 @@ Sheets
   Dispatch 8760 hourly grid-connected dispatch with an outage flag
 
 Usage: python excel_export.py <results.json> <out.xlsx> [run_name]
-Assumes no incentives/tax effects (offtaker tax 0, ITC 0, MACRS 0, no third-party ownership);
+Assumes no tax effects; production incentive is its own column (offtaker tax 0, ITC 0, MACRS 0, no third-party ownership);
 the Cash Flow sheet flags a mismatch if that is not true.
 """
 import json, sys, datetime as dt
@@ -53,6 +53,23 @@ def _hdr(ws, r, labels, c0=1):
     for i, s in enumerate(labels):
         c = _w(ws, r, c0 + i, s, B, fill=HDR)
         c.alignment = Alignment(wrap_text=True, vertical="top")
+
+
+def _eff_deg(I, P, Fn):
+    """Degradation rate g such that PV of rate*prod*(1-g)^(y-1) over the term equals REopt's lifecycle production incentive."""
+    rate = I["PV"].get("production_incentive_per_kwh") or 0
+    n = int(I["PV"].get("production_incentive_years") or 0)
+    tgt = Fn.get("lifecycle_production_incentive_after_tax") or 0
+    prod = P.get("year_one_energy_produced_kwh") or 0
+    d = I["Financial"]["offtaker_discount_rate_fraction"]
+    if not (rate and n and prod and tgt):
+        return I["PV"].get("degradation_fraction", 0.005)
+    f = lambda g: sum(rate * prod * (1 - g) ** (y - 1) / (1 + d) ** y for y in range(1, n + 1))
+    lo, hi = 0.0, 0.05
+    for _ in range(60):
+        m = (lo + hi) / 2
+        lo, hi = (m, hi) if f(m) > tgt else (lo, m)
+    return round((lo + hi) / 2, 6)
 
 
 def export(res: dict, out_path: str, run_name: str = ""):
@@ -203,6 +220,10 @@ def export(res: dict, out_path: str, run_name: str = ""):
         ("exp", "Year-1 export credit ($)", T["year_one_export_benefit_before_tax"], USD),
         ("pv_itc", "PV ITC fraction (elective pay, received in year 1)", I["PV"]["federal_itc_fraction"], PCT),
         ("b_itc", "Battery ITC fraction (elective pay, received in year 1)", Si["total_itc_fraction"], PCT),
+        ("pbi_rate", "PV production incentive ($/kWh, Solar*Rewards; flat, not escalated)", I["PV"].get("production_incentive_per_kwh") or 0, "0.0000"),
+        ("pbi_years", "Production incentive term (yr)", I["PV"].get("production_incentive_years") or 0, "0"),
+        ("pv_prod", "PV year-1 production (kWh)", P.get("year_one_energy_produced_kwh") or 0, "#,##0"),
+        ("pv_deg", "Effective PV degradation for incentive (fraction/yr; solved to match REopt's lifecycle incentive)", _eff_deg(I, P, Fn), "0.0000%"),
         ("reopt_npv", "REopt NPV ($, for reconciliation)", Fn["npv"], USD),
     ]
     ref = {}
@@ -220,7 +241,7 @@ def export(res: dict, out_path: str, run_name: str = ""):
     _w(wc, rr + 2, 1, taxnote, F)
     h0 = rr + 4
     cols = ["Year", "Elec escalation factor", "O&M escalation factor", "Discount factor", "Capex", "Bill savings (before export credit)",
-            "Export credit", "PV O&M", "Battery O&M", "Battery replacements", "ITC (year 1)", "Net cash flow", "Discounted cash flow"]
+            "Export credit", "PV O&M", "Battery O&M", "Battery replacements", "ITC (year 1)", "Production incentive", "Net cash flow", "Discounted cash flow"]
     _hdr(wc, h0, cols)
     for y in range(0, yrs + 1):
         r_ = h0 + 1 + y
@@ -236,20 +257,21 @@ def export(res: dict, out_path: str, run_name: str = ""):
         _w(wc, r_, 9, f"=IF({a}=0,0,-{ref['b_om']}*{ref['b_cap']}*C{r_})", F, USD)
         _w(wc, r_, 10, f"=-IF({a}={ref['b_rep_kw_yr']},{ref['b_rep_kw']}*{ref['b_kw']},0)-IF({a}={ref['b_rep_kwh_yr']},{ref['b_rep_kwh']}*{ref['b_kwh']},0)", F, USD)
         _w(wc, r_, 11, f"=IF({a}=1,{ref['pv_itc']}*{ref['pv_cap']}+{ref['b_itc']}*{ref['b_cap']},0)", F, USD)
-        _w(wc, r_, 12, f"=SUM(E{r_}:K{r_})", F, USD)
-        _w(wc, r_, 13, f"=L{r_}*D{r_}", F, USD)
+        _w(wc, r_, 12, f"=IF(AND({a}>=1,{a}<={ref['pbi_years']}),{ref['pbi_rate']}*{ref['pv_prod']}*(1-{ref['pv_deg']})^({a}-1),0)", F, USD)
+        _w(wc, r_, 13, f"=SUM(E{r_}:L{r_})", F, USD)
+        _w(wc, r_, 14, f"=M{r_}*D{r_}", F, USD)
     last = h0 + 1 + yrs
     t_ = last + 1
     _w(wc, t_, 1, "Total", B)
-    for c in range(5, 13):
+    for c in range(5, 14):
         _w(wc, t_, c, f"=SUM({L(c)}{h0+1}:{L(c)}{last})", B, USD)
-    _w(wc, t_ + 2, 1, "NPV (sum of discounted cash flow)", B); _w(wc, t_ + 2, 2, f"=SUM(M{h0+1}:M{last})", B, USD)
+    _w(wc, t_ + 2, 1, "NPV (sum of discounted cash flow)", B); _w(wc, t_ + 2, 2, f"=SUM(N{h0+1}:N{last})", B, USD)
     _w(wc, t_ + 3, 1, "REopt NPV", B); _w(wc, t_ + 3, 2, f"={ref['reopt_npv']}", GREEN, USD)
     _w(wc, t_ + 4, 1, "Difference (this sheet - REopt)", B); _w(wc, t_ + 4, 2, f"=B{t_+2}-B{t_+3}", B, USD)
     _w(wc, t_ + 5, 1, "Reconciles within $100?", B); _w(wc, t_ + 5, 2, f'=IF(ABS(B{t_+4})<100,"YES","NO")', B)
     _w(wc, t_ + 6, 1, "Small differences come from REopt rounding the year-1 export credit to whole dollars.", F)
     wc.column_dimensions["A"].width = 48
-    for c in range(2, 14):
+    for c in range(2, 15):
         wc.column_dimensions[L(c)].width = 15
     wc.freeze_panes = wc.cell(row=h0 + 1, column=2)
 
