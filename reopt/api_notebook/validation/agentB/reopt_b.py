@@ -10,7 +10,7 @@ API key is read ONLY from env var REOPT_API_KEY.
 import argparse, datetime, json, os, sys, time
 import urllib.error, urllib.parse, urllib.request
 
-BASE = "https://developer.nrel.gov/api/reopt/stable"   # 'stable' == v3 (REopt-Analysis-Scripts wiki, API endpoints)
+BASE = os.environ.get("REOPT_BASE_URL", "https://developer.nlr.gov/api/reopt/stable")  # stable == v3
 POST_PATH = "/job"
 RESULTS_PATH = "/job/{run_uuid}/results"
 LOAD_YEAR = 2022   # non-leap; documented default ElectricLoad.year when loads_kw is user-supplied

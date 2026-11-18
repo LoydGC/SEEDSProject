@@ -2,7 +2,7 @@
 import os, time
 import requests
 
-BASE = os.environ.get("REOPT_BASE_URL", "https://developer.nrel.gov/api/reopt/stable")  # verify host if it moves
+BASE = os.environ.get("REOPT_BASE_URL", "https://developer.nlr.gov/api/reopt/stable")  # verify host if it moves
 TERMINAL_OK = {"optimal"}
 TERMINAL_BAD = {"error", "infeasible", "timed-out", "timed out", "unbounded"}  # confirm against /help
 
@@ -16,7 +16,7 @@ def _key():
 
 def submit(scenario: dict, base: str = BASE) -> str:
     """POST scenario JSON. Returns run_uuid. Raises with API messages on invalid input."""
-    r = requests.post(f"{base}/job", params={"API_KEY": _key()}, json=scenario, timeout=120)
+    r = requests.post(f"{base}/job", params={"api_key": _key()}, json=scenario, timeout=120)
     if r.status_code >= 400:
         raise RuntimeError(f"Submit failed {r.status_code}: {r.text[:2000]}")
     body = r.json()
@@ -26,7 +26,7 @@ def submit(scenario: dict, base: str = BASE) -> str:
 
 
 def get_results(run_uuid: str, base: str = BASE) -> dict:
-    r = requests.get(f"{base}/job/{run_uuid}/results", params={"API_KEY": _key()}, timeout=120)
+    r = requests.get(f"{base}/job/{run_uuid}/results", params={"api_key": _key()}, timeout=120)
     r.raise_for_status()
     return r.json()
 
