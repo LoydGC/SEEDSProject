@@ -2,13 +2,14 @@
 
 Living document. Future threads append or edit rows and bump the "Last updated" line. Created 2026-11-18.
 **Current base case:** `englewood_abb6_b_itc_sr` (scenario B + 30% storage ITC + Solar*Rewards Tier 3). PV 801 kWdc / 667 kWac, battery 508 kW / 2,128 kWh, NPV +$362k.
+**With microgrid controller:** `b_itc_sr_mgc`, NPV +$246.9k, sizing unchanged (row in section 10).
 
 **Columns**
 - **Set by:** `Gavin` = his decision. `REopt default` = a REopt.jl v1.0.1 / API default, never Gavin's choice. `Derived` = computed from other rows or files.
 - **Verified:** `Yes` = the source was fetched or the file was read and the value confirmed. `Prior` = an earlier thread fetched it; this thread did not re-fetch. `No` = not fetched (search snippet, secondhand, or a decision with no document). `n/a` = a decision recorded in project memory or a thread message.
 - **Paths** are project files under `/mnt/project-files/` (mirrored in the repo where the repo has them). Where no link exists, none is given.
 
-Last updated: 2026-11-18
+Last updated: 2026-11-18 (controller applied)
 
 ---
 
@@ -127,7 +128,7 @@ Last updated: 2026-11-18
 
 | Assumption | Value | Set by | Source | Verified | Added |
 |---|---|---|---|---|---|
-| Controller cost | **$155,000/MW x 0.74 MW = $114,700** (mean of NREL database; range $6,200-$470,000/MW; NY Prize estimates mean $85,000/MW). Being added by another thread; **not yet in the base case**. REopt still has `microgrid_upgrade_cost_fraction = 0`. | Derived (pending Gavin approval) | NREL/NLR TP-5D00-67821 Sec. 3.3.1, https://docs.nlr.gov/docs/fy19osti/67821.pdf; screen in `revenue/microgrid_controller_costs.md` | Prior (the controller-cost thread fetched the PDF 2026-11-18; this thread did not) | 2026-11-18 |
+| Controller cost | **$155,000/MW x 0.74 MW = $114,700**, **applied** in `b_itc_sr_mgc` (PR 2). Method: `microgrid_upgrade_cost_fraction = 0.05635` (about $114.7k of PV+battery capex), **no ITC on the controller**. Result: NPV +$246.9k (was +$362k), sizing unchanged. Basis: NREL database mean (range $6,200-$470,000/MW; NY Prize estimates mean $85,000/MW). | Derived (applied on coordinator's instruction) | NREL/NLR TP-5D00-67821 Sec. 3.3.1, https://docs.nlr.gov/docs/fy19osti/67821.pdf; screen in `revenue/microgrid_controller_costs.md`; preset/results in PR 2 | Prior (the controller-cost thread fetched the PDF 2026-11-18; this thread did not). Fraction and NPV not re-run here. | 2026-11-18 |
 | Capacity basis | 0.74 MW = 92.5% x 800 kW critical load | Derived | Section 1 | n/a | 2026-11-18 |
 | Interconnection / switchgear cross-check | Mass. DOER CCERI generic range $480-$1,350/kW. https://www.mass.gov/doc/cceri-interconnection-costing-guidance/download. Dated, generic. | Derived | `revenue/microgrid_controller_costs.md` | Prior | 2026-11-18 |
 | Soft costs | NREL: higher for <1 MW projects; not included | Derived | same | Prior | 2026-11-18 |
@@ -160,6 +161,6 @@ Last updated: 2026-11-18
 
 1. Discount rate for a public tax-exempt owner (Gavin to choose), then re-optimize.
 2. Multi-start outage test (H1) and the 1,000 kW interconnection limit.
-3. Controller cost and its place in the NPV (other thread).
+3. Controller: applied in `b_itc_sr_mgc`; soft costs (NREL: higher for <1 MW) still excluded.
 4. PG tariff review; 15-min run for demand savings.
 5. Fetch and verify Solar*Rewards, FEOC, and net metering sources when xcelenergy.com or IRS access allows.
