@@ -9,7 +9,7 @@ Living document. Future threads append or edit rows and bump the "Last updated" 
 - **Verified:** `Yes` = the source was fetched or the file was read and the value confirmed. `Prior` = an earlier thread fetched it; this thread did not re-fetch. `No` = not fetched (search snippet, secondhand, or a decision with no document). `n/a` = a decision recorded in project memory or a thread message.
 - **Paths** are project files under `/mnt/project-files/` (mirrored in the repo where the repo has them). Where no link exists, none is given.
 
-Last updated: 2026-11-18 (controller applied)
+Last updated: 2026-11-18 (Peak Partner Rewards screen added; financing row)
 
 ---
 
@@ -109,6 +109,7 @@ Last updated: 2026-11-18 (controller applied)
 | MACRS / bonus | None | Gavin | same | n/a | 2026-11-18 |
 | Ownership | School-owned (third-party ownership off) | Gavin | same | n/a | 2026-11-18 |
 | Solver | HiGHS, tolerance 0.1%, REopt v1.0.1 (API v3) | REopt default | Blind validation REPORT.md I1 | Yes | 2026-11-18 |
+| **Financing** | Capex funded by a **school-district bond**. Bond rate, term and issuance costs not yet specified. Runs not changed. | Gavin | Thread message 2026-11-18 ("Capex will be funded through a school district raised bond") | n/a (decision; message as received was cut off mid-sentence) | 2026-11-18 |
 | Cost basis not set by Gavin | PV, battery, O&M, replacement, discount rate and escalation have never been chosen by Gavin. Sensitivity on them is open. | n/a | Blind validation REPORT.md H2, M1 | Yes | 2026-11-18 |
 
 ## 9. Incentives
@@ -122,7 +123,13 @@ Last updated: 2026-11-18 (controller applied)
 | SR deposit | $50/kWac, assumed refunded, excluded from NPV (about $33k) | Gavin (provided); refund treatment Derived | same | No | 2026-11-18 |
 | SR tier assumption | Rate applies to whole-system output; DC:AC 1.2; max 1 MWac = 1,200 kWdc. Not modeled: 18-month build window. Open: multi-year budget reservation (2026 budget $653,101, $491,858 available on 11/02/2026; one ~650 kWac system is about $1.15M nominal over 20 yr). Confirm in REC contract. | Derived | `results/englewood_solar_rewards_comparison.md` | Yes (file) | 2026-11-18 |
 | Conflicting SR rates | Other sources show SolarReviews 4/3.75/3.5 c and ARE Solar (Aug 2026) 4/4.75/4.5 c. Program page numbers used. | Derived | Memory `xcel-co-export-compensation`; funding report | No | 2026-11-04 |
-| Other programs | CO BEST, DOLA MCR, CEO Large Building Showcase, REEES loan, AVPP ($238/kW-yr, eligibility unconfirmed), Xcel Electric School Bus. None modeled. | Derived | `revenue/funding_programs_nov2027.md`, `revenue/xcel_co_revenue_opportunities.md` | No (search summaries; sites blocked) | 2026-11-04 |
+| Other programs | CO BEST, DOLA MCR, CEO Large Building Showcase, REEES loan, AVPP (see AVPP row), Xcel Electric School Bus. None modeled. | Derived | `revenue/funding_programs_nov2027.md`, `revenue/xcel_co_revenue_opportunities.md` | No (search summaries; sites blocked) | 2026-11-04 |
+| **Peak Partner Rewards (PPR), Colorado** | NOT in base case. Schedule PPRP: $2.00/kW-month reservation (Jun-Sep, min 25 kW) + $0.70/kWh performance; up to 15 events/yr, 1-4 h, 2-6 pm weekdays, 1 h notice; 24-month min term; no cash penalty. Realistic bid ~50 kW, about $0.4-0.8k/yr expected, $2.5k ceiling. Not modeled in REopt; optional post-processed upside. Not applicable with Standby (SST/PST/TST), ISOC, or CPP. Compatible with Schedule NM. | Derived (from tariff) | [PSCo electric tariff book, Sheets 118-118E](https://www.xcelenergy.com/staticfiles/xe/PDF/Regulatory/CO-Rates-&-Regulations-Entire-Electric-Book.pdf); [info sheet](https://www.xcelenergy.com/staticfiles/xe-responsive/Programs%20and%20Rebates/Business/CO-Peak-Partner-Rewards-info-sheet.pdf); `revenue/xcel_peak_partner_rewards.md` | Yes for tariff text, but tariff book is an older snapshot (2016-2019); current rates/enrollment status No | 2026-11-18 |
+| PPR event frequency | 3-5 events/yr assumed (Xcel dispatched 4 in 2023, 0 in Q1 2024; 32 participants), not the 15 allowed | Derived | [Xcel Q1 2024 DSM update](https://www.xcelenergy.com/staticfiles/xe-responsive/Company/Rates%20&%20Regulations/Regulatory%20Filings/Q1%202024%20Quarterly%20DSM%20Program%20Update.pdf) | Yes | 2026-11-18 |
+| PPR $1.35/kWh | Minnesota rate, NOT Colorado | Derived | [MN info sheet](https://www.xcelenergy.com/staticfiles/xe-responsive/Business%20Programs%20&%20Rebates/22-12-608%20Peak%20Partners%20Rewards%20bonus%20IS_FINAL.pdf) | Yes | 2026-11-18 |
+| PPR vs AVPP dual enrollment | No rule found in PPRP text or Decision C25-0903; assume exclusive for the same kW | Derived | [Decision C25-0903](https://earthjustice.org/document/colorado-puc-decision-december-2025) | Decision VERIFIED (silent); tariff/aggregator agreement No | 2026-11-18 |
+| **AVPP (not in base case)** | Aggregator-only; 25 MW/yr cap; 80 events/yr, <=4 h, 24 h best-effort notice. Rates per secondary source: $238.11/kW-yr at 90% performance line ($264.56 nameplate); summer-only 70%; paid to aggregator, customer share unknown. Gross ceiling about $121k/yr at 508 kW; not modeled | Derived | Terms: [Decision C25-0903](https://earthjustice.org/document/colorado-puc-decision-december-2025); rates: [vpp.services AVPP page](https://vpp.services/colorado/avpp) | Events/cap Yes (decision); $/kW and eligibility No (third-party page; tariff sheets not retrieved) | 2026-11-18 |
+| AVPP as-filed rules (Jan 2025, pre-settlement) | Individual DER <=500 kW nameplate (battery is 507.7 kW); aggregation >=100 kW AC; DER already in a performance-based Xcel DR program (e.g. PPR) cannot enroll in AVPP; battery must keep 20% SOC after events; federal storage ITC allowed; battery performance = inverter discharge kW AC; customer pay at aggregator discretion. Listed aggregators: Emporia (residential, not a fit), Lunar (residential), Voltus (C&I DR), Highland Fleets (school bus V2G) | Derived | [Hearing Ex. 117 Att. ZDP-1 Rev.1](https://www.dora.state.co.us/pls/efi/efi_p2_v2_demo.show_document?p_dms_document_id=1043776); `revenue/xcel_peak_partner_rewards.md` sec. 6 | Yes for as-filed text; final Schedule AVPP not retrieved; aggregator list from Gavin's screenshot (Xcel page not fetched) | 2026-11-18 |
 
 ## 10. Microgrid controller
 
@@ -159,6 +166,8 @@ Last updated: 2026-11-18 (controller applied)
 
 ## Open items
 
+- **Bond financing:** tax-exempt-bond elective-pay haircut on the storage ITC (up to 15%) not yet modeled; runs still assume the full 30%.
+- **Discount rate:** still the REopt default 6.24%; should reflect the bond rate once Gavin sets it.
 1. Discount rate for a public tax-exempt owner (Gavin to choose), then re-optimize.
 2. Multi-start outage test (H1) and the 1,000 kW interconnection limit.
 3. Controller: applied in `b_itc_sr_mgc`; soft costs (NREL: higher for <1 MW) still excluded.
