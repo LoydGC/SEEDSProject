@@ -146,7 +146,7 @@ Last updated: 2026-11-18
 | REopt formulation extraction | Context only; do not design the DIY model around it | Standing rule: never default to REopt in the DIY model | Gavin | `reopt/reopt_formulation.md` | 2026-11-17 |
 | Bldg 63547, 800/168 kW basis, Jeffco/58k/43.9k-sf profiles | Superseded by 69593 | Gavin chose 69593 | Gavin | Memory | 2026-11-12 |
 | Westlake REopt v2 (PV 500 kW @ $1,772, batt 198 kW / 894 kWh, NPV $245k) | Reference only, old load basis | Not a benchmark | Derived | `reopt/westlake_reopt_v2_pv_battery_costs.md` | 2026-11-12 |
-| 1,000 kW injection limit | Intentionally not applied in presets | Gavin | Blind validation REPORT.md M3 | 2026-11-18 |
+| 1,000 kW injection limit | Not applied in presets | Intentional; flagged as open in section 4 | Gavin | Blind validation REPORT.md M3 | 2026-11-18 |
 
 ## 12. Standing rules (apply to all threads)
 
