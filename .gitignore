@@ -11,3 +11,6 @@ venv/
 # OS / editor
 .DS_Store
 .vscode/
+
+# ComStock lineage notebook download cache
+comstock-lineage/cache/
