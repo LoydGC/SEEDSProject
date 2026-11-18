@@ -88,7 +88,8 @@
         "https://www.irs.gov/credits-deductions/elective-pay-and-transferability-frequently-asked-questions-elective-pay (Q42)"
       ],
       "assumption": "Gavin: project assumed funded with tax-exempt bond proceeds >= 15% of storage capital account. Not verified for this district."
-    }
+    },
+    "baseline": "BASELINE model (Gavin 2026-11-18). Copy this preset for new runs."
   },
   "Site": {
     "latitude": 39.64679,
