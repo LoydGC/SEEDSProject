@@ -26,7 +26,7 @@
     ],
     "decisions": [
       "PV and battery costs: keep REopt defaults ($1,772/kW PV; $527/kW + $278/kWh battery, Large Commercial class). No separate 'own' cost numbers exist.",
-      "ElectricStorage.soc_min_applies_during_outages left at the API default (false): the battery may drain to 0% in an outage. Gavin's decision 2026-11-18; do not turn on.",
+      "ElectricStorage.soc_min_applies_during_outages left false (battery may drain to 0% in an outage): Gavin's decision 2026-11-18. NOTE: the flag only acts in REopt's multiple-outage form (outage_start_time_steps). With the single-outage form used here the 20% soc_min_fraction still applies during the outage (confirmed in REopt.jl storage_constraints.jl / outage_constraints.jl). To honor the decision, use _meta.multi_outage_alternative with only [4262].",
       "Tariff: PG (urdb_label 69bdaaa62fd47e7aa2021d1b) kept for now; needs review later."
     ],
     "multi_outage_alternative": {

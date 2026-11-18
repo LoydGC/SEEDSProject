@@ -13,11 +13,12 @@ LAT, LON, YEAR, CRIT, HRS = 39.64679, -104.98093, 2018, 0.925, 6
 
 
 def pvwatts_pf():
-    r = requests.get("https://developer.nlr.gov/api/pvwatts/v8.json", timeout=60, params=dict(
-        api_key=os.environ.get("REOPT_API_KEY", "DEMO_KEY"), lat=LAT, lon=LON, system_capacity=1,
+    r = requests.get("https://developer.nlr.gov/api/pvwatts/v8.json", timeout=60,
+        headers={"X-Api-Key": os.environ.get("REOPT_API_KEY", "DEMO_KEY")}, params=dict(lat=LAT, lon=LON, system_capacity=1,
         azimuth=180, tilt=20, array_type=1, module_type=0, losses=14, dc_ac_ratio=1.2, inv_eff=96,
         timeframe="hourly"))
-    r.raise_for_status()
+    if r.status_code >= 400:
+        raise RuntimeError(f"PVWatts failed {r.status_code}")
     return [a / 1000.0 for a in r.json()["outputs"]["ac"]]
 
 

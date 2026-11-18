@@ -1,5 +1,5 @@
 """Minimal REopt v3 API client. Key is read from env var REOPT_API_KEY only (never stored in files)."""
-import os, time, csv, json
+import os, re, time, csv, json
 from pathlib import Path
 import requests
 
@@ -15,11 +15,30 @@ def _key():
     return k
 
 
+_KEY_RE = re.compile(r"(api_key=)[^&\s'\"]+", re.I)
+
+
+def _mask(text) -> str:
+    """Remove any API key from text before it is logged or raised."""
+    t = _KEY_RE.sub(r"\1REDACTED", str(text))
+    k = os.environ.get("REOPT_API_KEY")
+    return t.replace(k, "REDACTED") if k else t
+
+
+def _request(method, url, **kw):
+    """Send with the key in the X-Api-Key header (never in the URL); errors are masked."""
+    headers = {**kw.pop("headers", {}), "X-Api-Key": _key()}
+    try:
+        return requests.request(method, url, headers=headers, **kw)
+    except requests.RequestException as e:
+        raise RuntimeError(_mask(f"{type(e).__name__}: {e}")) from None
+
+
 def submit(scenario: dict, base: str = BASE) -> str:
     """POST scenario JSON. Returns run_uuid. Raises with API messages on invalid input."""
-    r = requests.post(f"{base}/job", params={"api_key": _key()}, json=scenario, timeout=120)
+    r = _request("POST", f"{base}/job", json=scenario, timeout=120)
     if r.status_code >= 400:
-        raise RuntimeError(f"Submit failed {r.status_code}: {r.text[:2000]}")
+        raise RuntimeError(_mask(f"Submit failed {r.status_code}: {r.text[:2000]}"))
     body = r.json()
     if "run_uuid" not in body:
         raise RuntimeError(f"No run_uuid in response: {body}")
@@ -27,9 +46,12 @@ def submit(scenario: dict, base: str = BASE) -> str:
 
 
 def get_results(run_uuid: str, base: str = BASE) -> dict:
-    r = requests.get(f"{base}/job/{run_uuid}/results", params={"api_key": _key()}, timeout=120)
-    r.raise_for_status()
-    return r.json()
+    r = _request("GET", f"{base}/job/{run_uuid}/results", timeout=120)
+    if r.status_code >= 400:
+        raise RuntimeError(_mask(f"Results failed {r.status_code}: {r.text[:2000]}"))
+    res = r.json()
+    res.pop("api_key", None)  # the API echoes a key field in results; never keep it
+    return res
 
 
 def poll(run_uuid: str, interval: float = 5.0, timeout: float = 1800.0, base: str = BASE) -> dict:
@@ -41,7 +63,7 @@ def poll(run_uuid: str, interval: float = 5.0, timeout: float = 1800.0, base: st
         if status in TERMINAL_OK:
             return res
         if status in TERMINAL_BAD:
-            raise RuntimeError(f"Run {run_uuid} ended with status {status}: {res.get('messages')}")
+            raise RuntimeError(_mask(f"Run {run_uuid} ended with status {status}: {res.get('messages')}"))
         if time.time() - t0 > timeout:
             raise TimeoutError(f"Run {run_uuid} still '{status}' after {timeout}s")
         time.sleep(interval)
