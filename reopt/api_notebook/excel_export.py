@@ -201,6 +201,8 @@ def export(res: dict, out_path: str, run_name: str = ""):
         ("bill_bau", "Year-1 BAU bill ($)", T["year_one_bill_before_tax_bau"], USD),
         ("bill_sys", "Year-1 with-system bill before export credit ($)", T["year_one_bill_before_tax"], USD),
         ("exp", "Year-1 export credit ($)", T["year_one_export_benefit_before_tax"], USD),
+        ("pv_itc", "PV ITC fraction (elective pay, received in year 1)", I["PV"]["federal_itc_fraction"], PCT),
+        ("b_itc", "Battery ITC fraction (elective pay, received in year 1)", Si["total_itc_fraction"], PCT),
         ("reopt_npv", "REopt NPV ($, for reconciliation)", Fn["npv"], USD),
     ]
     ref = {}
@@ -213,12 +215,12 @@ def export(res: dict, out_path: str, run_name: str = ""):
     _w(wc, rr, 1, "PV capital ($)"); _w(wc, rr, 2, f"={ref['pv_kw']}*{ref['pv_cost']}", F, USD); ref["pv_cap"] = f"$B${rr}"
     _w(wc, rr + 1, 1, "Battery capital ($)"); _w(wc, rr + 1, 2, f"={ref['b_kw']}*{ref['b_cost_kw']}+{ref['b_kwh']}*{ref['b_cost_kwh']}+{ref['b_const']}", F, USD); ref["b_cap"] = f"$B${rr+1}"
     taxnote = ("Tax/incentives: offtaker tax {:.0%}, PV ITC {:.0%}, battery ITC {:.0%}, MACRS {} yr, third-party {}. "
-               "This sheet models no tax or incentive effects.").format(Fi["offtaker_tax_rate_fraction"], I["PV"]["federal_itc_fraction"],
+               "The ITC is modeled as a cash credit in year 1 (REopt's treatment); no depreciation or tax effects.").format(Fi["offtaker_tax_rate_fraction"], I["PV"]["federal_itc_fraction"],
                                                                       Si["total_itc_fraction"], I["PV"]["macrs_option_years"], Fi["third_party_ownership"])
     _w(wc, rr + 2, 1, taxnote, F)
     h0 = rr + 4
     cols = ["Year", "Elec escalation factor", "O&M escalation factor", "Discount factor", "Capex", "Bill savings (before export credit)",
-            "Export credit", "PV O&M", "Battery O&M", "Battery replacements", "Net cash flow", "Discounted cash flow"]
+            "Export credit", "PV O&M", "Battery O&M", "Battery replacements", "ITC (year 1)", "Net cash flow", "Discounted cash flow"]
     _hdr(wc, h0, cols)
     for y in range(0, yrs + 1):
         r_ = h0 + 1 + y
@@ -233,20 +235,21 @@ def export(res: dict, out_path: str, run_name: str = ""):
         _w(wc, r_, 8, f"=IF({a}=0,0,-{ref['pv_kw']}*{ref['pv_om']}*C{r_})", F, USD)
         _w(wc, r_, 9, f"=IF({a}=0,0,-{ref['b_om']}*{ref['b_cap']}*C{r_})", F, USD)
         _w(wc, r_, 10, f"=-IF({a}={ref['b_rep_kw_yr']},{ref['b_rep_kw']}*{ref['b_kw']},0)-IF({a}={ref['b_rep_kwh_yr']},{ref['b_rep_kwh']}*{ref['b_kwh']},0)", F, USD)
-        _w(wc, r_, 11, f"=SUM(E{r_}:J{r_})", F, USD)
-        _w(wc, r_, 12, f"=K{r_}*D{r_}", F, USD)
+        _w(wc, r_, 11, f"=IF({a}=1,{ref['pv_itc']}*{ref['pv_cap']}+{ref['b_itc']}*{ref['b_cap']},0)", F, USD)
+        _w(wc, r_, 12, f"=SUM(E{r_}:K{r_})", F, USD)
+        _w(wc, r_, 13, f"=L{r_}*D{r_}", F, USD)
     last = h0 + 1 + yrs
     t_ = last + 1
     _w(wc, t_, 1, "Total", B)
-    for c in range(5, 12):
+    for c in range(5, 13):
         _w(wc, t_, c, f"=SUM({L(c)}{h0+1}:{L(c)}{last})", B, USD)
-    _w(wc, t_ + 2, 1, "NPV (sum of discounted cash flow)", B); _w(wc, t_ + 2, 2, f"=SUM(L{h0+1}:L{last})", B, USD)
+    _w(wc, t_ + 2, 1, "NPV (sum of discounted cash flow)", B); _w(wc, t_ + 2, 2, f"=SUM(M{h0+1}:M{last})", B, USD)
     _w(wc, t_ + 3, 1, "REopt NPV", B); _w(wc, t_ + 3, 2, f"={ref['reopt_npv']}", GREEN, USD)
     _w(wc, t_ + 4, 1, "Difference (this sheet - REopt)", B); _w(wc, t_ + 4, 2, f"=B{t_+2}-B{t_+3}", B, USD)
     _w(wc, t_ + 5, 1, "Reconciles within $100?", B); _w(wc, t_ + 5, 2, f'=IF(ABS(B{t_+4})<100,"YES","NO")', B)
     _w(wc, t_ + 6, 1, "Small differences come from REopt rounding the year-1 export credit to whole dollars.", F)
     wc.column_dimensions["A"].width = 48
-    for c in range(2, 13):
+    for c in range(2, 14):
         wc.column_dimensions[L(c)].width = 15
     wc.freeze_panes = wc.cell(row=h0 + 1, column=2)
 
