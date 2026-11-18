@@ -97,6 +97,40 @@
       "basis": "Xcel AVPP $155/kW-yr (generation $134 + transmission $21) x 20% = $31.00/kW-yr. The $155 is from Xcel's AVPP Program Plan (Hearing Exhibit 117, Attachment ZDP-1 Rev.1; saved in revenue/sources/, see revenue/vpp_generic_assumption.md). The 20% share is GAVIN'S ASSUMPTION, unsourced, chosen to be conservative.",
       "enrolled_kw_reading": "406 kW = 80% of the 508 kW battery (20% SOC reserve); cap 500 kW per DER. Input cell in the workbook Cash Flow sheet.",
       "method": "Post-processed outside REopt (run and sizing unchanged). Flat, no escalation, 5 years only (the AVPP payment term); zero after year 5, no extension assumed. Discounted at the run discount rate. Competition with outage reserve and Solar*Rewards dispatch is NOT modeled (Gavin)."
+    },
+    "avoided_outage": {
+      "status": "CANDIDATE, not in the baseline. REopt VOLL stays $0; REopt run, sizing and headline NPV unchanged.",
+      "critical_peak_kw": 740.2,
+      "duration_h": 6,
+      "years": 20,
+      "cases": [
+        {
+          "name": "Low",
+          "saidi_min": 99.2,
+          "saidi_label": "Colorado 2023",
+          "usd_per_kwh": 3.0,
+          "usd_label": "Port Arthur ISD general VoLL"
+        },
+        {
+          "name": "Point",
+          "saidi_min": 165.3,
+          "saidi_label": "Colorado 2022-24 mean",
+          "usd_per_kwh": 7.75,
+          "usd_label": "midpoint of low and high (derived)"
+        },
+        {
+          "name": "High",
+          "saidi_min": 255.1,
+          "saidi_label": "Colorado 2024",
+          "usd_per_kwh": 12.5,
+          "usd_label": "ICE med/large C&I, 6 h (interpolated 4 h $12.1 and 8 h $12.9)"
+        }
+      ],
+      "sources": [
+        "https://www.osti.gov/servlets/purl/1172643 (Sullivan et al. 2015, LBNL, Table ES-1, 2013$)",
+        "https://docs.nlr.gov/docs/fy25osti/87735.pdf (NREL, Port Arthur TX, VoLL $3.0/kWh general, $9.67/kWh shelter; subjective)",
+        "https://ferc.gov/how-affordable-and-reliable-your-power (Colorado state SAIDI via EIA; UNVERIFIED, from search snippet)"
+      ]
     }
   },
   "Site": {

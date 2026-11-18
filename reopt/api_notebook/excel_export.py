@@ -338,6 +338,44 @@ def export(res: dict, out_path: str, run_name: str = "", notes: dict = None):
     for c_ in ("I", "J"):
         ws.column_dimensions[c_].width = 16
 
+    # ---------------- Avoided outage (candidate, outside REopt) ----------------
+    AO = (notes or {}).get("avoided_outage")
+    if AO:
+        wa = wb.create_sheet("Avoided Outage")
+        _w(wa, 1, 1, "Avoided outage cost: CANDIDATE, NOT in the baseline NPV. REopt VOLL stays $0; run and sizing unchanged. Blue = inputs.", B)
+        inp = [("Critical load during outage (kW) = 92.5% x 800.17 kW peak", "=0.925*800.17", NUM1),
+               ("Designed outage duration (h)", AO["duration_h"], "0.0"),
+               ("Energy per event (kWh)", "=B2*B3", "#,##0"),
+               ("Discount rate (from Cash Flow)", "='Cash Flow'!$B$3", "0.0%"),
+               ("Years", AO["years"], "0"),
+               ("Annuity factor (PV of $1/yr, end of year)", "=(1-(1+B5)^-B6)/B5", "0.000")]
+        for i, (lab, v, fm) in enumerate(inp):
+            _w(wa, 3 + i - 1 + 0, 1, lab); _w(wa, 3 + i - 1, 2, v, F if str(v).startswith("=") else BLUE, fm)
+        # rows 2..7 used by inputs: B2 load, B3 dur ... fix refs below
+        _hdr(wa, 10, ["Case", "SAIDI (min/yr)", "SAIDI basis", "Equiv. 6-h events/yr", "$/kWh not served", "$/kWh basis",
+                      "Avoided cost per yr ($)", "PV over 20 yr ($)", "REopt NPV + avoided ($)", "NPV incl. DR + avoided ($)"])
+        for j, c in enumerate(AO["cases"]):
+            r_ = 11 + j
+            _w(wa, r_, 1, c["name"], B)
+            _w(wa, r_, 2, c["saidi_min"], BLUE, "0.0"); _w(wa, r_, 3, c["saidi_label"])
+            _w(wa, r_, 4, f"=B{r_}/60/$B$3", F, "0.00")
+            _w(wa, r_, 5, c["usd_per_kwh"], BLUE, "$0.00"); _w(wa, r_, 6, c["usd_label"])
+            _w(wa, r_, 7, f"=D{r_}*$B$4*E{r_}", F, USD)
+            _w(wa, r_, 8, f"=G{r_}*$B$7", F, USD)
+            _w(wa, r_, 9, f"='Cash Flow'!$B$67+H{r_}", B, USD)
+            _w(wa, r_, 10, f"='Cash Flow'!$B$74+H{r_}", B, USD)
+        _w(wa, 15, 1, "Events/yr = SAIDI / 60 / outage hours (expected outage hours expressed as equivalent designed-length events). "
+                      "Colorado SAIDI values are state-level from EIA via a search snippet (UNVERIFIED); PSCo-specific figure not found.", F)
+        for k, srcs in enumerate(AO["sources"]):
+            _w(wa, 17 + k, 1, "Source: " + srcs, F)
+        wa.column_dimensions["A"].width = 58
+        for c_ in "BCDEFGHIJ":
+            wa.column_dimensions[c_].width = 22
+        _w(ws, 47, 8, "Avoided outage (candidate, not in baseline), PV 20 yr @ discount rate", B)
+        for j, c in enumerate(AO["cases"]):
+            _w(ws, 48 + j, 8, f"NPV with avoided outage, {c['name'].lower()} (REopt + DR + avoided)")
+            _w(ws, 48 + j, 9, f"='Avoided Outage'!$J${11+j}", F, USD)
+
     # ---------------- Dispatch 8760 ----------------
     wd = wb.create_sheet("Dispatch 8760")
     wd.append(["Grid-connected year-1 dispatch, kW (hour-average). Outage flag marks modeled outage hours; "
