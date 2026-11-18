@@ -27,7 +27,7 @@
 
 ## Reading
 - The credit improves NPV by about $272k in A (-$574k -> -$302k) and $247k in B (-$521k -> -$274k), close to the discounted credit itself.
-- The credit makes batteries cheaper, so the optimizer shifts toward more battery and less PV (A: PV 602 -> 554 kW, battery 2,405 -> 2,466 kWh). B moves the other way for the same reason: PV 801 -> 735 kW and battery 2,128 -> 2,201 kWh.
+- The credit makes batteries cheaper, so the optimizer shifts toward more battery and less PV in both scenarios (A: PV 602 -> 554 kW, battery 2,405 -> 2,466 kWh; B: PV 801 -> 735 kW, battery 2,128 -> 2,201 kWh).
 - B still beats A (B_itc -$274k vs A_itc -$302k). Neither is positive.
 
 ## Outage test caveat
