@@ -186,3 +186,7 @@ Last updated: 2026-11-18 (Peak Partner Rewards screen added; financing row)
 | DPS 2024 bond size | ~$975M authorized; Series 2025A&B $498.3M (Jan 2025) | Source | [Piper Sandler](https://www.pipersandler.com/public-finance-transactions/schooldistrictno1inthecityandcountyofdenverco-2025-01-22) | Yes ($498.3M listed; Bond Buyer says >$800M total, unreconciled) | 2026-11-18 |
 | Tax-exempt bonds reduce 48E credit (**applied in `b_itc_sr_mgc_5pct`**) | Lesser of 15% or the tax-exempt-financed fraction. Assuming 100% bond financing, the 15% cap binds: storage ITC 30% × 0.85 = **25.5%** | Gavin (bond financing) / Source | [26 USC 48E(d)(2)](https://www.law.cornell.edu/uscode/text/26/48E) ("rules similar to 45(b)(3)"), [26 USC 45(b)(3)](https://www.law.cornell.edu/uscode/text/26/45), [26 USC 48(a)(4)](https://www.law.cornell.edu/uscode/text/26/48), [IRS elective pay FAQ Q42](https://www.irs.gov/credits-deductions/elective-pay-and-transferability-frequently-asked-questions-elective-pay) | Yes (fetched); no 48E-specific reg text found | 2026-11-18 |
 | DPS UTGO rating | Moody's Aaa (Aa1 before), Jan 2025 | Source | [Bond Buyer](https://www.bondbuyer.com/news/moodys-upgrades-denver-public-schools-bond-ratings) | Yes | 2026-11-18 |
+
+## Baseline
+
+Baseline model (Gavin 2026-11-18): `englewood_abb6_b_itc_sr_mgc_5pct` (scenario B, Solar*Rewards Tier 3, controller, 5% discount rate, storage ITC 25.5%). New runs copy this preset.
