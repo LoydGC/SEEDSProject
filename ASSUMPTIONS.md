@@ -273,5 +273,5 @@ Used on the Data Dependency slide (deck slide 11). Measure = source publish date
 | IRS 48E / elective pay guidance | 2026 (year only) | Current | Year supplied by Gavin 2026-11-19, not independently verified; exact date unknown. Any 2026 date is under 1 yr old |
 | SAIDI 117 min, usenergydata.org | 2025 (year only) | Dated | Year supplied by Gavin 2026-11-19, not independently verified; exact date unknown, so it could be over 1 yr old and is flagged Dated. Series range 2013-2025 per the chart URL; host not reachable from this container |
 | LBNL ICE Calculator (Sullivan, Schellenberg, Blundell) | 2015 | Stale | Report year in the ASSUMPTIONS source row (2013$ values) |
-| NREL case study, $3.00/kWh | Date not verified | Unverified | Not checked this pass |
+| NREL Port Arthur TX case study, $3.00/kWh VoLL (https://docs.nlr.gov/docs/fy25osti/87735.pdf) | November 2024 | Dated | Date supplied by Gavin 2026-11-19, not independently verified |
 | municipalbonds.com school-district bond article (5% discount rate) | 2025-09-23 | Dated | Date in the article URL |
