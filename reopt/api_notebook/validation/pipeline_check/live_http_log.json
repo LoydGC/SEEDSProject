@@ -1,0 +1,652 @@
+[
+ {
+  "method": "POST",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 201,
+  "ctype": "application/json",
+  "secs": 1.19,
+  "ratelimit_remaining": "58",
+  "body_len": 52,
+  "resp_status_field": null
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 1.11,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 1.19,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 1.04,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 0.92,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 1.08,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 1.29,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 0.85,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 1.24,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 1.06,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 1.05,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 0.98,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 1.4,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 1.03,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 1.03,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 1.07,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 1.06,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 1.14,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 0.96,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 1.09,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 1.05,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 1.4,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 1.03,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 1.03,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 1.09,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 1.01,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 1.11,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 0.99,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 2.14,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 1.07,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 0.95,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 1.11,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 1.03,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 0.96,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 1.04,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 1.03,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 1.24,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 1.24,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 0.88,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 0.96,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 1.02,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 1.04,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 1.13,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 1.04,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 1.08,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 0.96,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 1.32,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 1.12,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 0.92,
+  "ratelimit_remaining": null,
+  "body_len": 133074,
+  "resp_status_field": "Optimizing..."
+ },
+ {
+  "method": "GET",
+  "url": "https://developer.nlr.gov/api/reopt/stable/job/ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72/results",
+  "req_headers": {
+   "X-Api-Key": "<redacted>"
+  },
+  "status": 200,
+  "ctype": "application/json",
+  "secs": 2.47,
+  "ratelimit_remaining": null,
+  "body_len": 2033869,
+  "resp_status_field": "optimal"
+ }
+]

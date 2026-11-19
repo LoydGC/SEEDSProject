@@ -1,0 +1,148 @@
+
+## 1a. Preset (as POSTed) vs inputs echoed by the server
+keys sent: 65; echoed: 65; value mismatches: 0; server-added defaults: 138
+not echoed: [] | mismatched: []
+
+## 1b. Settled inputs (ASSUMPTIONS.md) vs value the server applied
+PASS  Site lat/lon: expected (39.64679, -104.98093) | applied (39.64679, -104.98093)
+PASS  Tariff URDB label (Schedule PG): expected 69bdaaa62fd47e7aa2021d1b | applied 69bdaaa62fd47e7aa2021d1b
+PASS  Tariff name returned by URDB: expected Primary General Service (Schedule PG) | applied Primary General Service (Schedule PG)
+PASS  Discount rate (offtaker): expected 0.05 | applied 0.05
+PASS  Storage ITC (30% x 0.85): expected 0.255 | applied 0.255
+PASS  PV ITC: expected 0.0 | applied 0.0
+PASS  PV MACRS yrs / storage MACRS yrs: expected (0, 0) | applied (0, 0)
+PASS  Tax rate offtaker: expected 0.0 | applied 0.0
+PASS  Third-party ownership: expected False | applied False
+PASS  Solar*Rewards $/kWh: expected 0.045 | applied 0.045
+PASS  Solar*Rewards years: expected 20 | applied 20
+PASS  Critical load fraction: expected 0.925 | applied 0.925
+PASS  Min resilience steps (6 h): expected 6 | applied 6
+PASS  Outage start step (Wed 2018-06-27 13:00 => 4262): expected [4262] | applied [4262]
+PASS  Outage duration (h): expected [6] | applied [6]
+PASS  Battery can_grid_charge (B: off): expected False | applied False
+PASS  Battery can_net_meter (B: on, solar only): expected True | applied True
+PASS  Net metering limit kW: expected 900.0 | applied 900.0
+PASS  Roof sf x kW/sf: expected 1750.0 | applied 1750.0
+PASS  PV cost $/kW (REopt default, Gavin 'none of his own'): expected 1772 | applied 1772.0
+PASS  Battery $/kW, $/kWh: expected (527, 278) | applied (527.0, 278.0)
+PASS  Microgrid fraction: expected 0.05635 | applied 0.05635
+FAIL  Interconnection limit kW (ASSUMPTIONS s2: 1,000 kW, 'not applied'): expected 1000 | applied 1000000000.0
+PASS  Load year: expected 2018 | applied 2018
+
+## 1c. Load profile: ComStock 69593 -> upload CSV -> echoed by server
+CSV rows: 8760 | echo rows: 8760 | identical: True
+15-min rows: 35040 | hourly means of 15-min file == upload CSV: True | max abs diff: 0.0
+PASS  annual kWh (ASSUMPTIONS 1,178,976): 1,178,976.0408 vs 1,178,976.0000  (diff +0.0408)
+hourly peak 788.03 kW at step 4288; 15-min peak 800.17 kW (ASSUMPTIONS: 800.17)
+PASS  server BAU grid purchases == load: 1,178,976.0400 vs 1,178,976.0408  (diff -0.0008)
+PASS  critical load = 0.925 x load (max abs err): 0.0000 vs 0.0000  (diff +0.0000)
+
+## 2. Client code facts (static)
+found: "X-Api-Key"
+found: os.environ.get("REOPT_API_KEY")
+found: f"{base}/job"
+found: f"{base}/job/{run_uuid}/results"
+found: TERMINAL_OK
+found: TERMINAL_BAD
+found: res.pop("api_key"
+found: r.status_code >= 400
+hardcoded key patterns in repo py/json/md: []
+
+## 3. Response structure
+top-level keys: ['run_uuid', 'api_version', 'user_uuid', 'webtool_uuid', 'job_type', 'status', 'created', 'reopt_version', 'portfolio_uuid', 'inputs', 'outputs', 'messages']
+status: optimal | api_version 3 | reopt_version 1.0.1 | run_uuid b4a643f6-47b0-4b24-b242-b75b190f1c52
+inputs sections: ['Financial', 'ElectricLoad', 'Site', 'Settings', 'PV', 'ElectricTariff', 'ElectricUtility', 'ElectricStorage']
+outputs sections: ['Financial', 'ElectricTariff', 'ElectricUtility', 'ElectricLoad', 'Site', 'PV', 'ElectricStorage', 'Outages']
+messages keys: ['errors', 'warnings', 'has_stacktrace'] | errors: {} | has_stacktrace: False
+warning core_electric_utility.jl_284:  Could not look up Cambium CO2 profile for location (39.64679  104.98093).n                            Location is likely outside contiguous US or something went wrong with the Cambium API request. Setting ElectricUtility CO2 fact
+warning core_reopt.jl_363:  Adding binary variable(s) to model production based incentives
+warning core_reopt.jl_745:  Adding binary variable to model outages. Some solvers are very slow with integer variables  Adding binary variable to model outages. Some solvers are very slow with integer variables
+warning constraints_electric_utility_constraints.jl_73:  Adding binary variable for net metering choice. Some solvers are slow with binaries.
+warning core_electric_utility.jl_337:  When using stochastic outage modeling (i.e. outage_start_time_steps  outage_durations  outage_probabilities)  n                    emissions and renewable energy percentage calculations and constraints do not consider outages.
+api_key field present in saved JSON: False
+
+## 4a. Headline numbers straight from JSON
+{
+ "status": "optimal",
+ "pv_kw": 803.2011,
+ "batt_kw": 507.71,
+ "batt_kwh": 2127.92,
+ "npv": 517048.36,
+ "capex": 2399253.0328,
+ "lcc": 2860917.7116,
+ "year1_energy_cost": 15428.51,
+ "year1_demand_cost": 24626.65,
+ "warnings": {
+  "errors": {},
+  "warnings": {
+   "core_electric_utility.jl_284": [
+    " Could not look up Cambium CO2 profile for location (39.64679",
+    " 104.98093).n                            Location is likely outside contiguous US or something went wrong with the Cambium API request. Setting ElectricUtility CO2 factors to zero.",
+    " Could not look up Cambium renewable_energy_fraction_series profile for location (39.64679",
+    " 104.98093).n                            Location is likely outside contiguous US or something went wrong with the Cambium API request. Setting ElectricUtility renewable_energy_fraction_series factors to zero."
+   ],
+   "core_reopt.jl_363": 
+
+## 4b. Independent recomputation
+PASS  PV capex = kW x $1,772: 1,423,272.3492 vs 1,423,272.3240  (diff +0.0252)
+PASS  Battery gross capex = 527*kW + 278*kWh: 859,124.9300 vs 859,124.9300  (diff +0.0000)
+PASS  Microgrid upgrade = 0.05635 x (PV gross capex + battery capex net of discounted ITC): 116,855.9533 vs 116,855.9564  (diff -0.0031)
+      controller target in preset _meta: $114,700  | realized: $116,856  | gap $+2,156
+PASS  Initial capex = PV + battery + controller: 2,399,253.2356 vs 2,399,253.0328  (diff +0.2028)
+PASS  After-incentive capex (non-discounted) = capex - 25.5% x battery: 2,180,176.1757 vs 2,180,176.1757  (diff +0.0000)
+PASS  Lifecycle capital = capex - ITC discounted 1 yr at 5%: 2,190,608.4069 vs 2,190,608.4258  (diff -0.0189)
+PASS  NPV = LCC_BAU - LCC: 517,048.3573 vs 517,048.3600  (diff -0.0027)
+PASS  LCC = capital + O&M + bills - PBI: 2,860,917.7116 vs 2,860,917.7116  (diff +0.0000)
+FAIL  NPV recomputed from REopt's own annual free cash flows: 498,247.4271 vs 517,048.3600  (diff -18,800.9329)
+FAIL  PV of 20-yr PBI, 0.045 x year-1 kWh x 0.5%/yr degradation: 693,660.4726 vs 712,456.7991  (diff -18,796.3265)
+      gap PBI reported - recomputed = $18,796; gap NPV reported - cash-flow NPV = $18,801
+PASS  PV year-1 kWh = size x sum(production factor): 1,286,385.2700 vs 1,286,385.0000  (diff +0.2700)
+PASS  PV split (storage+load+grid+curtailed) = annual_energy_produced_kwh (degradation-levelized): 1,222,198.7230 vs 1,222,198.4800  (diff +0.2430)
+      levelization: annual_energy_produced / year-1 kWh = 0.9501  (dispatch series are derated ~5%; year-1 undegraded 1,286,385 kWh)
+PASS  PV exported kWh (PV to grid + battery to grid): 181,679.1660 vs 181,679.0000  (diff +0.1660)
+PASS  Grid purchases = sum grid to load + grid to battery: 366,669.7400 vs 366,669.6400  (diff +0.1000)
+PASS  hourly load balance (grid+PV+battery to load - load): max abs 1.40e-03 kW
+SOC range 0.200-1.000 (min 0.20 per input)
+max grid import 166.4 kW; reported peak grid demand 166.4; BAU peak 788.0; load max 788.0
+BAU energy cost recompute (load x tariff rate): $51,349 vs REopt $51,349
+demand rates $/kW-mo: facility [np.float64(5.79)] | TOU-period (all hours) [np.float64(18.63), np.float64(24.42)]
+BAU demand cost recompute  sum(monthly max load x (facility+TOU rate)): $137,776 vs REopt $137,776
+System demand cost recompute  sum(monthly max grid import x rate):    $24,627 vs REopt $24,627
+System energy cost recompute  sum(grid import x energy rate):         $15,429 vs REopt $15,429
+Export credit: 366,670 kWh exported; REopt credit $22,874 => $0.0624/kWh; mean of energy rate x export $22,897
+BAU bill components: energy $51,349 + demand $137,776 + fixed $11,087 = $200,211 vs year_one_bill_before_tax_bau $200,211
+Outage: unserved kWh per outage [[0.0]] | PV-to-load kWh 786.0 | battery discharge kWh 1875.5 | critical kWh 2661.5
+Outage window critical load check: steps 4262-4267 = [582.6, 614.4, 624.6, 580.6, 114.8, 144.5]
+
+## 4c. Workbook vs JSON
+sheets: ['Summary', 'Monthly Y1', 'Cash Flow', 'Avoided Outage', 'Dispatch 8760']
+PASS  Summary 'PV size (kW-DC)': workbook 803.2011 | JSON 803.2011
+PASS  Summary 'Battery power (kW)': workbook 507.7100 | JSON 507.7100
+PASS  Summary 'Battery energy (kWh)': workbook 2,127.9200 | JSON 2,127.9200
+PASS  Summary 'NPV vs BAU ($)': workbook 517,048.3600 | JSON 517,048.3600
+PASS  Summary 'Initial capital cost ($)': workbook 2,399,253.0328 | JSON 2,399,253.0328
+PASS  Summary 'Lifecycle cost, with system ($)': workbook 2,860,917.7116 | JSON 2,860,917.7116
+PASS  Summary 'PV production (kWh/yr, avg)': workbook 1,222,198.4800 | JSON 1,222,198.4800
+PASS  Summary 'Grid purchases (kWh/yr)': workbook 366,669.6400 | JSON 366,669.6400
+PASS  Summary 'Peak grid demand (kW)': workbook 166.3980 | JSON 166.3980
+Summary rows 'PV capital' + 'Battery capital' = $2,073,752 vs 'Initial capital cost' $2,399,253  (difference $325,501)
+Cash Flow 'NPV (sum of discounted cash flow)': 517043.211285832
+Cash Flow 'REopt NPV': 517048.36
+Cash Flow 'Difference (this sheet - REopt)': -5.14871416823007
+Cash Flow 'Reconciles within $100?': YES
+Cash Flow 'PV of demand response (outside REopt)': 54490.7933765595
+Cash Flow 'NPV including demand response': 571534.004662391
+workbook effective PBI degradation (solved, not an input): 0.001583
+Dispatch rows: 8760 | sum load 1178976.0 | sum PV to load 608463.1 | JSON sum PV to load 608463.1
+formula cells: 550; formula cells with no cached value: 0
+PASS  DR PV = 31 x 406 kW x 5 yr at 5%: 54,490.7934 vs 54,490.7934  (diff -0.0000)
+PASS  NPV incl. DR (workbook) = cash-flow NPV + DR PV: 571,534.0047 vs 571,534.0047  (diff +0.0000)
+
+## 4d. Deck
+803 -> slides [1, 2, 6, 9, 10]
+508 -> slides [1, 2, 6, 9, 21]
+2,128 -> slides [1, 2, 3, 6, 9]
+517 -> slides []
+572 -> slides [6]
+711 -> slides [22]
+1,000 ?kW|1 MW|interconnect -> slides [2, 10]
