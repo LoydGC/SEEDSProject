@@ -270,8 +270,8 @@ Used on the Data Dependency slide (deck slide 11). Measure = source publish date
 | NREL TP-5D00-67821 (microgrid controller cost) | October 2018 | Stale | Title page of the PDF |
 | Xcel Solar*Rewards C&I page | 2026-11-02 | Current | Page date in text pasted by Gavin; link not fetched |
 | Xcel AVPP Program Plan, Hearing Ex. 117 Att. ZDP-1 Rev.1 (as filed) | 2025-01-31 | Dated | PDF cover date "JANUARY 31, 2025" (`revenue/sources/`); final decision C25-0903 is Dec 2025 |
-| IRS 48E / elective pay guidance | Date not verified | Unverified | Not checked this pass |
-| SAIDI 117 min, usenergydata.org | Date not verified | Unverified | Series range 2013-2025 per the chart URL; host not reachable from this container, so publish date unknown |
+| IRS 48E / elective pay guidance | 2026 (year only) | Current | Year supplied by Gavin 2026-11-19, not independently verified; exact date unknown. Any 2026 date is under 1 yr old |
+| SAIDI 117 min, usenergydata.org | 2025 (year only) | Dated | Year supplied by Gavin 2026-11-19, not independently verified; exact date unknown, so it could be over 1 yr old and is flagged Dated. Series range 2013-2025 per the chart URL; host not reachable from this container |
 | LBNL ICE Calculator (Sullivan, Schellenberg, Blundell) | 2015 | Stale | Report year in the ASSUMPTIONS source row (2013$ values) |
 | NREL case study, $3.00/kWh | Date not verified | Unverified | Not checked this pass |
 | municipalbonds.com school-district bond article (5% discount rate) | 2025-09-23 | Dated | Date in the article URL |
