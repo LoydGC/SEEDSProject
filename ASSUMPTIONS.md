@@ -265,7 +265,7 @@ Used on the Data Dependency slide (deck slide 11). Measure = source publish date
 |---|---|---|---|
 | NREL/NLR ComStock 2025 R3 (AMY 2018) | 2025-12-05 | Current | `README.md` in the OEDI release folder says "Published 12/05/2025"; `citation.txt` says 2025 |
 | Xcel Schedule PG (USURDB `69bdaaa62fd47e7aa2021d1b`) | Effective 2026-01-01; USURDB listing date not verified | Current (effective date) | Effective date from the URDB record (ASSUMPTIONS tariff row) |
-| Xcel Colorado hosting capacity map | Date not verified | Unverified | Public map is at https://co.my.xcelenergy.com/s/renewable/developers/interconnection/hosting-capacity-map; no last-updated date found on web search; xcelenergy.com blocked in this container |
+| Xcel Colorado hosting capacity map | November 2026 | Current | Date supplied by Gavin 2026-11-19, not independently verified. Public map: https://co.my.xcelenergy.com/s/renewable/developers/interconnection/hosting-capacity-map; xcelenergy.com blocked in this container, web search found no date |
 | REopt default PV/battery costs | Date not verified | Unverified | REopt version noted in this file (v1.0.1); cost-default publish date not checked |
 | NREL TP-5D00-67821 (microgrid controller cost) | October 2018 | Stale | Title page of the PDF |
 | Xcel Solar*Rewards C&I page | 2026-11-02 | Current | Page date in text pasted by Gavin; link not fetched |
