@@ -259,7 +259,7 @@ Sandbox only; does not touch `b_itc_sr_mgc_5pct`. Files: `reopt/ev_bus_vicebeb/`
 
 ## Data vintages (added 2026-11-19, thread: flag data freshness on dependency slide)
 
-Used on the Data Dependency slide (deck slide 11). Measure = source publish date, checked 2026-11-19. Flag: Current = 1 yr or less; Dated = 1-5 yr; Stale = over 5 yr; "date not verified" = no date confirmed by us. No dates invented.
+Used on the Data Dependency slide (deck slide 11). Measure = source publish date, checked 2026-11-19. Flag (Gavin 2026-11-19, no Stale category): Current = 1 yr or less; Dated = over 1 yr; "date not verified" = no date confirmed by us. No dates invented.
 
 | Source | Published | Flag | How the date was found |
 |---|---|---|---|
@@ -267,11 +267,11 @@ Used on the Data Dependency slide (deck slide 11). Measure = source publish date
 | Xcel Schedule PG (USURDB `69bdaaa62fd47e7aa2021d1b`) | Effective 2026-01-01; USURDB listing date not verified | Current (effective date) | Effective date from the URDB record (ASSUMPTIONS tariff row) |
 | Xcel Colorado hosting capacity map | November 2026 | Current | Date supplied by Gavin 2026-11-19, not independently verified. Public map: https://co.my.xcelenergy.com/s/renewable/developers/interconnection/hosting-capacity-map; xcelenergy.com blocked in this container, web search found no date |
 | REopt default PV/battery costs | Date not verified | Unverified | REopt version noted in this file (v1.0.1); cost-default publish date not checked |
-| NREL TP-5D00-67821 (microgrid controller cost) | October 2018 | Stale | Title page of the PDF |
+| NREL TP-5D00-67821 (microgrid controller cost) | October 2018 | Dated | Title page of the PDF |
 | Xcel Solar*Rewards C&I page | 2026-11-02 | Current | Page date in text pasted by Gavin; link not fetched |
 | Xcel AVPP Program Plan, Hearing Ex. 117 Att. ZDP-1 Rev.1 (as filed) | 2025-01-31 | Dated | PDF cover date "JANUARY 31, 2025" (`revenue/sources/`); final decision C25-0903 is Dec 2025 |
 | IRS 48E / elective pay guidance | 2026 (year only) | Current | Year supplied by Gavin 2026-11-19, not independently verified; exact date unknown. Any 2026 date is under 1 yr old |
 | SAIDI 117 min, usenergydata.org | 2025 (year only) | Dated | Year supplied by Gavin 2026-11-19, not independently verified; exact date unknown, so it could be over 1 yr old and is flagged Dated. Series range 2013-2025 per the chart URL; host not reachable from this container |
-| LBNL ICE Calculator (Sullivan, Schellenberg, Blundell) | 2015 | Stale | Report year in the ASSUMPTIONS source row (2013$ values) |
+| LBNL ICE Calculator (Sullivan, Schellenberg, Blundell) | 2015 | Dated | Report year in the ASSUMPTIONS source row (2013$ values) |
 | NREL Port Arthur TX case study, $3.00/kWh VoLL (https://docs.nlr.gov/docs/fy25osti/87735.pdf) | November 2024 | Dated | Date supplied by Gavin 2026-11-19, not independently verified |
 | municipalbonds.com school-district bond article (5% discount rate) | 2025-09-23 | Dated | Date in the article URL |
