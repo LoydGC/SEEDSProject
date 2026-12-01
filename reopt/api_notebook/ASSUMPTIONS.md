@@ -223,3 +223,14 @@ Sandbox only; does not touch `b_itc_sr_mgc_5pct`. Files: `reopt/ev_bus_vicebeb/`
 | EV bus (VICE-BEB sandbox), not in baseline: article figures (EV bus $400k, diesel ~$260k, 20 yr, $0.43/mi, $0.16/mi) | Mapped, NOT entered | Gavin (hold) | EESI, 2022-01-26 (`revenue/sources/`) | Yes | 2026-11-18 |
 | EV bus (VICE-BEB sandbox), not in baseline: school-bus annual miles (candidate, not entered) | about 9,000 mi/yr = 20,000 mi/day / ~400 buses x 180 days | Gavin method; 180 days Gavin judgment | CPR News, Rae Solomon, 2026-09-23 (PDF supplied by Gavin, no URL); DPS 2026-27 calendar, 174.5 contact days ([URL supplied by Gavin, not fetched](https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4086/Dps/7213239b-4f99-4fa5-be53-886b3b5158f2/DPS-Calendar-2026-27_ENGLISH.pdf?disposition=inline)) | Article: Yes; calendar: No | 2026-11-18 |
 | EV bus (VICE-BEB sandbox), not in baseline: result | 1 bus, no grant: NPV -$180,412; with V2G 12 yr -$163,735 (5-yr comparison -$172,596) | Derived | `results_1bus_v2g.md` | Yes (LibreOffice recalculation) | 2026-11-19 |
+
+## Tariff sensitivity: Schedule SG (added 2026-12-01, thread: secondary-service tariff)
+
+Sensitivity only; baseline stays PG (settled, Gavin 2026-11-18). Preset `englewood_abb6_b_itc_sr_mgc_5pct_sg` = baseline with ONLY `ElectricTariff.urdb_label` changed. Results: `results/englewood_abb6_b_itc_sr_mgc_5pct_sg.xlsx`, `results/englewood_tariff_sensitivity_sg.md`.
+
+| Assumption | Value | Set by | Source | Verified | Date |
+|---|---|---|---|---|---|
+| Sensitivity tariff | PSCo Schedule SG (secondary general, flat demand), URDB `69bda362beca13d34008ca0d`: $91.79/mo, dist $9.66/kW, G&T $18.11 / $24.34 per kW, $0.04771/kWh | Gavin asked for "secondary service"; SG over SGL is the coordinator's reading (SG beat SGL on the earlier basis) | https://apps.openei.org/USURDB/rate/view/69bda362beca13d34008ca0d | Server echoed the label in the run inputs; rates from prior fetch (2026-11-04) not re-fetched | 2026-12-01 |
+| SG in REopt | Same known gaps as PG: no ratchet/minimum, riders excluded, hourly vs 15-min demand. SG tariff text not checked. | Derived | Run results | No (tariff text) | 2026-12-01 |
+| All other inputs | Identical to `b_itc_sr_mgc_5pct` (5% discount, storage ITC 25.5%, Solar*Rewards $0.045, controller fraction 0.05635, outage, can_net_meter=true / can_grid_charge=false, net_metering_limit_kw 900; no interconnection_limit_kw, same as baseline) | Gavin (baseline) | Preset diff | Yes | 2026-12-01 |
+| SG result | REopt NPV +$725,384 (baseline PG +$517,048); PV 786.4 kWdc, battery 509.9 kW / 2,146.9 kWh; DR enrolled 408 kW (80% of battery) -> NPV incl. DR +$780,145; incl. DR + avoided outage (point) +$919,542 | Derived | Run 26bd43c1-c8ac-4b9b-8e71-25af6f420327 | Yes (workbook recalculated in LibreOffice) | 2026-12-01 |
