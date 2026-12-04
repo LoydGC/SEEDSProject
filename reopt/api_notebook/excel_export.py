@@ -330,7 +330,13 @@ def export(res: dict, out_path: str, run_name: str = "", notes: dict = None):
         _w(ws, 45, 8, "Source: " + dr["source"], F)
         _w(wc, 2, 1, f"Discount rate source: {dr['source']}", F)
     mc = (notes or {}).get("microgrid_controller")
-    if mc:
+    if mc and mc.get("pct_of_total_cost") is not None:
+        _w(ws, 36, 8, "Microgrid controller cost (included in capex, no ITC)", B)
+        _w(ws, 37, 8, f"{mc['pct_of_total_cost']:.1%} of total project cost (gross capex incl. controller); REopt fraction {mc['reopt_fraction']:.5f} on net-present PV+storage capex", F)
+        _w(ws, 38, 8, "Source: NREL Microgrid Cost Study, Phase I, Sec. 3.3.1, pp. 26-27 (median 7%, range 0.5%-21%, n=21)", F)
+        _w(ws, 39, 8, "https://docs.nlr.gov/docs/fy19osti/67821.pdf", F)
+        _w(ws, 40, 8, "Modeled via REopt Financial.microgrid_upgrade_cost_fraction, fixed-point iterated; realized cost in the Cash Flow sheet.", F)
+    elif mc:
         _w(ws, 36, 8, "Microgrid controller cost (included in capex, no ITC)", B)
         _w(ws, 37, 8, f"${mc['cost_per_mw']:,.0f}/MW x {mc['mw_basis']} MW critical-load basis = ${mc['target_cost_usd']:,.0f}", F)
         _w(ws, 38, 8, "Source: NREL Microgrid Cost Study, Phase I, Sec. 3.3.1, pp. 26-27 (mean controller cost)", F)
