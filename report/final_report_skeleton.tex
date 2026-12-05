@@ -1,0 +1,317 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx,booktabs,hyperref,amsmath}
+\hypersetup{hidelinks}
+\usepackage{parskip}
+\usepackage{array,longtable,pdflscape,float,needspace}
+\usepackage[table]{xcolor}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\definecolor{navy}{HTML}{1F3A5F}
+\definecolor{rulegray}{HTML}{B8BEC6}
+
+\title{Westlake High School Microgrid:\\A SEEDS Community Resiliency Hub}
+\author{Gavin Loyd (Financier, Grid Planner) \and Sihong Li (Developer, Communicator)}
+\date{December 7, 2026}
+
+\newcommand{\ph}[1]{\textbf{[#1]}}
+% Stat card: navy figure over a short label, thin navy top rule, no fill
+\newcommand{\statcard}[2]{\begin{minipage}[t]{0.30\linewidth}\centering
+{\color{navy}\rule{\linewidth}{0.8pt}}\\[0.8ex]
+{\color{navy}\Large\bfseries #1}\\[0.4ex]
+{\small #2}\\[0.8ex]
+{\color{rulegray}\rule{\linewidth}{0.4pt}}
+\end{minipage}}
+\newcommand{\scenariolabel}[1]{\par\medskip\noindent{\color{navy}\small\bfseries\MakeUppercase{#1}}\par\smallskip}
+\newcommand{\cardrow}[6]{\noindent\statcard{#1}{#2}\hfill\statcard{#3}{#4}\hfill\statcard{#5}{#6}\par}
+\newcommand{\narrativespace}[1]{\par\medskip\noindent\ph{#1}\par\vspace{9\baselineskip}}
+\setcounter{secnumdepth}{1}
+\usepackage{titlesec}
+\titleformat{\subsection}{\normalfont\large\bfseries}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{1.2ex}{0.5ex}
+
+\begin{document}
+\maketitle
+
+\tableofcontents
+\newpage
+\section*{Executive Summary}
+\addcontentsline{toc}{section}{Executive Summary}
+\subsection*{The Proposal}\ph{}
+\subsection*{The Request to the Board}\ph{}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Key figure & Value \\
+\midrule
+System size (PV / battery) & \ph{} \\
+Up-front cost & \ph{} \\
+Funding sources & \ph{} \\
+NPV / simple payback\footnotemark{} & \ph{} \\
+Outage coverage & \ph{} \\
+\bottomrule
+\end{tabular}
+\footnotetext{Net present value of \$572 thousand over 25 years at a 5\% discount rate, relative to business-as-usual. It combines the REopt result (\$517 thousand) with the present value of demand response (\$54 thousand, five years only).}
+\end{center}
+\subsection*{Benefits to the School and Community}\ph{}
+\subsection*{Key Risks and How They Are Managed}\ph{}
+\subsection*{Recommendation and Next Steps}\ph{}
+
+
+\newpage
+\section{Introduction and Customer Context}
+\subsection{Customer and Community Role}\ph{}
+\subsection{Problem Statement and Goals}\ph{}
+\subsection{Community Voice (Storytelling)}\ph{}
+
+\section{Site and Utility Infrastructure}
+\subsection{Site Summary}\ph{}
+\subsection{Interconnection Options}\ph{}
+\subsection{What the Utility Data Does and Does Not Contain}\ph{}
+
+\section{Technical Design}
+\subsection{Load Profile}
+\ph{Either point out peak and average electricity needs here or in the school introduction/problem statement work. Hold off on doing it here for now}
+
+The system must meet the electricity needs of the school. Due to Westlake's real meter data being unavailable, we use ComStock's modeled load profile for a school building with the same peak load in the Xcel Colorado service territory; this territory is the same one serving Westlake, making it a close proxy.
+
+Westlake's load profile varies given the season and time of day. Our system accounts for these variations to meet needs under all scenarios.
+
+On a typical school-weekday, electricity usage increases when students and staff arrive at 6am until noon when it begins to decrease again until students and staff leave by 6pm. School-year weekends follow the same shape of demand but at a lower amount due to the school being unoccupied. Peak usage does not happen in the schoolyear as Colorado schools typically heat with natural gas in the cooler school-year months, which is not captured in electricity usage.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/tech_fig1.png}
+\caption{Mean hourly electricity demand (kilowatts) by time of day for the modeled school, school-year weekdays and weekends. Source: ComStock, building 69593.}
+\end{figure}
+
+During the warm summer months, electricity usage increases despite the school being underoccupied. In contrast to the cooler schoolyear, summer months overwhelmingly use electric-powered cooling. Peak usage happens in abnormally hot summer afternoons.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/tech_fig2.png}
+\caption{Mean hourly electricity demand (kilowatts) by time of day, averaged across all days from June through August. Source: ComStock, building 69593.}
+\end{figure}
+
+Critical load makes up a substantial portion of overall load under normal operations at 92.5\% of load at peak. Under the gymnasium scenario, critical load would be dramatically lower given the much smaller space relative to the entire school.
+
+\subsection{Resilience Metrics and Outage Scenarios.}
+The system design faced conflicting objectives: cost and resiliency. The school not only cares about saving money on electricity bills but also continuous teaching time for students and being able to function as a community resource during emergencies.
+
+Accordingly, system success was measured by its ability to meet the following scenarios:
+
+\subsubsection*{Scenario 1}
+Scenario 1 considers the regulatory mandate of a Colorado school. Under the relevant building codes \ph{Building codes citation}, students must be sent home if power for critical load (heating, cooling, lighting) is unavailable for more than two hours. Given the standard school day is 8 hours, 6 hours of guaranteed power from the onsite microgrid prevents a school day disruption under normal operational needs.
+
+\medskip
+\cardrow{800 kW}{peak demand}{740 kW}{critical load (92.5\%)}{6 h}{islanded outage}
+\medskip
+
+\subsubsection*{Scenario 2}
+Scenario 2 covers resiliency for the community surrounding the school. Under an extreme outage event in the town, the school microgrid could function as a resiliency hub. If sized properly while disconnecting non-essential load like unused classrooms, the gymnasium should be able to provide up to 48 hours straight of continuous electricity to the emergency shelter-converted gymnasium.
+
+\medskip
+\cardrow{30 kW}{shelter load only}{48 h}{consistent power}{1,440 kWh}{energy needed (kilowatt-hours)}
+\medskip
+
+\subsection{Generation and Storage Mix}
+We determined that the microgrid would use rooftop solar and on-site BESS for the generation and storage mix. Initial plans included electric vehicle buses with use as a mobile battery system, but this idea was removed due to financial infeasibility.
+
+The optimal sizing for the PV and battery was determined by the ReOpt techno-economic optimization model created by the National Laboratory of the Rockies. From this model, we found the least cost system capable of meeting our designated resiliency and outage scenarios.
+
+The resulting system model is as follows:
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/tech_fig3.png}
+\caption{Sizing and key parameters of the solar photovoltaic (PV) array and the battery energy storage system.}
+\end{figure}
+
+Note that given Xcel Colorado's net metering guidance \ph{source needed}, batteries can not participate in net metering using electricity acquired from the grid. We lock the battery from grid charging to further reduce the school's expected electricity bill; further sensitivities confirmed blocking grid charging was value-enhancing.
+
+\subsection{Normal and Islanded Operating Modes}
+The microgrid enables two operating states:
+
+\subsubsection*{Normal ``Blue Sky'' Operations:}
+The school operates under normal grid conditions; it can purchase electricity from grid, use electricity produced from the solar array on-demand as it is produced, or discharge the battery. Below is a simulated week in late August when heating demand is high and students are expected to be in attendance during the weekdays.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/tech_fig4.png}
+\caption{Simulated grid-connected week, Friday August 24 to Thursday August 30: power (kilowatts) from PV, battery and grid serving load, PV charging the battery, exports to the grid, and battery state of charge (percent, right axis). Weekend days shaded.}
+\end{figure}
+
+\subsubsection*{Islanded Operations:}
+In contrast to normal operations, islanded operations use the microgrid controls to disconnect from the grid and operate as an electrical ``island.'' The school can only use electricity produced from its solar array or discharged from the battery. This mode is intended to maintain normal operations during a disruption, such as a winter storm, faulty distribution line, or sudden local generator outage, or to support an emergency shelter.
+
+Below is how the system would handle a 6-hour disruption under peak demand:
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/tech_fig5.png}
+\caption{Simulated islanded 6-hour outage on Wednesday, June 27, 2018: hourly critical load, solar PV serving load, and battery discharge (kilowatts), with battery state of charge (percent, right axis).}
+\end{figure}
+
+\clearpage
+\subsection{One-Line Diagram}
+The following one-line diagram depicts the full system design. It will be included in the formal interconnection application. The microgrid controller included in the design enables switching between islanded and normal operating modes.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/tech_fig6.png}
+\caption{One-line diagram of the school microgrid.}
+\end{figure}
+
+\needspace{24\baselineskip}
+\section{Financial}
+\needspace{16\baselineskip}
+\subsection{Ownership Model and Funding Source}\ph{}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/fin_capital_cost.png}
+\caption{Initial capital cost by component: PV, battery and microgrid controller (total \$2.40 million).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/fin_ownership_financing.png}
+\caption{Capital cost is funded by a school-district bond; the school owns the system and receives the storage investment tax credit (25.5\%) through elective pay.}
+\end{figure}
+\needspace{16\baselineskip}
+\subsection{Incentives and Revenue}\ph{}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/fin_incentives.png}
+\caption{Present value of incentives and credits in the baseline (5\% discount rate). *Highly subjective: the demand-response value uses a 20\% share of \$155/kW-yr, a team assumption, for 5 years only.}
+\end{figure}
+\needspace{16\baselineskip}
+\subsection{Operating Savings, NPV, and Payback}\ph{}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/fin_cumulative_cash_flow.png}
+\caption{Cumulative net cash flow over 25 years relative to business-as-usual, with a simple payback of 11.5 years.}
+\end{figure}
+\needspace{16\baselineskip}
+\subsection{Value of Resilience}\ph{}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/fin_value_of_resilience.png}
+\caption{Derivation of the avoided outage cost, not in NPV.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/fin_sensitivity_npv.png}
+\caption{NPV with the low, point and high avoided-outage cases added.}
+\end{figure}
+
+\section{Development Plan}
+\subsection{Efficiency Upgrades}\ph{}
+\subsection{Permitting Timeline}\ph{}
+\subsection{Construction Phasing}\ph{}
+\subsection{Community Engagement}\ph{}
+
+\section{Data Dependency}
+{\footnotesize\renewcommand{\arraystretch}{1.3}
+\setlength{\tabcolsep}{4pt}
+\noindent\begin{longtable}{@{}L{2.3cm}L{4.3cm}L{3.9cm}L{4.6cm}@{}}
+\toprule
+\textbf{Dataset} & \textbf{Source \textperiodcentered{} published \textperiodcentered{} freshness} & \textbf{How we would check it} & \textbf{What fails if it is wrong} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Dataset} & \textbf{Source \textperiodcentered{} published \textperiodcentered{} freshness} & \textbf{How we would check it} & \textbf{What fails if it is wrong} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\textbf{Load profile} & ComStock 2025 R3, building 69593 (secondary school, 175,000 sf, 1,178,976 kWh/yr, 800.17 kW peak) \textperiodcentered{} 2025-12-05 \textperiodcentered{} CURRENT. A modeled building, not a metered site. & Compare with the school's own 15-min meter data and recent expansions. & Sizing, bill savings and the 92.5\% critical load all shift. \\
+\midrule
+\textbf{Critical load share} & 92.5\% of load (fans, interior lights, cooling, water systems; no electric heat). Value is the weighted average of a 110-school group (gas-heated secondary schools served by Xcel). \textperiodcentered{} date n/a & Compare with this building's own peak share (95.8\%, about 766 kW of 800 kW), from the ComStock lineage notebook. & Critical load of 740 kW sets the battery and solar needed to carry the 6-hour outage. \\
+\midrule
+\textbf{Tariff} & Xcel Schedule PG (USURDB) \textperiodcentered{} eff. 2026-01-01 \textperiodcentered{} CURRENT & Match against Xcel's current tariff book and a real bill; confirm primary service. & Demand savings (\$172k yr-1 bill savings) change; secondary service changes numbers. \\
+\midrule
+\textbf{Tariff: model gaps} & REopt model of Schedule PG: demand billed on all-hours monthly maximum; no ratchet or minimum; riders excluded; hourly rather than 15-min demand. Tariff text review pending. \textperiodcentered{} date n/a & Re-run with 15-min demand; read the tariff text for ratchet, minimum and riders. & Bill savings and the 166 kW peak grid demand could move. \\
+\midrule
+\textbf{Feeder / hosting capacity} & Xcel hosting capacity map, 1-5 MW \textperiodcentered{} 2026-11 \textperiodcentered{} CURRENT. Feeder: 13.8 kV from West Substation (115/13.8 kV), 0.6 mi, underground. & Xcel interconnection pre-application on the 13.8 kV West Substation feeder. & The 1,000 kW interconnection limit caps system size. \\
+\midrule
+\textbf{Costs: PV and battery} & REopt default costs (PV \$1,772/kW; battery \$527/kW plus \$278/kWh), with REopt default O\&M and replacement. Not project-specific quotes. \textperiodcentered{} date n/a & Local installer pricing. & Capex \$2.4M, so payback (11.5 yr vs 15 yr limit) and NPV. \\
+\midrule
+\textbf{Costs: microgrid controller} & NREL TP-5D00-67821 controller cost: \$155,000/MW $\times$ 0.74 MW = \$114,700, no ITC (database range \$6,200-\$470,000/MW) \textperiodcentered{} 2018-10 \textperiodcentered{} DATED & Local installer pricing. & Capex and so payback and NPV; a dated, generic cost. \\
+\midrule
+\textbf{Incentive: storage ITC (48E)} & IRS 48E guidance \textperiodcentered{} 2026 \textperiodcentered{} CURRENT. 30\% credit, school-owned through elective pay; FEOC requirements assumed fully met. & Statute text and IRS elective pay guidance. & ITC alone is \$209k of positive value (5\%); NPV +\$572k erodes. \\
+\midrule
+\textbf{Incentive: tax-exempt bond haircut} & 26 USC 48E(d)(2) and 45(b)(3): credit cut by the lesser of 15\% or the tax-exempt-financed share, so 30\% $\times$ 0.85 = 25.5\%. Assumes tax-exempt bond proceeds are at least 15\% of the storage capital cost; district bond structure to be confirmed. \textperiodcentered{} date n/a & Statute text; the district's actual bond structure. & Storage ITC rate moves from 25.5\%, shifting NPV. \\
+\midrule
+\textbf{Incentive: PV ITC} & None assumed. PV must be in service by 2027-12-31 and the begin-construction deadline has passed. Source: IRS and REopt. \textperiodcentered{} date n/a & Statute text, current IRS guidance. & Upside only; the baseline carries \$0 for it. \\
+\midrule
+\textbf{Incentive: Solar*Rewards C\&I} & Xcel Solar*Rewards page \textperiodcentered{} 2026-11-02 \textperiodcentered{} CURRENT. Tier 3 \$0.045/kWh, 20 yr, whole-system output; \$50/kWac deposit refunded. & Program rules, current Xcel filings. & \$712k of positive value (18\%); NPV +\$572k erodes. \\
+\midrule
+\textbf{Incentive: Solar*Rewards IQ/DIC upfront adder} & \$0.15/W upfront adder, 2026 adder budget \$600,000 with \$574,800 remaining; applies to the Disproportionately Impacted Community track. The school is in a Disproportionately Impacted Community per the Colorado DIC map (C.R.S. 24-4-109). \textperiodcentered{} date n/a & Program rules; whether the \$0.15/W is per watt AC or DC (program terms do not specify); the income-qualified customer requirement; budget availability. & The adder is about \$100k if per W-AC or \$120k if per W-DC. Not in the +\$572k baseline. \\
+\midrule
+\textbf{Incentive: export credit (net metering)} & Monthly 1:1 kWh credit; legal basis C.R.S. 40-2-124 and 4 CCR 723-3-3664, with a 120\% of annual use cap. \textperiodcentered{} date n/a & Statute and rule text, current Xcel tariff. & \$386k of positive value (10\%). \\
+\midrule
+\textbf{Incentive: AVPP rules} & Xcel AVPP filing \textperiodcentered{} 2025-01-31 \textperiodcentered{} DATED. Aggregator-only; individual DER at most 500 kW (battery is 507.7 kW); \$155/kW-yr = generation \$134 + transmission \$21 (Hearing Ex. 117 Att. ZDP-1 Rev.1, as filed, before settlement). Final Schedule AVPP to be confirmed. PUC Decision C25-0903. & Statute text, program rules, current Xcel filings; aggregator agreement. & Demand response is \$54k of positive value; eligibility or term changes remove it. \\
+\midrule
+\textbf{Incentive: AVPP 20\% share \textbf{(HIGHLY SUBJECTIVE)}} & \textbf{HIGHLY SUBJECTIVE.} The 20\% share of the \$155/kW-yr value is a team assumption (conservative margin), not a published figure. Gives \$31/kW-yr. \textperiodcentered{} source n/a & Aggregator quote; Xcel final tariff. Customer pay is at the aggregator's discretion. & DR value moves one-for-one with the share: \$31/kW-yr $\times$ 406 kW = \$12.6k/yr, \$54k PV over 5 yr. \\
+\midrule
+\textbf{Incentive: AVPP enrolled capacity} & 406 kW = 80\% of the 508 kW battery (20\% state-of-charge reserve), under the 500 kW per-DER cap. Term 5 years, flat, post-processed outside REopt. Team assumption. \textperiodcentered{} source n/a & AVPP rules and the aggregator contract; dispatch competition with outage reserve and Solar*Rewards is not modeled. & Enrolled kW and term scale the \$12.6k/yr directly. \\
+\midrule
+\textbf{Outage cost: frequency} & SAIDI, usenergydata.org \textperiodcentered{} 2025 \textperiodcentered{} DATED. 117 min/yr, Colorado, without major events; not Xcel-specific. 117 / 60 / 6 h = 0.325 six-hour events per year. & Xcel reliability data for this feeder; the school's outage history. & Not much, because we treat outage as a hard constraint on hours rather than \$\$ \$\$. \\
+\midrule
+\textbf{Outage cost: energy per event} & 92.5\% $\times$ 800.17 kW = 740 kW $\times$ 6 h = 4,441 kWh per event. REopt serves 2,662 kWh in the modeled 27 June window because load falls after school hours. & Compare with the school's critical-circuit load and outage hours. & Scales the avoided-outage value (using 2,662 kWh scales it by 0.60). \\
+\midrule
+\textbf{Outage cost: \$/kWh not served, low} & NREL Port Arthur school-district value of lost load, \$3.00/kWh \textperiodcentered{} 2024-11 \textperiodcentered{} DATED. NREL says value of lost load is subjective. & Compare with the school's own cost of a lost school day. & Not much, because outage is a hard constraint, not a dollar value. \\
+\midrule
+\textbf{Outage cost: \$/kWh not served, high} & LBNL ICE Calculator (Sullivan et al. 2015), medium/large C\&I, \$12.50/kWh, interpolated to 6 h \textperiodcentered{} 2015 \textperiodcentered{} DATED. A C\&I average that likely overstates a school: no lost sales, instruction can be rescheduled. & As above. & As above. \\
+\midrule
+\textbf{Outage cost: \$/kWh point value} & \$7.75/kWh, midpoint of \$3.00 and \$12.50. Derived, not a published figure. \textperiodcentered{} source n/a & As above. & \$11.2k/yr, \$139k PV over 20 yr at 5\%. Candidate only: not in the headline NPV, and REopt value of lost load stays \$0. \\
+\midrule
+\textbf{Discount rate} & 5\%, replacing the REopt default 6.24\%. Bond article, municipalbonds.com \textperiodcentered{} 2025-09-23 \textperiodcentered{} DATED & Current district bond quote. & NPV +\$572k shifts with the discount rate. \\
+\midrule
+\textbf{Bond financing terms} & Capex funded by a school-district bond, likely tax-exempt. Bond term and issuance costs not specified. \textperiodcentered{} date n/a & District finance office; bond counsel. & Financing cost and the 25.5\% ITC rate; payback tolerance rests on the Colorado EPC evidence of about 15 years. \\
+\end{longtable}
+
+\noindent{\footnotesize Published = source publish date, checked 2026-11-19. Current: 1 yr or less. Dated: over 1 yr. ``date n/a'': no publication date available.\par}
+}
+
+\section{Course Evidence}
+{\small\renewcommand{\arraystretch}{1.35}
+\noindent\begin{tabular}{@{}L{1.3cm}L{7.3cm}L{7.4cm}@{}}
+\toprule
+\textbf{Week} & \textbf{Listen and read} & \textbf{Design choice it changed} \\
+\midrule
+2 & Grid Mod Pod Ep. 93, Inside the Transmission Control Room (Andrea Dennis); EIA, Delivery to Consumers & Our one-line shows the 13.8 kV service stepping down to 480 V. \\
+\midrule
+3 & Grid Mod Pod Ep. 15, All Things Microgrids (Cameron Brooks); NLR, Microgrids & We split normal mode (cut the bill) from island mode (keep critical loads on). \\
+\midrule
+4 & Grid Mod Pod, Voltage Management 101 (Steve Tyler); Berkeley Lab, Queued Up 2026 & We checked hosting capacity before sizing solar, and apply to Xcel first. \\
+\midrule
+5 & Grid Mod Pod Ep. 19, Battery Storage Systems 101 (Brett Ryhal); EIA, Energy Storage & We size the battery in kW and kWh: 508 kW / 2,128 kWh. \\
+\midrule
+6 & Week hasn't happened yet. To be added upon receiving content --- & \\
+\bottomrule
+\end{tabular}}
+
+\section{Conclusion}\ph{}
+
+\appendix
+\section{Assumptions Log}\ph{}
+\section{Model Inputs and Run Summary}\ph{}
+\section{Financial Model Workbooks}
+\input{appendix_workbook_tables}
+
+
+\section*{Team Reflections}
+\subsection*{Grid Planner (Gavin Loyd)}\ph{}
+\subsection*{Developer (Sihong Li)}\ph{}
+\subsection*{Financier (Gavin Loyd)}\ph{}
+\subsection*{Communicator (Sihong Li)}\ph{}
+
+\bibliographystyle{plain}
+% \bibliography{references}
+
+\end{document}
