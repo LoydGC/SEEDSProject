@@ -208,3 +208,29 @@ Baseline model (Gavin 2026-11-18): `englewood_abb6_b_itc_sr_mgc_5pct` (scenario 
 - **Result:** REopt NPV +$517k; NPV including demand response +$572k (PV of DR $54k). The pie of positive buckets includes it (1.4%).
 
 | Payback tolerance for Colorado schools (supporting evidence, not a model input) | Colorado school districts accept ~15-year simple payback: Adams 12 Five Star Schools EPC, $2.097M guaranteed max cost, 14.9-yr simple payback incl. interest (2.2% rate), self-funding. Same deck: 35% of Colorado EPC projects are in school districts; average EPC financing period 11 years; Colorado Energy Office vetted the contract | Gavin (source supplied) | [Adams 12 Five Star Schools board EPC presentation, 2020-12-02 (BoardDocs)](https://go.boarddocs.com/co/adams12/Board.nsf/files/BVWN3C5DBDF9/$file/EPC%20Presentation%202020-12-02.pdf) (URL supplied by Gavin, not fetched by us); local copy `revenue/sources/Adams12_EPC_Presentation_2020-12-02.pdf` | Yes (read the PDF); one district, 2020 data; link supplied by Gavin | 2026-11-18 |
+
+## EV bus (VICE-BEB sandbox), not in baseline (added 2026-11-18/19)
+
+Sandbox only; does not touch `b_itc_sr_mgc_5pct`. Files: `reopt/ev_bus_vicebeb/` (`input_mapping.md`, `results_1bus_defaults.md`, `results_1bus_v2g.md`, workbooks). Model: NREL VICE-BEB workbook (release 2021-02-05), report https://www.nlr.gov/docs/fy20osti/74832.pdf.
+
+| Assumption | Value | Set by | Source | Verified | Date |
+|---|---|---|---|---|---|
+| EV bus (VICE-BEB sandbox), not in baseline: all inputs not listed below | NREL workbook defaults (3.6% discount, 32,814 mi/yr, 12-yr bus and battery, $887,308 EV bus, $480,000 diesel bus, $50,000 + $17,050 charger, 70 kW, $0.64/$0.88 per mi maintenance) | VICE-BEB default (Gavin: "default to the workbook inputs in all situations") | [NREL report](https://www.nlr.gov/docs/fy20osti/74832.pdf); cell-level sources in workbook column I | Yes (workbook read) | 2026-11-18 |
+| EV bus (VICE-BEB sandbox), not in baseline: number of buses | 1 (default 4) | Gavin | thread instruction | n/a | 2026-11-18 |
+| EV bus (VICE-BEB sandbox), not in baseline: grant | $0 (default $1,500,000 for 4 buses) | Gavin (no grant approved) | thread | n/a | 2026-11-18 |
+| EV bus (VICE-BEB sandbox), not in baseline: V2G rate | $31/kW-yr, flat, every year of the 12-yr bus life (not diluted) | Gavin (20% of $155 AVPP convention) | Xcel AVPP Program Plan Ex. 117 ZDP-1 Rev.1 (`revenue/sources/`); 20% share unsourced | Prior | 2026-11-19 |
+| EV bus (VICE-BEB sandbox), not in baseline: V2G enrolled kW | 56 kW = 80% x 70 kW workbook charger default | Derived (80% mirrors baseline battery enrollment; 70 kW is a charge-only VICE-BEB default, not a bidirectional spec) | workbook E59; `revenue/vpp_generic_assumption.md` | No | 2026-11-19 |
+| EV bus (VICE-BEB sandbox), not in baseline: article figures (EV bus $400k, diesel ~$260k, 20 yr, $0.43/mi, $0.16/mi) | Mapped, NOT entered | Gavin (hold) | EESI, 2022-01-26 (`revenue/sources/`) | Yes | 2026-11-18 |
+| EV bus (VICE-BEB sandbox), not in baseline: school-bus annual miles (candidate, not entered) | about 9,000 mi/yr = 20,000 mi/day / ~400 buses x 180 days | Gavin method; 180 days Gavin judgment | CPR News, Rae Solomon, 2026-09-23 (PDF supplied by Gavin, no URL); DPS 2026-27 calendar, 174.5 contact days ([URL supplied by Gavin, not fetched](https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4086/Dps/7213239b-4f99-4fa5-be53-886b3b5158f2/DPS-Calendar-2026-27_ENGLISH.pdf?disposition=inline)) | Article: Yes; calendar: No | 2026-11-18 |
+| EV bus (VICE-BEB sandbox), not in baseline: result | 1 bus, no grant: NPV -$180,412; with V2G 12 yr -$163,735 (5-yr comparison -$172,596) | Derived | `results_1bus_v2g.md` | Yes (LibreOffice recalculation) | 2026-11-19 |
+
+## Tariff sensitivity: Schedule SG (added 2026-12-01, thread: secondary-service tariff)
+
+Sensitivity only; baseline stays PG (settled, Gavin 2026-11-18). Preset `englewood_abb6_b_itc_sr_mgc_5pct_sg` = baseline with ONLY `ElectricTariff.urdb_label` changed. Results: `results/englewood_abb6_b_itc_sr_mgc_5pct_sg.xlsx`, `results/englewood_tariff_sensitivity_sg.md`.
+
+| Assumption | Value | Set by | Source | Verified | Date |
+|---|---|---|---|---|---|
+| Sensitivity tariff | PSCo Schedule SG (secondary general, flat demand), URDB `69bda362beca13d34008ca0d`: $91.79/mo, dist $9.66/kW, G&T $18.11 / $24.34 per kW, $0.04771/kWh | Gavin asked for "secondary service"; SG over SGL is the coordinator's reading (SG beat SGL on the earlier basis) | https://apps.openei.org/USURDB/rate/view/69bda362beca13d34008ca0d | Server echoed the label in the run inputs; rates from prior fetch (2026-11-04) not re-fetched | 2026-12-01 |
+| SG in REopt | Same known gaps as PG: no ratchet/minimum, riders excluded, hourly vs 15-min demand. SG tariff text not checked. | Derived | Run results | No (tariff text) | 2026-12-01 |
+| All other inputs | Identical to `b_itc_sr_mgc_5pct` (5% discount, storage ITC 25.5%, Solar*Rewards $0.045, controller fraction 0.05635, outage, can_net_meter=true / can_grid_charge=false, net_metering_limit_kw 900; no interconnection_limit_kw, same as baseline) | Gavin (baseline) | Preset diff | Yes | 2026-12-01 |
+| SG result | REopt NPV +$725,384 (baseline PG +$517,048); PV 786.4 kWdc, battery 509.9 kW / 2,146.9 kWh; DR enrolled 408 kW (80% of battery) -> NPV incl. DR +$780,145; incl. DR + avoided outage (point) +$919,542 | Derived | Run 26bd43c1-c8ac-4b9b-8e71-25af6f420327 | Yes (workbook recalculated in LibreOffice) | 2026-12-01 |

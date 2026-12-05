@@ -1,0 +1,227 @@
+{
+ "_meta": {
+  "name": "englewood_abb6_b_itc_sr_mgc_5pct_sg",
+  "description": "SENSITIVITY: baseline b_itc_sr_mgc_5pct with ONLY the tariff changed, PG -> Xcel Schedule SG (secondary general, flat demand). All other inputs identical.",
+  "load_csv": "/mnt/project-files/comstock-69593/reopt_upload_69593_hourly_kw.csv",
+  "load_csv_note": "8760 hourly kW, no header, 1,178,976 kWh/yr. Injected into ElectricLoad.loads_kw by reopt_client.load_preset(); keys starting with '_' are stripped before submit.",
+  "assumptions_to_verify": [
+   "ElectricLoad.year=2018: the 69593 load is ComStock AMY2018 (actual 2018 weather, Buckley AFB; per coordinator). It only affects tariff weekday/weekend alignment. The web run likely used REopt's default year for uploads (assumed 2017, not shown in the report), so tariff day-of-week alignment may differ slightly from the web result.",
+   "outage steps 4283..4288 derived from Jun 28 10 am, 6 h, 1-indexed steps (Jan 1 10 am = step 11). 2018 is a non-leap year, so the step mapping is the same as for 2017; Jun 28, 2018 is a Thursday (school-day weekday). Report p.6 plots 10:00-15:00.",
+   "urdb_label is the USURDB record id for PSCo Schedule PG from project notes; confirm it is the record the web app used (report p.14 names only 'Schedule PG').",
+   "Web 'Battery can net meter = Yes' mapped to ElectricStorage.can_net_meter (default false in the API).",
+   "Web 'Third Party Ownership = Yes' mapped to Financial.third_party_ownership.",
+   "Web 'Size class' only selects default costs; costs are entered explicitly here so size class is not needed."
+  ],
+  "changes_vs_as_run": [
+   "PV.federal_itc_fraction 0.3 -> 0; PV.macrs_option_years 5 -> 0; PV.macrs_bonus_fraction 1.0 -> 0",
+   "ElectricStorage.total_itc_fraction 0.3 -> 0; macrs_option_years 5 -> 0; macrs_bonus_fraction 1.0 -> 0",
+   "Financial.third_party_ownership true -> false",
+   "ElectricStorage.can_net_meter true -> false",
+   "Financial.offtaker_tax_rate_fraction 0.26 -> 0 and owner_tax_rate_fraction 0.26 -> 0 (tax-exempt school; Gavin 2026-11-18)",
+   "ElectricUtility outage steps 4283-4288 (Jun 28 10 am) -> 4262-4267 (Wed 2018-06-27 13:00-19:00): worst case = max critical energy not covered by PV at the as-run 792 kW PV reference; see englewood_worst_case_outage.md"
+  ],
+  "todo": [
+   "Review PG tariff choice later (Gavin).",
+   "Worst-case outage depends on PV size; 4262-4267 uses a 792 kW PV reference. Re-run worst_case_outage.py with the new PV size if it changes materially, or use multi-outage (see _meta.multi_outage_alternative)."
+  ],
+  "decisions": [
+   "PV and battery costs: keep REopt defaults ($1,772/kW PV; $527/kW + $278/kWh battery, Large Commercial class). No separate 'own' cost numbers exist.",
+   "ElectricStorage.soc_min_applies_during_outages left false (battery may drain to 0% in an outage): Gavin's decision 2026-11-18. NOTE: the flag only acts in REopt's multiple-outage form (outage_start_time_steps). With the single-outage form used here the 20% soc_min_fraction still applies during the outage (confirmed in REopt.jl storage_constraints.jl / outage_constraints.jl). To honor the decision, use _meta.multi_outage_alternative with only [4262].",
+   "Tariff: PG (urdb_label 69bdaaa62fd47e7aa2021d1b) kept for now; needs review later."
+  ],
+  "multi_outage_alternative": {
+   "note": "Replace ElectricUtility.outage_start_time_step/outage_end_time_step with the lines below (cannot use both) and set Site.min_resil_time_steps=6 so every listed start must be met. Starts from top windows at 792/400/0 kW PV reference; verify with /help.",
+   "ElectricUtility": {
+    "outage_start_time_steps": [
+     4262,
+     4286,
+     3732,
+     4284,
+     4260
+    ],
+    "outage_durations": [
+     6
+    ],
+    "outage_probabilities": [
+     1.0
+    ]
+   },
+   "Site": {
+    "min_resil_time_steps": 6
+   }
+  },
+  "changes_vs_baseline_A": [
+   "ElectricStorage.can_net_meter false -> true",
+   "ElectricStorage.can_grid_charge true -> false"
+  ],
+  "changes_vs_englewood_abb6_scenario_b": [
+   "ElectricStorage.total_itc_fraction 0 -> 0.30"
+  ],
+  "solar_rewards": {
+   "terms": "No upfront incentive; $0.04/kWh (8-250 kWac), $0.0475 (250.1-500), $0.045 (500.1 kW-1 MW); 20-yr REC contract; deposit $50/kWac assumed refunded at completion (excluded from NPV); program text: tier by system AC size, rate assumed to apply to whole system output (program text does not say otherwise).",
+   "rate_per_kwh": 0.045,
+   "source": "Gavin 2026-11-18 (co.my.xcelenergy.com/s/renewable/solar-rewards, updated 11/02/2026)"
+  },
+  "microgrid_controller": {
+   "cost_per_mw": 155000,
+   "mw_basis": 0.74,
+   "target_cost_usd": 114700.0,
+   "source": "NREL Microgrid Cost Study, Phase I (Sec. 3.3.1, pp. 26-27, mean controller cost): https://docs.nlr.gov/docs/fy19osti/67821.pdf",
+   "method": "REopt has no lump-sum field outside storage. Financial.microgrid_upgrade_cost_fraction=0.05635 x net present capex of PV+storage that serve the outage (B_itc_sr net initial capex $2,035,667 -> $114,700). Cost is added once to the objective, not run through ITC/MACRS (REopt applies the fraction to net-present capex and adds the result as a cost; no ITC on the controller). Because it scales with PV/battery capex it can slightly shift sizing; realized dollar amount is reported from the run.",
+   "itc": "Not ITC-eligible (Gavin assumption: only storage ITC; controller not part of storage)"
+  },
+  "discount_rate": {
+   "value": 0.05,
+   "replaces": "REopt default 0.0624",
+   "fields": "Financial.offtaker_discount_rate_fraction=0.05 (drives NPV); Financial.owner_discount_rate_fraction=0.05 set for consistency (only used with third-party ownership, which is off)",
+   "source": "https://www.municipalbonds.com/news/2025/09/23/school-district-bonds-rally-as-federal-funding-cliff-approaches/",
+   "note": "Source supplied by Gavin; the 5% figure is his chosen value from that article."
+  },
+  "itc_haircut": {
+   "storage_itc_fraction": 0.255,
+   "basis": "30% x (1 - 15%)",
+   "rule": "26 USC 48E(d)(2): rules similar to 45(b)(3) apply. 45(b)(3): credit reduced by credit x lesser of 15% or (tax-exempt bond proceeds used to finance the facility / additions to capital account). With 100% tax-exempt financing the fraction is 1, so the 15% cap binds. Applies to storage ITC only (no PV ITC modeled).",
+   "sources": [
+    "https://www.law.cornell.edu/uscode/text/26/48E",
+    "https://www.law.cornell.edu/uscode/text/26/45",
+    "https://www.law.cornell.edu/uscode/text/26/48",
+    "https://www.irs.gov/credits-deductions/elective-pay-and-transferability-frequently-asked-questions-elective-pay (Q42)"
+   ],
+   "assumption": "Gavin: project assumed funded with tax-exempt bond proceeds >= 15% of storage capital account. Not verified for this district."
+  },
+  "baseline": "Tariff sensitivity (Gavin 2026-12-01). Baseline remains PG (settled); this preset is not a new baseline.",
+  "demand_response": {
+   "rate_per_kw_yr": 31.0,
+   "enrolled_kw": 408,
+   "years": 5,
+   "basis": "Xcel AVPP $155/kW-yr (generation $134 + transmission $21) x 20% = $31.00/kW-yr. The $155 is from Xcel's AVPP Program Plan (Hearing Exhibit 117, Attachment ZDP-1 Rev.1; saved in revenue/sources/, see revenue/vpp_generic_assumption.md). The 20% share is GAVIN'S ASSUMPTION, unsourced, chosen to be conservative.",
+   "enrolled_kw_reading": "408 kW = 80% of the 509.94 kW battery in this SG run (baseline PG run: 406 kW of 507.7 kW).",
+   "method": "Post-processed outside REopt (run and sizing unchanged). Flat, no escalation, 5 years only (the AVPP payment term); zero after year 5, no extension assumed. Discounted at the run discount rate. Competition with outage reserve and Solar*Rewards dispatch is NOT modeled (Gavin)."
+  },
+  "avoided_outage": {
+   "status": "CANDIDATE, not in the baseline. REopt VOLL stays $0; REopt run, sizing and headline NPV unchanged.",
+   "critical_peak_kw": 740.2,
+   "duration_h": 6,
+   "years": 20,
+   "cases": [
+    {
+     "name": "Low",
+     "saidi_min": 99.2,
+     "saidi_label": "Colorado 2023",
+     "usd_per_kwh": 3.0,
+     "usd_label": "Port Arthur ISD general VoLL"
+    },
+    {
+     "name": "Point",
+     "saidi_min": 117.0,
+     "saidi_label": "Colorado SAIDI w/o major events (Gavin-supplied)",
+     "usd_per_kwh": 7.75,
+     "usd_label": "midpoint of low and high (derived)"
+    },
+    {
+     "name": "High",
+     "saidi_min": 255.1,
+     "saidi_label": "Colorado 2024",
+     "usd_per_kwh": 12.5,
+     "usd_label": "ICE med/large C&I, 6 h (interpolated 4 h $12.1 and 8 h $12.9)"
+    }
+   ],
+   "sources": [
+    "https://www.osti.gov/servlets/purl/1172643 (Sullivan et al. 2015, LBNL, Table ES-1, 2013$)",
+    "https://docs.nlr.gov/docs/fy25osti/87735.pdf (NREL, Port Arthur TX, VoLL $3.0/kWh general, $9.67/kWh shelter; subjective)",
+    "https://usenergydata.org/charts/saidi/?tab=chart&time=2013..2025&states=Colorado (Gavin: Colorado SAIDI 117 min, without major events; supplied by Gavin, not fetched by us, host blocked)",
+    "https://ferc.gov/how-affordable-and-reliable-your-power (Colorado all-event SAIDI 99.2 / 255.1 min for low/high; EIA data, UNVERIFIED, search snippet)"
+   ]
+  },
+  "tariff_sensitivity": {
+   "tariff": "PSCo Schedule SG (secondary general, flat demand)",
+   "urdb_label": "69bda362beca13d34008ca0d",
+   "url": "https://apps.openei.org/USURDB/rate/view/69bda362beca13d34008ca0d",
+   "note": "SG chosen over SGL (SGL cost ~2x SG at this load factor, see xcel-co-rates CSVs). Rider amounts excluded, as for PG."
+  }
+ },
+ "Site": {
+  "latitude": 39.64679,
+  "longitude": -104.98093,
+  "roof_squarefeet": 175000,
+  "min_resil_time_steps": 6
+ },
+ "ElectricLoad": {
+  "year": 2018,
+  "critical_load_fraction": 0.925
+ },
+ "ElectricTariff": {
+  "urdb_label": "69bda362beca13d34008ca0d"
+ },
+ "ElectricUtility": {
+  "net_metering_limit_kw": 900.0,
+  "outage_start_time_steps": [
+   4262
+  ],
+  "outage_durations": [
+   6
+  ],
+  "outage_probabilities": [
+   1.0
+  ]
+ },
+ "PV": {
+  "location": "roof",
+  "kw_per_square_foot": 0.01,
+  "array_type": 1,
+  "tilt": 20,
+  "azimuth": 180,
+  "module_type": 0,
+  "losses": 0.14,
+  "dc_ac_ratio": 1.2,
+  "installed_cost_per_kw": 1772,
+  "om_cost_per_kw": 18,
+  "min_kw": 0,
+  "federal_itc_fraction": 0.0,
+  "macrs_option_years": 0,
+  "macrs_bonus_fraction": 0.0,
+  "can_net_meter": true,
+  "production_incentive_per_kwh": 0.045,
+  "production_incentive_years": 20,
+  "production_incentive_max_kw": 1200.0
+ },
+ "ElectricStorage": {
+  "installed_cost_per_kw": 527,
+  "installed_cost_per_kwh": 278,
+  "installed_cost_constant": 0,
+  "om_cost_fraction_of_installed_cost": 0.04,
+  "replace_cost_per_kw": 0,
+  "replace_cost_per_kwh": 0,
+  "replace_cost_constant": 0,
+  "inverter_replacement_year": 10,
+  "battery_replacement_year": 10,
+  "cost_constant_replacement_year": 10,
+  "min_kw": 0,
+  "min_kwh": 0,
+  "min_duration_hours": 0,
+  "internal_efficiency_fraction": 0.975,
+  "inverter_efficiency_fraction": 0.96,
+  "rectifier_efficiency_fraction": 0.96,
+  "soc_min_fraction": 0.2,
+  "soc_init_fraction": 0.5,
+  "can_grid_charge": false,
+  "can_net_meter": true,
+  "dispatch_strategy": "optimized",
+  "total_itc_fraction": 0.255,
+  "total_rebate_per_kw": 0,
+  "macrs_option_years": 0,
+  "macrs_bonus_fraction": 0.0,
+  "soc_min_applies_during_outages": false
+ },
+ "Financial": {
+  "analysis_years": 25,
+  "offtaker_discount_rate_fraction": 0.05,
+  "offtaker_tax_rate_fraction": 0.0,
+  "elec_cost_escalation_rate_fraction": 0.0166,
+  "om_cost_escalation_rate_fraction": 0.025,
+  "third_party_ownership": false,
+  "owner_discount_rate_fraction": 0.05,
+  "owner_tax_rate_fraction": 0.0,
+  "microgrid_upgrade_cost_fraction": 0.05635
+ }
+}
