@@ -1,0 +1,30 @@
+{
+ "run_uuid": "ab6a7e21-fc5c-4ca5-afc0-8a5fc875ed72",
+ "created": "2026-11-19T14:30:06.519Z",
+ "status": "optimal",
+ "summary": {
+  "size_kw": 507.71,
+  "size_kwh": 2127.92,
+  "npv": 517048.36,
+  "initial_capital_costs": 2399253.0328,
+  "lcc": 2860917.7116
+ },
+ "warnings": {
+  "core_reopt.jl_363": [
+   " Adding binary variable(s) to model production based incentives"
+  ],
+  "core_reopt.jl_745": [
+   " Adding binary variable to model outages. Some solvers are very slow with integer variables",
+   " Adding binary variable to model outages. Some solvers are very slow with integer variables"
+  ],
+  "constraints_electric_utility_constraints.jl_73": [
+   " Adding binary variable for net metering choice. Some solvers are slow with binaries."
+  ],
+  "core_electric_utility.jl_337": [
+   " When using stochastic outage modeling (i.e. outage_start_time_steps",
+   " outage_durations",
+   " outage_probabilities)",
+   " n                    emissions and renewable energy percentage calculations and constraints do not consider outages."
+  ]
+ }
+}
