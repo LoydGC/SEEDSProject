@@ -1,0 +1,90 @@
+{
+  "_meta": {
+    "name": "englewood_abb6_as_run",
+    "description": "Reproduces the REopt web-app run 20261118_Englewood_abb6 (report pages cited in englewood_abb6_inputs.md). Field names checked against NatLabRockies/REopt.jl master source (v3); confirm with GET /stable/help before first run. NOT RUN via API.",
+    "load_csv": "/mnt/project-files/comstock-69593/reopt_upload_69593_hourly_kw.csv",
+    "load_csv_note": "8760 hourly kW, no header, 1,178,976 kWh/yr. Injected into ElectricLoad.loads_kw by reopt_client.load_preset(); keys starting with '_' are stripped before submit.",
+    "assumptions_to_verify": [
+      "ElectricLoad.year=2018: the 69593 load is ComStock AMY2018 (actual 2018 weather, Buckley AFB; per coordinator). It only affects tariff weekday/weekend alignment. The web run likely used REopt's default year for uploads (assumed 2017, not shown in the report), so tariff day-of-week alignment may differ slightly from the web result.",
+      "outage steps 4283..4288 derived from Jun 28 10 am, 6 h, 1-indexed steps (Jan 1 10 am = step 11). 2018 is a non-leap year, so the step mapping is the same as for 2017; Jun 28, 2018 is a Thursday (school-day weekday). Report p.6 plots 10:00-15:00.",
+      "urdb_label is the USURDB record id for PSCo Schedule PG from project notes; confirm it is the record the web app used (report p.14 names only 'Schedule PG').",
+      "Web 'Battery can net meter = Yes' mapped to ElectricStorage.can_net_meter (default false in the API).",
+      "Web 'Third Party Ownership = Yes' mapped to Financial.third_party_ownership.",
+      "Web 'Size class' only selects default costs; costs are entered explicitly here so size class is not needed."
+    ],
+    "todo": [
+      "As-run reproduction; do not change values. Use englewood_abb6_corrected.json for fixes."
+    ]
+  },
+  "Site": {
+    "latitude": 39.64679,
+    "longitude": -104.98093,
+    "roof_squarefeet": 175000
+  },
+  "ElectricLoad": {
+    "year": 2018,
+    "critical_load_fraction": 0.925
+  },
+  "ElectricTariff": {
+    "urdb_label": "69bdaaa62fd47e7aa2021d1b"
+  },
+  "ElectricUtility": {
+    "net_metering_limit_kw": 900.0,
+    "outage_start_time_step": 4283,
+    "outage_end_time_step": 4288
+  },
+  "PV": {
+    "location": "roof",
+    "kw_per_square_foot": 0.01,
+    "array_type": 1,
+    "tilt": 20,
+    "azimuth": 180,
+    "module_type": 0,
+    "losses": 0.14,
+    "dc_ac_ratio": 1.2,
+    "installed_cost_per_kw": 1772,
+    "om_cost_per_kw": 18,
+    "min_kw": 0,
+    "federal_itc_fraction": 0.3,
+    "macrs_option_years": 5,
+    "macrs_bonus_fraction": 1.0,
+    "can_net_meter": true
+  },
+  "ElectricStorage": {
+    "installed_cost_per_kw": 527,
+    "installed_cost_per_kwh": 278,
+    "installed_cost_constant": 0,
+    "om_cost_fraction_of_installed_cost": 0.04,
+    "replace_cost_per_kw": 0,
+    "replace_cost_per_kwh": 0,
+    "replace_cost_constant": 0,
+    "inverter_replacement_year": 10,
+    "battery_replacement_year": 10,
+    "cost_constant_replacement_year": 10,
+    "min_kw": 0,
+    "min_kwh": 0,
+    "min_duration_hours": 0,
+    "internal_efficiency_fraction": 0.975,
+    "inverter_efficiency_fraction": 0.96,
+    "rectifier_efficiency_fraction": 0.96,
+    "soc_min_fraction": 0.2,
+    "soc_init_fraction": 0.5,
+    "can_grid_charge": true,
+    "can_net_meter": true,
+    "dispatch_strategy": "optimized",
+    "total_itc_fraction": 0.3,
+    "total_rebate_per_kw": 0,
+    "macrs_option_years": 5,
+    "macrs_bonus_fraction": 1.0
+  },
+  "Financial": {
+    "analysis_years": 25,
+    "offtaker_discount_rate_fraction": 0.0624,
+    "offtaker_tax_rate_fraction": 0.26,
+    "elec_cost_escalation_rate_fraction": 0.0166,
+    "om_cost_escalation_rate_fraction": 0.025,
+    "third_party_ownership": true,
+    "owner_discount_rate_fraction": 0.0624,
+    "owner_tax_rate_fraction": 0.26
+  }
+}

@@ -6,7 +6,7 @@ Usage:  REOPT_API_KEY=... python3 reopt_a.py [--dry-run] [--base-url URL] [--pol
 import argparse, json, os, sys, time, urllib.parse, urllib.request, urllib.error
 import datetime
 
-BASE_URL = "https://developer.nrel.gov/api/reopt/stable"  # 'stable' == v3 (REopt-Analysis-Scripts wiki 4.-API-endpoints)
+BASE_URL = "https://developer.nlr.gov/api/reopt/stable"  # 'stable' == v3 (REopt-Analysis-Scripts wiki 4.-API-endpoints)
 NONTERMINAL = ("optimizing", "queued", "processing", "in progress", "running", "pending")
 
 

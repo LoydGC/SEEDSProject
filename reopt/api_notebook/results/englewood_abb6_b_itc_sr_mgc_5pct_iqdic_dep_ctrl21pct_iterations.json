@@ -1,0 +1,80 @@
+[
+  {
+    "iter": 1,
+    "fraction": 0.302285,
+    "run_uuid": "80b93174-6340-4b55-a7b1-9e5bbe77e1f0",
+    "pv_kw": 808.306,
+    "batt_kw": 624.59,
+    "batt_kwh": 2896.2,
+    "gross_pv_storage": 2566620.762,
+    "net_basis": 2224055.7503,
+    "controller": 259610.496,
+    "share_of_total": 0.09185748521644864,
+    "npv": 93784.55
+  },
+  {
+    "iter": 2,
+    "fraction": 0.306767,
+    "run_uuid": "5f772d8a-301f-4eba-a977-00b80d8bb1e9",
+    "pv_kw": 808.306,
+    "batt_kw": 624.59,
+    "batt_kwh": 2896.2,
+    "gross_pv_storage": 2566620.762,
+    "net_basis": 2224055.7503,
+    "controller": 263459.7582,
+    "share_of_total": 0.09309267221180739,
+    "npv": 89935.28
+  },
+  {
+    "iter": 3,
+    "fraction": 0.306767,
+    "run_uuid": "dcbc70f4-206f-4093-9966-127a72daeeab",
+    "pv_kw": 808.306,
+    "batt_kw": 624.59,
+    "batt_kwh": 2896.2,
+    "gross_pv_storage": 2566620.762,
+    "net_basis": 2224055.7503,
+    "controller": 263459.7582,
+    "share_of_total": 0.09309267221180739,
+    "npv": 89935.28
+  },
+  {
+    "iter": 4,
+    "fraction": 0.306767,
+    "run_uuid": "2196ea39-b36d-4c42-9065-ac7ce1e625d7",
+    "pv_kw": 808.306,
+    "batt_kw": 624.59,
+    "batt_kwh": 2896.2,
+    "gross_pv_storage": 2566620.762,
+    "net_basis": 2224055.7503,
+    "controller": 263459.7582,
+    "share_of_total": 0.09309267221180739,
+    "npv": 89935.28
+  },
+  {
+    "iter": 5,
+    "fraction": 0.306767,
+    "run_uuid": "daa1c3d2-1423-4cde-a15c-d6fe9e5d4107",
+    "pv_kw": 808.306,
+    "batt_kw": 624.59,
+    "batt_kwh": 2896.2,
+    "gross_pv_storage": 2566620.762,
+    "net_basis": 2224055.7503,
+    "controller": 263459.7582,
+    "share_of_total": 0.09309267221180739,
+    "npv": 89935.28
+  },
+  {
+    "iter": 6,
+    "fraction": 0.306767,
+    "run_uuid": "fc70366b-5d56-4802-89dd-de3deda13c46",
+    "pv_kw": 808.306,
+    "batt_kw": 624.59,
+    "batt_kwh": 2896.2,
+    "gross_pv_storage": 2566620.762,
+    "net_basis": 2224055.7503,
+    "controller": 263459.7582,
+    "share_of_total": 0.09309267221180739,
+    "npv": 89935.28
+  }
+]
