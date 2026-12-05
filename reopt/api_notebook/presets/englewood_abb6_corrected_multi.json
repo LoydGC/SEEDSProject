@@ -1,0 +1,134 @@
+{
+  "_meta": {
+    "name": "englewood_abb6_corrected_multi",
+    "description": "Same as englewood_abb6_corrected, but the outage uses REopt's multiple-outage form (one start, step 4262, 6 h) so soc_min_applies_during_outages=false takes effect (battery may drain to 0%), as in the web app. NOT the default until Gavin picks it.",
+    "load_csv": "/mnt/project-files/comstock-69593/reopt_upload_69593_hourly_kw.csv",
+    "load_csv_note": "8760 hourly kW, no header, 1,178,976 kWh/yr. Injected into ElectricLoad.loads_kw by reopt_client.load_preset(); keys starting with '_' are stripped before submit.",
+    "assumptions_to_verify": [
+      "ElectricLoad.year=2018: the 69593 load is ComStock AMY2018 (actual 2018 weather, Buckley AFB; per coordinator). It only affects tariff weekday/weekend alignment. The web run likely used REopt's default year for uploads (assumed 2017, not shown in the report), so tariff day-of-week alignment may differ slightly from the web result.",
+      "outage steps 4283..4288 derived from Jun 28 10 am, 6 h, 1-indexed steps (Jan 1 10 am = step 11). 2018 is a non-leap year, so the step mapping is the same as for 2017; Jun 28, 2018 is a Thursday (school-day weekday). Report p.6 plots 10:00-15:00.",
+      "urdb_label is the USURDB record id for PSCo Schedule PG from project notes; confirm it is the record the web app used (report p.14 names only 'Schedule PG').",
+      "Web 'Battery can net meter = Yes' mapped to ElectricStorage.can_net_meter (default false in the API).",
+      "Web 'Third Party Ownership = Yes' mapped to Financial.third_party_ownership.",
+      "Web 'Size class' only selects default costs; costs are entered explicitly here so size class is not needed."
+    ],
+    "changes_vs_as_run": [
+      "PV.federal_itc_fraction 0.3 -> 0; PV.macrs_option_years 5 -> 0; PV.macrs_bonus_fraction 1.0 -> 0",
+      "ElectricStorage.total_itc_fraction 0.3 -> 0; macrs_option_years 5 -> 0; macrs_bonus_fraction 1.0 -> 0",
+      "Financial.third_party_ownership true -> false",
+      "ElectricStorage.can_net_meter true -> false",
+      "Financial.offtaker_tax_rate_fraction 0.26 -> 0 and owner_tax_rate_fraction 0.26 -> 0 (tax-exempt school; Gavin 2026-11-18)",
+      "ElectricUtility outage steps 4283-4288 (Jun 28 10 am) -> 4262-4267 (Wed 2018-06-27 13:00-19:00): worst case = max critical energy not covered by PV at the as-run 792 kW PV reference; see englewood_worst_case_outage.md"
+    ],
+    "todo": [
+      "Review PG tariff choice later (Gavin).",
+      "Worst-case outage depends on PV size; 4262-4267 uses a 792 kW PV reference. Re-run worst_case_outage.py with the new PV size if it changes materially, or use multi-outage (see _meta.multi_outage_alternative)."
+    ],
+    "decisions": [
+      "PV and battery costs: keep REopt defaults ($1,772/kW PV; $527/kW + $278/kWh battery, Large Commercial class). No separate 'own' cost numbers exist.",
+      "ElectricStorage.soc_min_applies_during_outages left false (battery may drain to 0% in an outage): Gavin's decision 2026-11-18. NOTE: the flag only acts in REopt's multiple-outage form (outage_start_time_steps). With the single-outage form used here the 20% soc_min_fraction still applies during the outage (confirmed in REopt.jl storage_constraints.jl / outage_constraints.jl). To honor the decision, use _meta.multi_outage_alternative with only [4262].",
+      "Tariff: PG (urdb_label 69bdaaa62fd47e7aa2021d1b) kept for now; needs review later."
+    ],
+    "multi_outage_alternative": {
+      "note": "Replace ElectricUtility.outage_start_time_step/outage_end_time_step with the lines below (cannot use both) and set Site.min_resil_time_steps=6 so every listed start must be met. Starts from top windows at 792/400/0 kW PV reference; verify with /help.",
+      "ElectricUtility": {
+        "outage_start_time_steps": [
+          4262,
+          4286,
+          3732,
+          4284,
+          4260
+        ],
+        "outage_durations": [
+          6
+        ],
+        "outage_probabilities": [
+          1.0
+        ]
+      },
+      "Site": {
+        "min_resil_time_steps": 6
+      }
+    }
+  },
+  "Site": {
+    "latitude": 39.64679,
+    "longitude": -104.98093,
+    "roof_squarefeet": 175000,
+    "min_resil_time_steps": 6
+  },
+  "ElectricLoad": {
+    "year": 2018,
+    "critical_load_fraction": 0.925
+  },
+  "ElectricTariff": {
+    "urdb_label": "69bdaaa62fd47e7aa2021d1b"
+  },
+  "ElectricUtility": {
+    "net_metering_limit_kw": 900.0,
+    "outage_start_time_steps": [
+      4262
+    ],
+    "outage_durations": [
+      6
+    ],
+    "outage_probabilities": [
+      1.0
+    ]
+  },
+  "PV": {
+    "location": "roof",
+    "kw_per_square_foot": 0.01,
+    "array_type": 1,
+    "tilt": 20,
+    "azimuth": 180,
+    "module_type": 0,
+    "losses": 0.14,
+    "dc_ac_ratio": 1.2,
+    "installed_cost_per_kw": 1772,
+    "om_cost_per_kw": 18,
+    "min_kw": 0,
+    "federal_itc_fraction": 0.0,
+    "macrs_option_years": 0,
+    "macrs_bonus_fraction": 0.0,
+    "can_net_meter": true
+  },
+  "ElectricStorage": {
+    "installed_cost_per_kw": 527,
+    "installed_cost_per_kwh": 278,
+    "installed_cost_constant": 0,
+    "om_cost_fraction_of_installed_cost": 0.04,
+    "replace_cost_per_kw": 0,
+    "replace_cost_per_kwh": 0,
+    "replace_cost_constant": 0,
+    "inverter_replacement_year": 10,
+    "battery_replacement_year": 10,
+    "cost_constant_replacement_year": 10,
+    "min_kw": 0,
+    "min_kwh": 0,
+    "min_duration_hours": 0,
+    "internal_efficiency_fraction": 0.975,
+    "inverter_efficiency_fraction": 0.96,
+    "rectifier_efficiency_fraction": 0.96,
+    "soc_min_fraction": 0.2,
+    "soc_init_fraction": 0.5,
+    "can_grid_charge": true,
+    "can_net_meter": false,
+    "dispatch_strategy": "optimized",
+    "total_itc_fraction": 0.0,
+    "total_rebate_per_kw": 0,
+    "macrs_option_years": 0,
+    "macrs_bonus_fraction": 0.0,
+    "soc_min_applies_during_outages": false
+  },
+  "Financial": {
+    "analysis_years": 25,
+    "offtaker_discount_rate_fraction": 0.0624,
+    "offtaker_tax_rate_fraction": 0.0,
+    "elec_cost_escalation_rate_fraction": 0.0166,
+    "om_cost_escalation_rate_fraction": 0.025,
+    "third_party_ownership": false,
+    "owner_discount_rate_fraction": 0.0624,
+    "owner_tax_rate_fraction": 0.0
+  }
+}
