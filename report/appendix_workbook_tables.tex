@@ -1,0 +1,181 @@
+% Generated from englewood_abb6_b_itc_sr_mgc_5pct.xlsx (cached values). Sheets: Summary, Monthly Y1, Cash Flow.
+\setlength{\tabcolsep}{4pt}
+\subsection*{Summary}
+{\small REopt run summary: englewood\_abb6\_b\_itc\_sr\_mgc\_5pct\par run\_uuid b4a643f6-47b0-4b24-b242-b75b190f1c52  |  status optimal\par}\smallskip
+{\footnotesize\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}p{8.2cm}r@{}}\toprule
+\midrule\multicolumn{2}{@{}l}{\textbf{System size}}\\
+PV size (kW-DC) & 803.2 \\
+Battery power (kW) & 507.7 \\
+Battery energy (kWh) & 2,127.9 \\
+\midrule\multicolumn{2}{@{}l}{\textbf{Financial (25 yr)}}\\
+NPV vs BAU (\$) & \$517,048 \\
+Initial capital cost (\$) & \$2,399,253 \\
+  PV capital (\$) & \$1,423,272 \\
+  Battery capital (\$) & \$650,480 \\
+Lifecycle cost, with system (\$) & \$2,860,918 \\
+Lifecycle cost, BAU (\$) & \$3,377,966 \\
+Simple payback (yr) & 11.5 \\
+IRR & 7.1\% \\
+\midrule\multicolumn{2}{@{}l}{\textbf{Year-1 bills (before tax)}}\\
+BAU bill (\$) & \$200,211 \\
+With-system bill, before export credit (\$) & \$51,142 \\
+Export credit (\$) & \$22,874 \\
+With-system bill, net of export credit (\$) & \$28,268 \\
+Year-1 bill savings incl. export credit (\$) & \$171,943 \\
+Year-1 O\&M (\$) & \$48,823 \\
+\midrule\multicolumn{2}{@{}l}{\textbf{Energy}}\\
+PV production (kWh/yr, avg) & 1,222,198 \\
+Grid purchases (kWh/yr) & 366,670 \\
+BAU grid purchases (kWh/yr) & 1,178,976 \\
+Peak grid demand (kW) & 166.4 \\
+BAU peak grid demand (kW) & 788.0 \\
+\bottomrule\end{longtable}
+\medskip\noindent\textbf{Positive cash-flow buckets (present value, discounted)}\par\smallskip
+\noindent\begin{tabular}{@{}p{7.2cm}rr@{}}\toprule
+\textbf{Bucket} & \textbf{PV (\$)} & \textbf{\% of positive} \\\midrule
+Bill savings & \$2,515,097 & 64.9\% \\
+Export credit & \$385,930 & 10.0\% \\
+Production incentive (Solar*Rewards) & \$712,456 & 18.4\% \\
+Storage ITC (year 1) & \$208,645 & 5.4\% \\
+Demand response (AVPP, post-process) & \$54,491 & 1.4\% \\
+Total positive & \$3,876,619 & 100.0\% \\
+\midrule
+REopt NPV & \$517,043 & \\
+NPV including demand response & \$571,534 & \\
+\bottomrule\end{tabular}\par\smallskip
+{\scriptsize Excludes negative items (capex, O\&M, replacements). Zero buckets show as 0\%.\par}
+\bigskip\noindent\textbf{Outage dispatch (critical load served while islanded)}\par\smallskip
+\noindent\resizebox{\linewidth}{!}{\begin{tabular}{@{}lrrrrrr@{}}\toprule
+\textbf{Hour} & \textbf{Time step} & \textbf{Critical load (kW)} & \textbf{PV to load (kW)} & \textbf{Battery discharge (kW)} & \textbf{Battery SOC (fraction)} & \textbf{Unserved (kW)} \\\midrule
+Wed 2018-06-27 13:00 & 4262 & 582.6 & 321.9 & 260.8 & 0.801 & - \\
+Wed 2018-06-27 14:00 & 4263 & 614.4 & 106.7 & 507.7 & 0.549 & - \\
+Wed 2018-06-27 15:00 & 4264 & 624.6 & 141.7 & 482.9 & 0.309 & - \\
+Wed 2018-06-27 16:00 & 4265 & 580.6 & 137.6 & 442.9 & 0.090 & - \\
+Wed 2018-06-27 17:00 & 4266 & 114.8 & 73.2 & 41.5 & 0.069 & - \\
+Wed 2018-06-27 18:00 & 4267 & 144.5 & 4.9 & 139.7 & 0.000 & - \\
+\midrule
+Total (kWh) & & 2,662 & 786 & 1,875 &  & - \\
+\bottomrule\end{tabular}}\par
+\bigskip{\scriptsize
+Microgrid controller cost (included in capex, no ITC)\par
+\$155,000/MW x 0.74 MW critical-load basis = \$114,700\par
+Source: NREL Microgrid Cost Study, Phase I, Sec. 3.3.1, pp. 26-27 (mean controller cost)\par
+\nolinkurl{https://docs.nlr.gov/docs/fy19osti/67821.pdf}\par
+Modeled via REopt Financial.microgrid\_upgrade\_cost\_fraction; realized cost in the Cash Flow sheet.\par
+Discount rate 5\% (replaces REopt default 6.24\%)\par
+Source: \nolinkurl{https://www.municipalbonds.com/news/2025/09/23/school-district-bonds-rally-as-federal-funding-cliff-approaches/}\par
+Avoided outage (candidate, not in baseline), PV 20 yr @ discount rate\par
+\smallskip\begin{tabular}{@{}p{10cm}r@{}}
+NPV with avoided outage, low (REopt + DR + avoided) & \$617,285 \\
+NPV with avoided outage, point (REopt + DR + avoided) & \$710,932 \\
+NPV with avoided outage, high (REopt + DR + avoided) & \$1,061,751 \\
+\end{tabular}}
+}
+\clearpage\begin{landscape}
+\subsection*{Monthly Y1}
+{\small Year-1 utility costs by month. Costs negative, savings and credits positive. \$ before tax.\par}\smallskip
+\noindent\resizebox{\linewidth}{!}{\begin{tabular}{@{}lrrrrrrrrrrrrrr@{}}\toprule
+\textbf{Month} & \textbf{BAU energy} & \textbf{BAU demand} & \textbf{BAU fixed} & \textbf{BAU total} & \textbf{System energy} & \textbf{System demand} & \textbf{System fixed} & \textbf{System export credit} & \textbf{System net} & \textbf{Energy savings} & \textbf{Demand savings} & \textbf{Fixed savings} & \textbf{Export credit} & \textbf{Total savings} \\\midrule
+Jan & (\$3,682) & (\$6,492) & (\$924) & (\$11,098) & (\$1,507) & (\$1,629) & (\$924) & \$1,545 & (\$2,515) & \$2,175 & \$4,863 & - & \$1,545 & \$8,582 \\
+Feb & (\$3,314) & (\$5,720) & (\$924) & (\$9,958) & (\$722) & (\$969) & (\$924) & \$1,453 & (\$1,161) & \$2,592 & \$4,751 & - & \$1,453 & \$8,796 \\
+Mar & (\$5,542) & (\$8,083) & (\$924) & (\$14,550) & (\$2,176) & (\$2,785) & (\$924) & \$2,253 & (\$3,632) & \$3,366 & \$5,298 & - & \$2,253 & \$10,918 \\
+Apr & (\$3,437) & (\$7,983) & (\$924) & (\$12,344) & (\$379) & (\$534) & (\$924) & \$2,339 & \$501 & \$3,057 & \$7,449 & - & \$2,339 & \$12,845 \\
+May & (\$4,151) & (\$10,709) & (\$924) & (\$15,784) & (\$759) & (\$883) & (\$924) & \$2,257 & (\$308) & \$3,393 & \$9,826 & - & \$2,257 & \$15,476 \\
+Jun & (\$5,581) & (\$23,806) & (\$924) & (\$30,311) & (\$1,919) & (\$5,027) & (\$924) & \$2,112 & (\$5,758) & \$3,662 & \$18,779 & - & \$2,112 & \$24,553 \\
+Jul & (\$5,419) & (\$19,558) & (\$924) & (\$25,901) & (\$1,579) & (\$3,356) & (\$924) & \$1,958 & (\$3,902) & \$3,840 & \$16,202 & - & \$1,958 & \$21,999 \\
+Aug & (\$4,681) & (\$15,160) & (\$924) & (\$20,765) & (\$1,164) & (\$2,025) & (\$924) & \$2,066 & (\$2,047) & \$3,517 & \$13,135 & - & \$2,066 & \$18,718 \\
+Sep & (\$4,863) & (\$19,404) & (\$924) & (\$25,191) & (\$1,608) & (\$3,197) & (\$924) & \$1,845 & (\$3,884) & \$3,255 & \$16,207 & - & \$1,845 & \$21,307 \\
+Oct & (\$3,680) & (\$8,746) & (\$924) & (\$13,350) & (\$1,325) & (\$1,825) & (\$924) & \$2,444 & (\$1,629) & \$2,355 & \$6,921 & - & \$2,444 & \$11,721 \\
+Nov & (\$3,417) & (\$5,942) & (\$924) & (\$10,282) & (\$879) & (\$940) & (\$924) & \$1,323 & (\$1,420) & \$2,537 & \$5,002 & - & \$1,323 & \$8,862 \\
+Dec & (\$3,583) & (\$6,172) & (\$924) & (\$10,679) & (\$1,412) & (\$1,457) & (\$924) & \$1,302 & (\$2,490) & \$2,171 & \$4,715 & - & \$1,302 & \$8,188 \\
+\midrule
+\textbf{Year 1} & (\$51,349) & (\$137,776) & (\$11,087) & (\$200,211) & (\$15,429) & (\$24,627) & (\$11,087) & \$22,897 & (\$28,245) & \$35,920 & \$113,149 & - & \$22,897 & \$171,966 \\
+\bottomrule\end{tabular}}\par\bigskip
+{\footnotesize\begin{tabular}{@{}p{12cm}r@{}}
+REopt annual export credit & \$22,874 \\
+Difference (monthly export credit is hourly exports x hourly energy rate; REopt reports a rounded annual value) & 23.2 \\
+\end{tabular}}
+\end{landscape}
+\clearpage\begin{landscape}
+\subsection*{Cash Flow}
+{\small Annual cash flow vs BAU (costs negative, savings positive).\par Discount rate source: \nolinkurl{https://www.municipalbonds.com/news/2025/09/23/school-district-bonds-rally-as-federal-funding-cliff-approaches/}\par}\smallskip
+{\scriptsize\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{@{}p{16cm}r@{}}\toprule
+Discount rate (offtaker, nominal) & 5.00\% \\
+Electricity cost escalation & 1.66\% \\
+O\&M cost escalation & 2.50\% \\
+Analysis period (yr) & 25 \\
+PV size (kW-DC) & 803.2 \\
+PV installed cost (\$/kW) & \$1,772 \\
+PV O\&M (\$/kW-yr) & \$18 \\
+Battery power (kW) & 507.7 \\
+Battery energy (kWh) & 2,127.9 \\
+Battery cost (\$/kW) & \$527 \\
+Battery cost (\$/kWh) & \$278 \\
+Battery constant cost (\$) & - \\
+Battery O\&M (fraction of installed cost per yr) & 4.00\% \\
+Battery power replacement (\$/kW) & - \\
+Battery energy replacement (\$/kWh) & - \\
+Inverter (power) replacement year & 10 \\
+Battery (energy) replacement year & 10 \\
+Year-1 BAU bill (\$) & \$200,211 \\
+Year-1 with-system bill before export credit (\$) & \$51,142 \\
+Year-1 export credit (\$) & \$22,874 \\
+PV ITC fraction (elective pay, received in year 1) & 0.00\% \\
+Battery ITC fraction (elective pay, received in year 1) & 25.50\% \\
+PV production incentive (\$/kWh, Solar*Rewards; flat, not escalated) & 0.0450 \\
+Production incentive term (yr) & 20 \\
+PV year-1 production (kWh) & 1,286,385 \\
+Effective PV degradation for incentive (fraction/yr; solved to match REopt's lifecycle incentive) & 0.1583\% \\
+PV upfront incentive (\$/kW-DC, year 0; Solar*Rewards IQ/DIC adder, \$0.15/W-AC = \$125/kWdc at DC:AC 1.2) & - \\
+Microgrid controller cost (\$, year 0, not ITC-eligible) & \$116,856 \\
+Demand response value (\$/kW-yr; 20\% of \$155 AVPP, team's conservative share assumption) & \$31 \\
+Demand response enrolled kW (input; cap 500 kW per DER) & 406.0 \\
+Demand response term (yr, flat, no escalation) & 5 \\
+REopt NPV (\$, for reconciliation) & \$517,048 \\
+PV capital (\$) & \$1,423,272 \\
+Battery capital (\$) & \$859,125 \\
+\bottomrule\end{longtable}
+Tax/incentives: offtaker tax 0\%, PV ITC 0\%, battery ITC 26\%, MACRS 0 yr, third-party False. The ITC is modeled as a cash credit in year 1 (REopt's treatment); no depreciation or tax effects.\par}
+\bigskip\noindent\resizebox{\linewidth}{!}{\begin{tabular}{@{}rrrrrrrrrrrrrrrr@{}}\toprule
+\parbox[b]{1.9cm}{\raggedleft\textbf{Year}} & \parbox[b]{1.9cm}{\raggedleft\textbf{Elec escalation factor}} & \parbox[b]{1.9cm}{\raggedleft\textbf{O\&M escalation factor}} & \parbox[b]{1.9cm}{\raggedleft\textbf{Discount factor}} & \parbox[b]{1.9cm}{\raggedleft\textbf{Capex (net of upfront incentive)}} & \parbox[b]{1.9cm}{\raggedleft\textbf{Bill savings (before export credit)}} & \parbox[b]{1.9cm}{\raggedleft\textbf{Export credit}} & \parbox[b]{1.9cm}{\raggedleft\textbf{PV O\&M}} & \parbox[b]{1.9cm}{\raggedleft\textbf{Battery O\&M}} & \parbox[b]{1.9cm}{\raggedleft\textbf{Battery replacements}} & \parbox[b]{1.9cm}{\raggedleft\textbf{ITC (year 1)}} & \parbox[b]{1.9cm}{\raggedleft\textbf{Production incentive}} & \parbox[b]{1.9cm}{\raggedleft\textbf{Net cash flow}} & \parbox[b]{1.9cm}{\raggedleft\textbf{Discounted cash flow}} & \parbox[b]{1.9cm}{\raggedleft\textbf{Demand response (post-process, not in REopt NPV)}} & \parbox[b]{1.9cm}{\raggedleft\textbf{Discounted demand response}} \\\midrule
+0 & 1.0000 & 1.0000 & 1.0000 & (\$2,399,253) & - & - & - & - & - & - & - & (\$2,399,253) & (\$2,399,253) & - & - \\
+1 & 1.0166 & 1.0250 & 0.9524 & - & \$151,544 & \$23,254 & (\$14,819) & (\$35,224) & - & \$219,077 & \$57,887 & \$401,719 & \$382,589 & \$12,586 & \$11,987 \\
+2 & 1.0335 & 1.0506 & 0.9070 & - & \$154,059 & \$23,640 & (\$15,190) & (\$36,105) & - & - & \$57,796 & \$184,201 & \$167,075 & \$12,586 & \$11,416 \\
+3 & 1.0506 & 1.0769 & 0.8638 & - & \$156,617 & \$24,032 & (\$15,569) & (\$37,007) & - & - & \$57,704 & \$185,777 & \$160,481 & \$12,586 & \$10,872 \\
+4 & 1.0681 & 1.1038 & 0.8227 & - & \$159,217 & \$24,431 & (\$15,959) & (\$37,933) & - & - & \$57,613 & \$187,370 & \$154,149 & \$12,586 & \$10,355 \\
+5 & 1.0858 & 1.1314 & 0.7835 & - & \$161,860 & \$24,837 & (\$16,357) & (\$38,881) & - & - & \$57,522 & \$188,980 & \$148,071 & \$12,586 & \$9,861 \\
+6 & 1.1038 & 1.1597 & 0.7462 & - & \$164,547 & \$25,249 & (\$16,766) & (\$39,853) & - & - & \$57,431 & \$190,607 & \$142,234 & - & - \\
+7 & 1.1221 & 1.1887 & 0.7107 & - & \$167,278 & \$25,668 & (\$17,186) & (\$40,849) & - & - & \$57,340 & \$192,251 & \$136,629 & - & - \\
+8 & 1.1408 & 1.2184 & 0.6768 & - & \$170,055 & \$26,094 & (\$17,615) & (\$41,870) & - & - & \$57,249 & \$193,912 & \$131,247 & - & - \\
+9 & 1.1597 & 1.2489 & 0.6446 & - & \$172,878 & \$26,527 & (\$18,056) & (\$42,917) & - & - & \$57,158 & \$195,591 & \$126,079 & - & - \\
+10 & 1.1790 & 1.2801 & 0.6139 & - & \$175,748 & \$26,968 & (\$18,507) & (\$43,990) & - & - & \$57,068 & \$197,286 & \$121,116 & - & - \\
+11 & 1.1985 & 1.3121 & 0.5847 & - & \$178,665 & \$27,415 & (\$18,970) & (\$45,090) & - & - & \$56,977 & \$198,998 & \$116,350 & - & - \\
+12 & 1.2184 & 1.3449 & 0.5568 & - & \$181,631 & \$27,870 & (\$19,444) & (\$46,217) & - & - & \$56,887 & \$200,727 & \$111,773 & - & - \\
+13 & 1.2387 & 1.3785 & 0.5303 & - & \$184,646 & \$28,333 & (\$19,930) & (\$47,373) & - & - & \$56,797 & \$202,474 & \$107,376 & - & - \\
+14 & 1.2592 & 1.4130 & 0.5051 & - & \$187,711 & \$28,803 & (\$20,428) & (\$48,557) & - & - & \$56,707 & \$204,237 & \$103,153 & - & - \\
+15 & 1.2801 & 1.4483 & 0.4810 & - & \$190,827 & \$29,282 & (\$20,939) & (\$49,771) & - & - & \$56,618 & \$206,016 & \$99,097 & - & - \\
+16 & 1.3014 & 1.4845 & 0.4581 & - & \$193,995 & \$29,768 & (\$21,462) & (\$51,015) & - & - & \$56,528 & \$207,813 & \$95,201 & - & - \\
+17 & 1.3230 & 1.5216 & 0.4363 & - & \$197,215 & \$30,262 & (\$21,999) & (\$52,290) & - & - & \$56,438 & \$209,626 & \$91,459 & - & - \\
+18 & 1.3449 & 1.5597 & 0.4155 & - & \$200,489 & \$30,764 & (\$22,549) & (\$53,598) & - & - & \$56,349 & \$211,455 & \$87,864 & - & - \\
+19 & 1.3673 & 1.5987 & 0.3957 & - & \$203,817 & \$31,275 & (\$23,113) & (\$54,938) & - & - & \$56,260 & \$213,301 & \$84,411 & - & - \\
+20 & 1.3900 & 1.6386 & 0.3769 & - & \$207,200 & \$31,794 & (\$23,690) & (\$56,311) & - & - & \$56,171 & \$215,163 & \$81,093 & - & - \\
+21 & 1.4130 & 1.6796 & 0.3589 & - & \$210,640 & \$32,322 & (\$24,283) & (\$57,719) & - & - & - & \$160,960 & \$57,775 & - & - \\
+22 & 1.4365 & 1.7216 & 0.3418 & - & \$214,136 & \$32,858 & (\$24,890) & (\$59,162) & - & - & - & \$162,943 & \$55,702 & - & - \\
+23 & 1.4603 & 1.7646 & 0.3256 & - & \$217,691 & \$33,404 & (\$25,512) & (\$60,641) & - & - & - & \$164,942 & \$53,700 & - & - \\
+24 & 1.4846 & 1.8087 & 0.3101 & - & \$221,305 & \$33,958 & (\$26,150) & (\$62,157) & - & - & - & \$166,956 & \$51,768 & - & - \\
+25 & 1.5092 & 1.8539 & 0.2953 & - & \$224,978 & \$34,522 & (\$26,804) & (\$63,711) & - & - & - & \$168,986 & \$49,902 & - & - \\
+\midrule
+\textbf{Total} &  &  &  & (\$2,399,253) & \$4,648,747 & \$713,329 & (\$506,186) & (\$1,203,177) & - & \$219,077 & \$1,140,500 & \$2,613,036 &  & \$62,930 & \$54,491 \\
+\bottomrule\end{tabular}}\par\bigskip
+{\footnotesize\begin{tabular}{@{}p{9cm}r@{}}
+NPV (sum of discounted cash flow) & \$517,043 \\
+REopt NPV & \$517,048 \\
+Difference (this sheet - REopt) & (\$5) \\
+Reconciles within \$100? & YES \\
+PV of demand response (outside REopt) & \$54,491 \\
+NPV including demand response & \$571,534 \\
+\end{tabular}\par\smallskip
+Small differences come from REopt rounding the year-1 export credit to whole dollars.\par Demand response: Xcel AVPP \$155/kW-yr (gen \$134 + transmission \$21), 20\% share assumption (team assumption, unsourced, conservative); enrolled kW is an input; 5-yr AVPP payment term only; no extension assumed; competition with outage/Solar*Rewards dispatch not modeled.\par}
+\end{landscape}
