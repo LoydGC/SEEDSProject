@@ -9,7 +9,7 @@ Living document. Future threads append or edit rows and bump the "Last updated" 
 - **Verified:** `Yes` = the source was fetched or the file was read and the value confirmed. `Prior` = an earlier thread fetched it; this thread did not re-fetch. `No` = not fetched (search snippet, secondhand, or a decision with no document). `n/a` = a decision recorded in project memory or a thread message.
 - **Paths** are project files under `/mnt/project-files/` (mirrored in the repo where the repo has them). Where no link exists, none is given.
 
-Last updated: 2026-11-18 (Peak Partner Rewards screen added; financing row)
+Last updated: 2026-12-01 (IQ/DIC Solar*Rewards section added; deposit now a cost)
 
 ---
 
@@ -25,7 +25,7 @@ Last updated: 2026-11-18 (Peak Partner Rewards screen added; financing row)
 | Load year in REopt | `ElectricLoad.year = 2018` (tariff weekday/weekend alignment only) | Derived | `presets/englewood_abb6_b_itc.json` `_meta` | Yes | 2026-11-18 |
 | Hourly time step | 1 h (`time_steps_per_hour = 1`). Xcel bills demand on 15-min intervals, so demand savings may be overstated. | REopt default | Blind validation REPORT.md M2 (branch `claude/project-thread-32bcfb`) | Yes (file read) | 2026-11-18 |
 | PV weather vs load weather | PV from REopt PVWatts TMY at the site; load is AMY 2018 (Buckley AFB). Cloudy-day coincidence not captured. | REopt default | Blind validation REPORT.md I1 | Yes | 2026-11-18 |
-| Critical load, governing | **92.5% of load** (fans, interior lights, cooling, water systems; no electric heat). Peak critical about 740 kW. Used as `critical_load_fraction = 0.925` in every interval. | Gavin | Memory; `formulation/constraints_and_problem_formulation.md` s3.7. Value is the weighted 110-school group. | n/a (decision); group value Yes (notebook) | 2026-11-12 |
+| Critical load, governing | **92.5% of load** (fans, interior lights, cooling, water systems; no electric heat). Peak critical about 740 kW. Used as `critical_load_fraction = 0.925` in every interval. | Gavin | Gavin decision 2026-11-12 (earlier draft archived in `_archive/formulation/`). Value is the weighted 110-school group. | n/a (decision); group value Yes (notebook) | 2026-11-12 |
 | Critical load, 69593 own peak | 95.8% (about 766 kW of 800). **Flag:** differs from the 92.5% used. | Derived | Lineage notebook (PR 3) | Yes | 2026-11-18 |
 | Critical load, annual | 75.1% (75.3% per notebook). Reference only, not a sizing driver. | Derived | Memory; notebook | Yes | 2026-11-12 |
 | Earlier profiles (not used) | Jeffco / Xcel 58k-sf secondary profiles, 43,900 sf campus profile; all superseded by 69593. | Gavin | `openei-co-schools/` | Yes (files exist) | 2026-11-03 |
@@ -45,7 +45,7 @@ Last updated: 2026-11-18 (Peak Partner Rewards screen added; financing row)
 
 | Assumption | Value | Set by | Source | Verified | Added |
 |---|---|---|---|---|---|
-| Rate schedule | Xcel/PSCo **Schedule PG** (primary), URDB `69bdaaa62fd47e7aa2021d1b`. $923.91/mo, dist $5.79/kW, G&T $18.63 (P1) / $24.42 (P2) per kW, eff. 2026-01-01. Gavin confirmed primary service 2026-11-04; the tariff is "TBD, review later". | Gavin (provisional) | https://apps.openei.org/USURDB/rate/view/69bdaaa62fd47e7aa2021d1b | Prior (WebFetch 2026-11-04; blind validator read the label in the results) | 2026-11-04 |
+| Rate schedule | Xcel/PSCo **Schedule PG** (primary), URDB `69bdaaa62fd47e7aa2021d1b`. $923.91/mo, dist $5.79/kW, G&T $18.63 (P1) / $24.42 (P2) per kW, eff. 2026-01-01. Gavin confirmed primary service 2026-11-04; earlier marked "TBD, review later"; Gavin 2026-11-18: assume PG is correct and settled. | Gavin (settled 2026-11-18) | https://apps.openei.org/USURDB/rate/view/69bdaaa62fd47e7aa2021d1b | Prior (WebFetch 2026-11-04; blind validator read the label in the results) | 2026-11-04 |
 | PG in REopt | Demand billed on all-hours monthly max; no ratchet or minimum represented. Not checked against the tariff text. | Derived | Blind validation REPORT.md M2 | Yes (file read); tariff text No | 2026-11-18 |
 | SG comparison | SG flat: $91.79/mo, dist $9.66/kW, G&T $18.11 / $24.34, $0.04771/kWh. https://apps.openei.org/USURDB/rate/view/69bda362beca13d34008ca0d. SG beat SGL (about $259k vs $490k/yr) at ~0.22 LF on the earlier 800 kW basis. | Derived | `xcel-co-rates/sg_vs_pg_800kw_monthly.csv`, `sg_vs_sgl_800kw_monthly.csv`; memory `xcel-co-commercial-rates` | Prior | 2026-11-04 |
 | Rider amounts, TOU grids | Blank or unreadable in URDB web fetch; riders not included. | Derived | Memory | Yes (known gap) | 2026-11-04 |
@@ -67,12 +67,18 @@ Last updated: 2026-11-18 (Peak Partner Rewards screen added; financing row)
 
 | Assumption | Value | Set by | Source | Verified | Added |
 |---|---|---|---|---|---|
-| Requirement | Islanded, cover **6 total hours** of critical load via EITHER solar OR battery. Other resiliency metrics pending Gavin's keep/drop decision. | Gavin | `formulation/constraints_and_problem_formulation.md` s3.7 | n/a (decision) | 2026-11-12 |
+| Requirement | Islanded, cover **6 total hours** of critical load via EITHER solar OR battery. Other resiliency metrics pending Gavin's keep/drop decision. | Gavin | Gavin decision 2026-11-12 (earlier draft archived in `_archive/formulation/`) | n/a (decision) | 2026-11-12 |
 | Outage window | Wed 2018-06-27 13:00-19:00 (steps 4262-4267), 6 h, probability 1.0, `min_resil_time_steps = 6`. Chosen as max critical energy not covered by PV at a 792 kW PV reference. | Derived (rule), Gavin accepted | `presets/englewood_worst_case_outage.md`; `worst_case_outage.py` | Yes | 2026-11-18 |
 | **Open flag** | Single start hour. The blind validator found other windows (e.g. 4284, Jun 28 11:00) need up to 2,301 kWh and 578 kW at A's PV size, more than A or B supplies; B's inverter is 507.7 kW vs 527-529 kW needed. Resilience claim should read "meets the Jun 27 13:00 window". | Derived | Blind validation REPORT.md H1 | Yes | 2026-11-18 |
 | Battery SOC floor in outage | `soc_min_applies_during_outages = false` (battery may drain to 0%). Works only in the multi-outage form, which the current presets use. | Gavin | `presets/*.json` `_meta.decisions` | Yes | 2026-11-18 |
-| Value of lost load | $0 (min-resilience forces full service) | REopt default | Blind validation REPORT.md I1 | Yes | 2026-11-18 |
-| ERP / avoided outage cost / microgrid upgrade fraction | Not used in the DIY model. REopt web-report items (ERP 97%/98% availability, $5/kWh/yr avoided outage cost, 30% microgrid upgrade) were post-processing sliders. `microgrid_upgrade_cost_fraction = 0`. | REopt default | `englewood_abb6_inputs.md` | Yes | 2026-11-18 |
+| Value of lost load in REopt (baseline) | $0 (min-resilience forces full service). Unchanged; the rows below are candidates and are NOT in the baseline. | REopt default | Blind validation REPORT.md I1 | Yes | 2026-11-18 |
+| Avoided outage: $/kWh not served, low (candidate, not in the baseline) | $3.00/kWh. Port Arthur ISD general VoLL (school district; NREL says VoLL is subjective). | NREL (Pullutasig, Belding) | https://docs.nlr.gov/docs/fy25osti/87735.pdf (fetched, slides 5, 7) | Yes (value read); method not documented there | 2026-11-18 |
+| Avoided outage: $/kWh not served, high (candidate, not in the baseline) | $12.50/kWh. LBNL ICE medium/large C&I, 2013$: 4 h $12.1, 8 h $12.9 per unserved kWh, linear interpolation to 6 h. C&I average, not school-specific; school likely lower (no revenue loss, instruction can be made up). 1 h value is $21.8. | LBNL (Sullivan, Schellenberg, Blundell 2015); interpolation derived | https://www.osti.gov/servlets/purl/1172643 (fetched, Table ES-1) | Yes (table); 2013$ not inflated | 2026-11-18 |
+| Avoided outage: $/kWh not served, point (candidate, not in the baseline) | $7.75/kWh = midpoint of low and high. PAISD emergency-shelter VoLL is $9.67/kWh, not used (Englewood shelter status unknown). | Derived | Midpoint of the two rows above | Derived | 2026-11-18 |
+| Avoided outage: outage frequency, low/point/high (candidate, not in the baseline) | Equivalent 6-h events per yr = SAIDI / 60 / 6 h: 0.28 (CO 2023, SAIDI 99.2 min), 0.33 (point: Colorado SAIDI 117 min without major events, Gavin-supplied), 0.71 (CO 2024, 255.1 min). Point: Gavin-supplied 117 min (usenergydata.org, not fetched by us). Low/high: Colorado state-level all-event SAIDI (141.5 / 99.2 / 255.1 min for 2022 / 2023 / 2024), NOT PSCo-specific. Input; Gavin to set. | Derived from EIA state data | Point: https://usenergydata.org/charts/saidi/?tab=chart&time=2013..2025&states=Colorado (Gavin-supplied). Low/high: https://ferc.gov/how-affordable-and-reliable-your-power (EIA data; search snippet only, host blocked) | Point: Gavin-supplied, not fetched. Low/high: NO, unverified | 2026-11-18 |
+| Avoided outage: critical load and energy per event (candidate, not in the baseline) | 92.5% x 800.17 kW = 740.2 kW x 6 h = 4,441 kWh per event (the REopt dispatch actually serves 2,662 kWh in the Jun 27 13:00-19:00 window because the load falls after school hours). | Gavin (92.5%, 6 h); derived | workbook sheet "Avoided Outage" | Derived | 2026-11-18 |
+| Avoided outage: result (candidate, not in the baseline) | Annual avoided cost $3.7k / $11.2k / $39.3k; PV over 20 yr at 5% (annuity 12.462) $46k / $139k / $490k, low / point / high. NPV incl. DR + avoided: $617k / $711k / $1,062k vs baseline $572k. Not added to the headline NPV. | Derived | reopt/avoided_outage_cost.md | Derived | 2026-11-18 |
+| ERP / avoided outage cost / microgrid upgrade fraction | Not used in the baseline. REopt web-report items (ERP 97%/98% availability, $5/kWh/yr avoided outage cost, 30% microgrid upgrade) were post-processing sliders. `microgrid_upgrade_cost_fraction = 0`. | REopt default | `englewood_abb6_inputs.md` | Yes | 2026-11-18 |
 
 ## 6. PV
 
@@ -131,6 +137,7 @@ Last updated: 2026-11-18 (Peak Partner Rewards screen added; financing row)
 | PPR vs AVPP dual enrollment | No rule found in PPRP text or Decision C25-0903; assume exclusive for the same kW | Derived | [Decision C25-0903](https://earthjustice.org/document/colorado-puc-decision-december-2025) | Decision VERIFIED (silent); tariff/aggregator agreement No | 2026-11-18 |
 | **AVPP (not in base case)** | Aggregator-only; 25 MW/yr cap; 80 events/yr, <=4 h, 24 h best-effort notice. Rates per secondary source: $238.11/kW-yr at 90% performance line ($264.56 nameplate); summer-only 70%; paid to aggregator, customer share unknown. Gross ceiling about $121k/yr at 508 kW; not modeled | Derived | Terms: [Decision C25-0903](https://earthjustice.org/document/colorado-puc-decision-december-2025); rates: [vpp.services AVPP page](https://vpp.services/colorado/avpp) | Events/cap Yes (decision); $/kW and eligibility No (third-party page; tariff sheets not retrieved) | 2026-11-18 |
 | AVPP as-filed rules (Jan 2025, pre-settlement) | Individual DER <=500 kW nameplate (battery is 507.7 kW); aggregation >=100 kW AC; DER already in a performance-based Xcel DR program (e.g. PPR) cannot enroll in AVPP; battery must keep 20% SOC after events; federal storage ITC allowed; battery performance = inverter discharge kW AC; customer pay at aggregator discretion. Listed aggregators: Emporia (residential, not a fit), Lunar (residential), Voltus (C&I DR), Highland Fleets (school bus V2G) | Derived | [Hearing Ex. 117 Att. ZDP-1 Rev.1](https://www.dora.state.co.us/pls/efi/efi_p2_v2_demo.show_document?p_dms_document_id=1043776); `revenue/xcel_peak_partner_rewards.md` sec. 6 | Yes for as-filed text; final Schedule AVPP not retrieved; aggregator list from Gavin's screenshot (Xcel page not fetched) | 2026-11-18 |
+| **Generic VPP/DR revenue (candidate, not yet modeled)** | Low $12.6 / point **$60** / high $200 per kW-yr on about 500 kW enrolled (about $6k / $30k / $100k per yr). Point is a judgment (about 25% of AVPP gross $238.11; the 25% share is unsourced). Not in any run | Derived (my judgment; not Gavin's) | `revenue/vpp_generic_assumption.md`; [vpp.services AVPP](https://vpp.services/colorado/avpp.html), [Utility Dive: Eversource pilots](https://www.utilitydive.com/news/eversource-launches-targeted-load-management-pilots-in-massachusetts/824248/), [voltus.co](https://www.voltus.co) | Cited pages Yes; DOE Liftoff, Brattle, National Grid, Cape Light blocked, No; aggregator share No | 2026-11-18 |
 
 ## 10. Microgrid controller
 
@@ -152,14 +159,12 @@ Last updated: 2026-11-18 (Peak Partner Rewards screen added; financing row)
 | Runs without storage ITC | Reference only | Standing rule: every run includes storage ITC | Gavin | Memory | 2026-11-18 |
 | MACRS, bonus depreciation, third-party ownership | Excluded | Tax-exempt owner | Gavin | `englewood_abb6_inputs.md` | 2026-11-18 |
 | Web-app run `abb6` "as run" (PV ITC, MACRS, TPO, battery net meter on, 26% tax) | Superseded | Red-flagged inputs, replaced by corrected presets | Gavin | `presets/englewood_abb6_as_run.json` | 2026-11-18 |
-| REopt formulation extraction | Context only; do not design the DIY model around it | Standing rule: never default to REopt in the DIY model | Gavin | `reopt/reopt_formulation.md` | 2026-11-17 |
 | Bldg 63547, 800/168 kW basis, Jeffco/58k/43.9k-sf profiles | Superseded by 69593 | Gavin chose 69593 | Gavin | Memory | 2026-11-12 |
 | Westlake REopt v2 (PV 500 kW @ $1,772, batt 198 kW / 894 kWh, NPV $245k) | Reference only, old load basis | Not a benchmark | Derived | `reopt/westlake_reopt_v2_pv_battery_costs.md` | 2026-11-12 |
 | 1,000 kW injection limit | Not applied in presets | Intentional; flagged as open in section 4 | Gavin | Blind validation REPORT.md M3 | 2026-11-18 |
 
 ## 12. Standing rules (apply to all threads)
 
-- Never default to REopt assumptions in the DIY Gurobi model or doc; use only what Gavin specifies.
 - Label REopt defaults as defaults, never as Gavin's choices.
 - Every REopt run includes the 30% storage ITC.
 - API key via env var only; never commit it.
@@ -167,9 +172,9 @@ Last updated: 2026-11-18 (Peak Partner Rewards screen added; financing row)
 
 ## Open items
 
-- **Bond financing:** tax-exempt-bond elective-pay haircut on the storage ITC (up to 15%) not yet modeled; runs still assume the full 30%.
-- **Discount rate:** set to 5% by Gavin (section 8); rerun the base case with it. Closed as an assumption, open as a rerun.
-1. Rerun the base case at the 5% discount rate (existing results use 6.24%).
+- **Bond financing:** haircut applied in `b_itc_sr_mgc_5pct` (storage ITC 25.5%); assumes tax-exempt bond proceeds are at least 15% of the storage capital account, not verified for this district.
+- **Discount rate:** 5% by Gavin; run in `b_itc_sr_mgc_d5` and `b_itc_sr_mgc_5pct`. Older results are still at 6.24%.
+1. Done: 5% runs (`_d5`, `_5pct`).
 2. Multi-start outage test (H1) and the 1,000 kW interconnection limit.
 3. Controller: applied in `b_itc_sr_mgc`; soft costs (NREL: higher for <1 MW) still excluded.
 4. PG tariff review; 15-min run for demand savings.
@@ -183,8 +188,106 @@ Last updated: 2026-11-18 (Peak Partner Rewards screen added; financing row)
 | Nominal discount rate (proposed, not adopted) | 3.75% (low 3.0%, high 4.75%) | Derived (my estimate; no DPS yield found) | `revenue/school_bond_financing.md` | No | 2026-11-18 |
 | Bond term (proposed) | 20 years | Derived (typical school GO) | `revenue/school_bond_financing.md` | No | 2026-11-18 |
 | DPS 2024 bond size | ~$975M authorized; Series 2025A&B $498.3M (Jan 2025) | Source | [Piper Sandler](https://www.pipersandler.com/public-finance-transactions/schooldistrictno1inthecityandcountyofdenverco-2025-01-22) | Yes ($498.3M listed; Bond Buyer says >$800M total, unreconciled) | 2026-11-18 |
-| Tax-exempt bonds reduce 48E credit | Up to 15% (lesser of 15% or the tax-exempt-financed fraction), via 48(a)(4) -> 45(b)(3) | Source | [26 USC 48](https://www.law.cornell.edu/uscode/text/26/48), [26 USC 45](https://www.law.cornell.edu/uscode/text/26/45), [IRS FAQ](https://www.irs.gov/credits-deductions/elective-pay-and-transferability-frequently-asked-questions-elective-pay) | Yes (15% cap); fraction terms not read | 2026-11-18 |
+| Tax-exempt bonds reduce 48E credit (**applied in `b_itc_sr_mgc_5pct`**) | Lesser of 15% or the tax-exempt-financed fraction. Assuming 100% bond financing, the 15% cap binds: storage ITC 30% × 0.85 = **25.5%** | Gavin (bond financing) / Source | [26 USC 48E(d)(2)](https://www.law.cornell.edu/uscode/text/26/48E) ("rules similar to 45(b)(3)"), [26 USC 45(b)(3)](https://www.law.cornell.edu/uscode/text/26/45), [26 USC 48(a)(4)](https://www.law.cornell.edu/uscode/text/26/48), [IRS elective pay FAQ Q42](https://www.irs.gov/credits-deductions/elective-pay-and-transferability-frequently-asked-questions-elective-pay) | Yes (fetched); no 48E-specific reg text found | 2026-11-18 |
 | DPS UTGO rating | Moody's Aaa (Aa1 before), Jan 2025 | Source | [Bond Buyer](https://www.bondbuyer.com/news/moodys-upgrades-denver-public-schools-bond-ratings) | Yes | 2026-11-18 |
+
+## Baseline
+
+Baseline model (Gavin 2026-11-18): `englewood_abb6_b_itc_sr_mgc_5pct` (scenario B, Solar*Rewards Tier 3, controller, 5% discount rate, storage ITC 25.5%). New runs copy this preset.
+
+## Demand response (baseline, revised 2026-11-18)
+
+- **Value:** $31.00/kW-yr = 20% x $155/kW-yr. The $155 is Xcel AVPP generation $134 + transmission $21, from Xcel's AVPP Program Plan (Hearing Exhibit 117, Attachment ZDP-1 Rev.1; PDF saved in `revenue/sources/`; see PR 5 and `revenue/vpp_generic_assumption.md`).
+- **20% share:** Gavin's assumption. Unsourced; chosen to be very conservative (replaced an earlier 50%).
+- **Enrolled kW:** 406 kW = 80% of the 508 kW battery (20% SOC reserve); cap 500 kW per DER. Input cell on the Cash Flow sheet. Annual value about $12.6k.
+- **Term:** 5 years only, matching the AVPP payment term. Zero after year 5; no extension assumed (earlier 20-year version dropped).
+- **Method:** post-processed outside REopt (no DR input in REopt; run and sizing unchanged). Flat, no escalation, discounted at 5%.
+- **Not modeled (Gavin):** competition between DR enrollment and the outage reserve or Solar*Rewards/net-metering dispatch.
+- **Result:** REopt NPV +$517k; NPV including demand response +$572k (PV of DR $54k). The pie of positive buckets includes it (1.4%).
+
+| Payback tolerance for Colorado schools (supporting evidence, not a model input) | Colorado school districts accept ~15-year simple payback: Adams 12 Five Star Schools EPC, $2.097M guaranteed max cost, 14.9-yr simple payback incl. interest (2.2% rate), self-funding. Same deck: 35% of Colorado EPC projects are in school districts; average EPC financing period 11 years; Colorado Energy Office vetted the contract | Gavin (source supplied) | [Adams 12 Five Star Schools board EPC presentation, 2020-12-02 (BoardDocs)](https://go.boarddocs.com/co/adams12/Board.nsf/files/BVWN3C5DBDF9/$file/EPC%20Presentation%202020-12-02.pdf) (URL supplied by Gavin, not fetched by us); local copy `revenue/sources/Adams12_EPC_Presentation_2020-12-02.pdf` | Yes (read the PDF); one district, 2020 data; link supplied by Gavin | 2026-11-18 |
+
+
+## EV bus sandbox, not in baseline (added 2026-11-18, thread: Sandbox single EV bus model)
+
+Files: `reopt/ev_bus_sandbox/` (`build_ev_bus_sandbox.py`, `ev_bus_sandbox.xlsx`). Standalone; no REopt; baseline untouched. Article figures verified against a PDF copy of the EESI page supplied by Gavin (eesi.org is blocked from the cloud session): `revenue/sources/EESI_electric_school_buses_Colorado_2022-01-26.pdf`.
+
+| Assumption | Value | Set by | Source | Verified | Added |
+|---|---|---|---|---|---|
+| EV bus sandbox, not in baseline: diesel fuel cost | $0.43/mi ("cost of fueling ... about $0.43 per mile for a comparable diesel bus"); fuel only | Gavin (article) | [EESI article](https://www.eesi.org/articles/view/new-electric-school-buses-in-colorado-provide-safer-cleaner-cheaper-rides) | Yes (PDF copy) | 2026-11-18 |
+| EV bus sandbox, not in baseline: EV fuel cost | $0.16/mi (West Grand bus, Kremmling); fuel only | Gavin (article) | same | Yes (PDF copy) | 2026-11-18 |
+| EV bus sandbox, not in baseline: maintenance savings | $0/mi placeholder. Article gives no $/mi, only that operation and maintenance costs are "much lower" | Placeholder | same | Yes (none stated) | 2026-11-18 |
+| EV bus sandbox, not in baseline: EV bus price | $400,000 ("or nearly twice the cost of a diesel bus") | Gavin (article) | same | Yes (PDF copy) | 2026-11-18 |
+| EV bus sandbox, not in baseline: operating life | 20 yr ("20-year expected lifetime") | Gavin (article) | same | Yes (PDF copy) | 2026-11-18 |
+| EV bus sandbox, not in baseline: EV minus diesel bus price delta | $140,000 (La Plata quote); implies diesel bus about $260k (derived) | Source; implied value derived | same | Yes (quote); derived value not in article | 2026-11-18 |
+| EV bus sandbox, not in baseline: avoided diesel bus purchase | $0 default (full $400k as capex per Gavin spec); $260k alternative shown on Sensitivity sheet | Default; Gavin to decide | same (derived) | n/a | 2026-11-18 |
+| EV bus sandbox, not in baseline: discount rate | 5% | Gavin (standing rule) | [municipalbonds.com](https://www.municipalbonds.com/news/2025/09/23/school-district-bonds-rally-as-federal-funding-cliff-approaches/) | Per project log | 2026-11-18 |
+| EV bus sandbox, not in baseline: annual miles | 12,000 mi/yr (range 12k-15k). NOT in the article | Sandbox assumption (derived from search results) | [School Bus Fleet](https://www.schoolbusfleet.com/10010279/why-miles-matter) (12,000); EDF/AFDC use 15,000 | No (seen in search results, not fetched) | 2026-11-18 |
+| EV bus sandbox, not in baseline: bidirectional charger cost | $50,000 UNSOURCED PLACEHOLDER. Article gives no charger price (Durango used $210,000 grants + utility funds for bus + charger) | Claude placeholder; Gavin to set | none (resources.org notes V2G premium can exceed $100k incl. grid upgrades; not fetched) | No | 2026-11-18 |
+| EV bus sandbox, not in baseline: incentives | $0 (article: grants funded the Colorado buses; RAQC Alt Fuels Colorado, USDA RESP loan for the charger) | Default; Gavin to decide | same | n/a | 2026-11-18 |
+| EV bus sandbox, not in baseline: V2G/DR annual value | $0, not modeled. Article gives no battery kWh or charger kW; La Plata says peak shaving can repay the $140k delta plus charger in 5 years (utility-side claim, no $ figures) | Default | same | n/a | 2026-11-18 |
+
+
+## Carbon (added 2026-11-19, thread: slide deck)
+
+| Assumption | Value | Set by | Source | Verified | Added |
+|---|---|---|---|---|---|
+| Grid CO2 emission factor | 1,036.6 lb CO2/MWh (EPA eGRID 2023, RMPA subregion). REopt's own CO2 output is 0 for this site (Cambium lookup failed), so the figure is computed outside REopt: grid purchases fall 1,178,976 to 366,670 kWh/yr (812,306 kWh/yr) x 1,036.6 lb/MWh = 842,037 lb = about 382 metric t CO2/yr avoided. Average (not marginal) rate; no grid decarbonization or PV degradation applied. | Gavin (factor); derived (calculation) | https://www.epa.gov/egrid/power-profiler#/RMPA | Factor: from Gavin's screenshot, not fetched by us. Grid kWh: Yes (results JSON). | 2026-11-19 |
+
+## Gym shelter scenario (added 2026-11-19, thread: slide deck)
+
+| Assumption | Value | Set by | Source | Verified | Added |
+|---|---|---|---|---|---|
+| Gym shelter resiliency scenario (not in baseline, not run in REopt) | Separate scenario from the school outage: 30 kW shelter load, 48 hours of consistent power = 1,440 kWh, against the baseline battery of 2,128 kWh. Shown on the deck's Core Resiliency Framing slide as a simple energy check. A REopt outage run (48 h, 30 kW constant) has not been done. | Gavin | Thread message 2026-11-19 | n/a (decision); energy check derived | 2026-11-19 |
+
+## EV bus (VICE-BEB sandbox), not in baseline (added 2026-11-18/19)
+
+Sandbox only; does not touch `b_itc_sr_mgc_5pct`. Files: `reopt/ev_bus_vicebeb/` (`input_mapping.md`, `results_1bus_defaults.md`, `results_1bus_v2g.md`, workbooks). Model: NREL VICE-BEB workbook (release 2021-02-05), report https://www.nlr.gov/docs/fy20osti/74832.pdf.
+
+| Assumption | Value | Set by | Source | Verified | Date |
+|---|---|---|---|---|---|
+| EV bus (VICE-BEB sandbox), not in baseline: all inputs not listed below | NREL workbook defaults (3.6% discount, 32,814 mi/yr, 12-yr bus and battery, $887,308 EV bus, $480,000 diesel bus, $50,000 + $17,050 charger, 70 kW, $0.64/$0.88 per mi maintenance) | VICE-BEB default (Gavin: "default to the workbook inputs in all situations") | [NREL report](https://www.nlr.gov/docs/fy20osti/74832.pdf); cell-level sources in workbook column I | Yes (workbook read) | 2026-11-18 |
+| EV bus (VICE-BEB sandbox), not in baseline: number of buses | 1 (default 4) | Gavin | thread instruction | n/a | 2026-11-18 |
+| EV bus (VICE-BEB sandbox), not in baseline: grant | $0 (default $1,500,000 for 4 buses) | Gavin (no grant approved) | thread | n/a | 2026-11-18 |
+| EV bus (VICE-BEB sandbox), not in baseline: V2G rate | $31/kW-yr, flat, every year of the 12-yr bus life (not diluted) | Gavin (20% of $155 AVPP convention) | Xcel AVPP Program Plan Ex. 117 ZDP-1 Rev.1 (`revenue/sources/`); 20% share unsourced | Prior | 2026-11-19 |
+| EV bus (VICE-BEB sandbox), not in baseline: V2G enrolled kW | 56 kW = 80% x 70 kW workbook charger default | Derived (80% mirrors baseline battery enrollment; 70 kW is a charge-only VICE-BEB default, not a bidirectional spec) | workbook E59; `revenue/vpp_generic_assumption.md` | No | 2026-11-19 |
+| EV bus (VICE-BEB sandbox), not in baseline: article figures (EV bus $400k, diesel ~$260k, 20 yr, $0.43/mi, $0.16/mi) | Mapped, NOT entered | Gavin (hold) | EESI, 2022-01-26 (`revenue/sources/`) | Yes | 2026-11-18 |
+| EV bus (VICE-BEB sandbox), not in baseline: school-bus annual miles (candidate, not entered) | about 9,000 mi/yr = 20,000 mi/day / ~400 buses x 180 days | Gavin method; 180 days Gavin judgment | CPR News, Rae Solomon, 2026-09-23 (PDF supplied by Gavin, no URL); DPS 2026-27 calendar, 174.5 contact days ([URL supplied by Gavin, not fetched](https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4086/Dps/7213239b-4f99-4fa5-be53-886b3b5158f2/DPS-Calendar-2026-27_ENGLISH.pdf?disposition=inline)) | Article: Yes; calendar: No | 2026-11-18 |
+| EV bus (VICE-BEB sandbox), not in baseline: result | 1 bus, no grant: NPV -$180,412; with V2G 12 yr -$163,735 (5-yr comparison -$172,596) | Derived | `results_1bus_v2g.md` | Yes (LibreOffice recalculation) | 2026-11-19 |
+
+## Data vintages (added 2026-11-19, thread: flag data freshness on dependency slide)
+
+Used on the Data Dependency slide (deck slide 11). Measure = source publish date, checked 2026-11-19. Flag (Gavin 2026-11-19, no Stale category): Current = 1 yr or less; Dated = over 1 yr; "date not verified" = no date confirmed by us. No dates invented.
+
+| Source | Published | Flag | How the date was found |
+|---|---|---|---|
+| NREL/NLR ComStock 2025 R3 (AMY 2018) | 2025-12-05 | Current | `README.md` in the OEDI release folder says "Published 12/05/2025"; `citation.txt` says 2025 |
+| Xcel Schedule PG (USURDB `69bdaaa62fd47e7aa2021d1b`) | Effective 2026-01-01; USURDB listing date not verified | Current (effective date) | Effective date from the URDB record (ASSUMPTIONS tariff row) |
+| Xcel Colorado hosting capacity map | November 2026 | Current | Date supplied by Gavin 2026-11-19, not independently verified. Public map: https://co.my.xcelenergy.com/s/renewable/developers/interconnection/hosting-capacity-map; xcelenergy.com blocked in this container, web search found no date |
+| REopt default PV/battery costs | Date not verified | Unverified | REopt version noted in this file (v1.0.1); cost-default publish date not checked |
+| NREL TP-5D00-67821 (microgrid controller cost) | October 2018 | Dated | Title page of the PDF |
+| Xcel Solar*Rewards C&I page | 2026-11-02 | Current | Page date in text pasted by Gavin; link not fetched |
+| Xcel AVPP Program Plan, Hearing Ex. 117 Att. ZDP-1 Rev.1 (as filed) | 2025-01-31 | Dated | PDF cover date "JANUARY 31, 2025" (`revenue/sources/`); final decision C25-0903 is Dec 2025 |
+| IRS 48E / elective pay guidance | 2026 (year only) | Current | Year supplied by Gavin 2026-11-19, not independently verified; exact date unknown. Any 2026 date is under 1 yr old |
+| SAIDI 117 min, usenergydata.org | 2025 (year only) | Dated | Year supplied by Gavin 2026-11-19, not independently verified; exact date unknown, so it could be over 1 yr old and is flagged Dated. Series range 2013-2025 per the chart URL; host not reachable from this container |
+| LBNL ICE Calculator (Sullivan, Schellenberg, Blundell) | 2015 | Dated | Report year in the ASSUMPTIONS source row (2013$ values) |
+| NREL Port Arthur TX case study, $3.00/kWh VoLL (https://docs.nlr.gov/docs/fy25osti/87735.pdf) | November 2024 | Dated | Date supplied by Gavin 2026-11-19, not independently verified |
+| municipalbonds.com school-district bond article (5% discount rate) | 2025-09-23 | Dated | Date in the article URL |
+
+
+## Solar*Rewards C&I IQ/DIC track (added 2026-12-01, thread: Add IQ/DIC Solar*Rewards adder preset)
+
+Preset family `englewood_abb6_b_itc_sr_mgc_5pct_iqdic*` = baseline `b_itc_sr_mgc_5pct` with only the Solar*Rewards inputs changed. Source for every program term below: program text pasted by Gavin 2026-12-01 from Xcel's Solar*Rewards page (contact iqdicsolarcommercialco@xcelenergy.com). No link was supplied and none is invented; not fetched by us.
+
+| Assumption | Value | Set by | Source | Verified | Added |
+|---|---|---|---|---|---|
+| IQ/DIC pay-for-performance tiers | Unchanged: $0.04 (8-250 kWac), $0.0475 (250.1-500), $0.045 (500.1 kW-1 MW) per kWh, 20-yr REC contract, system size measured in AC, capacity target 10 MW/yr. Whole-system rate by size tier (same reading as baseline). | Gavin | Pasted program text | No (pasted, not fetched) | 2026-12-01 |
+| IQ/DIC upfront incentive | $0.15/Watt. Default reading: per W-AC, so $150/kWac; with DC:AC 1.2 that is $125/kWdc, entered as `PV.utility_rebate_per_kw = 125` (year-0 capex reduction; no tax effect, tax rate 0). Sensitivity: per W-DC = $150/kWdc. The text does not say AC or DC; Gavin to confirm. | Gavin (rate); AC reading is my assumption | Pasted program text | Rate: pasted. Basis: NO | 2026-12-01 |
+| Upfront adder budget check | 2026 adder budget $600,000, $574,800 remaining. Computed adder $100.4k (AC reading, 669 kWac x $150) = 17.5% of remaining; $120.5k (DC reading) = 21.0%. Fits. No per-project cap is stated in the pasted text; availability beyond 2026 budget unknown. Annual incentive budget $653,101 ($161,243 allocated, $491,858 available) is the PBI budget; the project's ~$58k/yr PBI is far below it. | Gavin (budgets); derived (check) | Pasted program text | Derived | 2026-12-01 |
+| Solar*Rewards deposit | $50/kWac, a COST in the financial model (Gavin 2026-12-01), reversing the 11-18 "assumed refunded, excluded from NPV" note. Modeled as non-refunded upfront outflow: $50/kWac / 1.2 = $41.667/kWdc added to `PV.installed_cost_per_kw` (1,772 -> 1,813.67); scales with PV size, so it can affect sizing. No refund at completion assumed. The pasted text says deposit is forfeited on a 6-month extension but not whether it is refunded at completion; refund treatment is open. | Gavin (cost); treatment mine | Pasted program text | n/a | 2026-12-01 |
+| Timeline | 18 months from deposit receipt; 6-month extension with forfeiture. Deposit paid ~Jan 2028 build window start not modeled; in-service late 2027 (Gavin 11-18) may conflict with a deposit-then-build sequence. Not modeled; flag. | Gavin | Pasted program text | n/a | 2026-12-01 |
+| DIC eligibility | CONFIRMED by Gavin 2026-12-01 using the Colorado Disproportionately Impacted Community map, citing Colorado Revised Statute 24-4-109 (no link supplied). Program also requires the customer to serve income-qualified customers; no project note addresses that part. | Gavin | Gavin's statement, thread 2026-12-01 | Gavin-confirmed; not independently verified by us | 2026-12-01 |
+| IQ/DIC results (REopt, 5%, storage ITC 25.5%, controller; PV kWdc / battery kW/kWh; NPV) | **Headline = AC reading + deposit:** PV 803.2 kWdc (669 kWac), 507.7 kW / 2,128 kWh, REopt NPV **+$587.5k**; +DR (+$54.5k) = **+$642.0k**; + DR + avoided outage point (+$139.4k) = **+$781.4k**. Baseline for comparison: +$517.0k / +$571.5k / +$710.9k. Deposit effect alone: -$35.6k, sizing unchanged. Without deposit: +$623.1k. DC reading + deposit: PV 803.2 kWdc, NPV +$608.7k (+DR +$663.2k). DC reading, no deposit: PV 813.9 kWdc, 506/2,116, +$644.4k. | Derived (REopt API runs 2026-12-01) | `reopt/api_notebook/results/*_iqdic*`, `reopt/api_notebook/results/iqdic_comparison.md` | Yes (run outputs; workbook reconciles to REopt within $5) | 2026-12-01 |
 
 ## Colorado school electrical-outage closure rule (added 2026-12-05, thread: Cite Colorado school two-hour outage rule)
 
