@@ -1,0 +1,15 @@
+[
+  {
+    "iter": 1,
+    "fraction": 0.082842,
+    "run_uuid": "3f0b4b95-3c5b-4208-84b7-a27925f9eb70",
+    "pv_kw": 803.2011,
+    "batt_kw": 507.71,
+    "batt_kwh": 2127.92,
+    "gross_pv_storage": 2282397.2791999998,
+    "net_basis": 2073752.4739,
+    "controller": 171793.8024,
+    "share_of_total": 0.07000017386095289,
+    "npv": 462110.51
+  }
+]
