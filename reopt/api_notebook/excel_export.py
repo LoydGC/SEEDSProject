@@ -225,6 +225,7 @@ def export(res: dict, out_path: str, run_name: str = "", notes: dict = None):
         ("pbi_years", "Production incentive term (yr)", I["PV"].get("production_incentive_years") or 0, "0"),
         ("pv_prod", "PV year-1 production (kWh)", P.get("year_one_energy_produced_kwh") or 0, "#,##0"),
         ("pv_deg", "Effective PV degradation for incentive (fraction/yr; solved to match REopt's lifecycle incentive)", _eff_deg(I, P, Fn), "0.0000%"),
+        ("pv_rebate", "PV upfront incentive ($/kW-DC, year 0; Solar*Rewards IQ/DIC adder, $0.15/W-AC = $125/kWdc at DC:AC 1.2)", I["PV"].get("utility_rebate_per_kw") or 0, USD),
         ("ctrl", "Microgrid controller cost ($, year 0, not ITC-eligible)", Fn.get("lifecycle_MG_upgrade_and_fuel_cost") or 0, USD),
     ] + ([
         ("dr_rate", "Demand response value ($/kW-yr; 20% of $155 AVPP, Gavin's conservative share assumption)", DR["rate_per_kw_yr"], USD),
@@ -247,7 +248,7 @@ def export(res: dict, out_path: str, run_name: str = "", notes: dict = None):
                                                                       Si["total_itc_fraction"], I["PV"]["macrs_option_years"], Fi["third_party_ownership"])
     _w(wc, rr + 2, 1, taxnote, F)
     h0 = rr + 4
-    cols = ["Year", "Elec escalation factor", "O&M escalation factor", "Discount factor", "Capex", "Bill savings (before export credit)",
+    cols = ["Year", "Elec escalation factor", "O&M escalation factor", "Discount factor", "Capex (net of upfront incentive)", "Bill savings (before export credit)",
             "Export credit", "PV O&M", "Battery O&M", "Battery replacements", "ITC (year 1)", "Production incentive", "Net cash flow", "Discounted cash flow"] + (["Demand response (post-process, not in REopt NPV)", "Discounted demand response"] if DR else [])
     _hdr(wc, h0, cols)
     for y in range(0, yrs + 1):
@@ -257,7 +258,7 @@ def export(res: dict, out_path: str, run_name: str = "", notes: dict = None):
         _w(wc, r_, 2, f"=(1+{ref['elec_esc']})^{a}", F, "0.0000")
         _w(wc, r_, 3, f"=(1+{ref['om_esc']})^{a}", F, "0.0000")
         _w(wc, r_, 4, f"=1/(1+{ref['discount']})^{a}", F, "0.0000")
-        _w(wc, r_, 5, f"=IF({a}=0,-({ref['pv_cap']}+{ref['b_cap']}+{ref['ctrl']}),0)", F, USD)
+        _w(wc, r_, 5, f"=IF({a}=0,-({ref['pv_cap']}+{ref['b_cap']}+{ref['ctrl']})+{ref['pv_kw']}*{ref['pv_rebate']},0)", F, USD)
         _w(wc, r_, 6, f"=IF({a}=0,0,({ref['bill_bau']}-{ref['bill_sys']})*B{r_})", F, USD)
         _w(wc, r_, 7, f"=IF({a}=0,0,{ref['exp']}*B{r_})", F, USD)
         _w(wc, r_, 8, f"=IF({a}=0,0,-{ref['pv_kw']}*{ref['pv_om']}*C{r_})", F, USD)
@@ -362,8 +363,8 @@ def export(res: dict, out_path: str, run_name: str = "", notes: dict = None):
             _w(wa, r_, 5, c["usd_per_kwh"], BLUE, "$0.00"); _w(wa, r_, 6, c["usd_label"])
             _w(wa, r_, 7, f"=D{r_}*$B$4*E{r_}", F, USD)
             _w(wa, r_, 8, f"=G{r_}*$B$7", F, USD)
-            _w(wa, r_, 9, f"='Cash Flow'!$B$67+H{r_}", B, USD)
-            _w(wa, r_, 10, f"='Cash Flow'!$B$74+H{r_}", B, USD)
+            _w(wa, r_, 9, f"={ref['npv_cf']}+H{r_}", B, USD)
+            _w(wa, r_, 10, f"={ref['npv_all']}+H{r_}", B, USD)
         _w(wa, 15, 1, "Events/yr = SAIDI / 60 / outage hours (expected outage hours expressed as equivalent designed-length events). "
                       "Colorado SAIDI values are state-level from EIA via a search snippet (UNVERIFIED); PSCo-specific figure not found.", F)
         for k, srcs in enumerate(AO["sources"]):
