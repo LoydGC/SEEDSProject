@@ -13,4 +13,4 @@ venv/
 .vscode/
 
 # ComStock lineage notebook download cache
-comstock-lineage/cache/
+comstock/lineage/cache/
