@@ -17,25 +17,25 @@ Last updated: 2026-12-05 (battery net metering source added, section 4)
 
 | Assumption | Value | Set by | Source | Verified | Added |
 |---|---|---|---|---|---|
-| Load basis | ComStock bldg **69593**: SecondarySchool, 175,000 sf, built 2004, VAV + air-cooled chiller, gas boiler, 1 story. Supersedes bldg 63547 and the earlier 800/168 kW basis. | Gavin (a judgment pick, not a rule) | Lineage notebook `comstock-lineage/comstock_lineage.ipynb` (PR 3, merged to main) | Yes (notebook outputs) | 2026-11-12 |
-| Annual energy / avg / peak | 1,178,976 kWh; 134.59 kW; 800.17 kW at 2018-06-28 15:00 (interval end); LF 0.168. Used as-is, no scaling. | Derived | `comstock-69593/comstock_69593_15min_electricity_kw.csv`; notebook | Yes | 2026-11-12 |
+| Load basis | ComStock bldg **69593**: SecondarySchool, 175,000 sf, built 2004, VAV + air-cooled chiller, gas boiler, 1 story. Supersedes bldg 63547 and the earlier 800/168 kW basis. | Gavin (a judgment pick, not a rule) | Lineage notebook `comstock/lineage/comstock_lineage.ipynb` (PR 3, merged to main) | Yes (notebook outputs) | 2026-11-12 |
+| Annual energy / avg / peak | 1,178,976 kWh; 134.59 kW; 800.17 kW at 2018-06-28 15:00 (interval end); LF 0.168. Used as-is, no scaling. | Derived | `comstock/load_69593/comstock_69593_15min_electricity_kw.csv`; notebook | Yes | 2026-11-12 |
 | Dataset | NREL End-Use Load Profiles, ComStock `2025/comstock_amy2018_release_3`, 15-min, calendar 2018 actual weather, CC BY 4.0. Models are synthetic PUMA-level buildings, not metered sites. | Derived | OEDI S3 `oedi-data-lake/nrel-pds-building-stock/end-use-load-profiles-for-us-building-stock/2025/comstock_amy2018_release_3/` (no web page; OpenEI submission 4520) | Yes (lineage notebook reads S3 anonymously) | 2026-11-03 |
 | Utility filter | Xcel (PSCo) = `in.electric_utility_eia_code` 15466; 134 secondary, 110 gas-heated (electric heating share <1%). 69593 has 9 county rows, 6 Xcel; weight 4.151. | Derived | Lineage notebook | Yes | 2026-11-18 |
-| REopt upload files | `reopt_upload_69593_hourly_kw.csv` (8,760, no header); 15-min version also saved. Rebuild exactly from the notebook. | Derived | `comstock-69593/` | Yes | 2026-11-18 |
+| REopt upload files | `reopt_upload_69593_hourly_kw.csv` (8,760, no header); 15-min version also saved. Rebuild exactly from the notebook. | Derived | `comstock/load_69593/` | Yes | 2026-11-18 |
 | Load year in REopt | `ElectricLoad.year = 2018` (tariff weekday/weekend alignment only) | Derived | `presets/englewood_abb6_b_itc.json` `_meta` | Yes | 2026-11-18 |
 | Hourly time step | 1 h (`time_steps_per_hour = 1`). Xcel bills demand on 15-min intervals, so demand savings may be overstated. | REopt default | Blind validation REPORT.md M2 (branch `claude/project-thread-32bcfb`) | Yes (file read) | 2026-11-18 |
 | PV weather vs load weather | PV from REopt PVWatts TMY at the site; load is AMY 2018 (Buckley AFB). Cloudy-day coincidence not captured. | REopt default | Blind validation REPORT.md I1 | Yes | 2026-11-18 |
 | Critical load, governing | **92.5% of load** (fans, interior lights, cooling, water systems; no electric heat). Peak critical about 740 kW. Used as `critical_load_fraction = 0.925` in every interval. | Gavin | Gavin decision 2026-11-12 (earlier draft archived in `_archive/formulation/`). Value is the weighted 110-school group. | n/a (decision); group value Yes (notebook) | 2026-11-12 |
 | Critical load, 69593 own peak | 95.8% (about 766 kW of 800). **Flag:** differs from the 92.5% used. | Derived | Lineage notebook (PR 3) | Yes | 2026-11-18 |
 | Critical load, annual | 75.1% (75.3% per notebook). Reference only, not a sizing driver. | Derived | Memory; notebook | Yes | 2026-11-12 |
-| Earlier profiles (not used) | Jeffco / Xcel 58k-sf secondary profiles, 43,900 sf campus profile; all superseded by 69593. | Gavin | `openei-co-schools/` | Yes (files exist) | 2026-11-03 |
+| Earlier profiles (not used) | Jeffco / Xcel 58k-sf secondary profiles, 43,900 sf campus profile; all superseded by 69593. | Gavin | `comstock/schools/` | Yes (files exist) | 2026-11-03 |
 
 ## 2. Site and feeder
 
 | Assumption | Value | Set by | Source | Verified | Added |
 |---|---|---|---|---|---|
 | Site | Englewood MS/HS, 3800 S Logan St, Englewood CO 80113 (39.64679, -104.98093). 239,000 GSF, opened 2015 (Wikipedia, per memory; no URL saved). | Gavin | Memory `englewood-hs-site` | Partly (site address and lat/lon are his inputs; GSF not re-checked) | 2026-11-04 |
-| Land | About 34 ac (range 28-39) estimated from a satellite screenshot, +/-10%. Assessor/GIS blocked; parcel IDs unverified. | Derived | `englewood-hs-parcel/englewood_hs_area_estimate.png` | No | 2026-11-04 |
+| Land | About 34 ac (range 28-39) estimated from a satellite screenshot, +/-10%. Assessor/GIS blocked; parcel IDs unverified. | Derived | satellite screenshot estimate (image removed from repo 2026-12-17) | No | 2026-11-04 |
 | Roof area for PV | 175,000 sf (69593 ComStock geometry); `kw_per_square_foot` 0.01 | Gavin (area); REopt default (density) | `englewood_abb6_inputs.md` p.14, 18 | Yes | 2026-11-18 |
 | Feeder | 13.8 kV from West Substation (115/13.8 kV), 0.6 mi, underground conduit suitable for DER interconnection. | Gavin | Memory; `microgrid/school_microgrid_one_line_concept.png` | n/a (decision) | 2026-11-12 |
 | Hosting capacity | 1-5 MW per Xcel hosting-capacity map; 1,000 kW low end used as the interconnection limit. **Not applied in current presets.** | Gavin | Memory (Gavin, 11-18). No map link saved. | No | 2026-11-18 |
